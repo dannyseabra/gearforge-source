@@ -1,0 +1,277 @@
+{
+ "_dataset": "2026-08-07.1",
+ "count": 39,
+ "data": [
+  {
+   "id": "ability_aggro_reset",
+   "name": "Fade",
+   "description": "Drops all mob aggro and provides a temporary speed boost",
+   "category": "dexterity",
+   "icon": "teleport_icon"
+  },
+  {
+   "id": "ability_banana",
+   "name": "Banana",
+   "description": "It’s like someone gave a banana a grudge and taught it geometry. You throw it, it hurts things, and if you catch it on the way back — instant cooldown reset.",
+   "category": "dexterity",
+   "icon": "ability_banana_icon"
+  },
+  {
+   "id": "ability_berserk",
+   "name": "Berserk",
+   "description": "Channel your rage, reducing all cooldowns for a short period of time",
+   "category": "dexterity",
+   "icon": "passive_crit_damage_icon"
+  },
+  {
+   "id": "ability_blink",
+   "name": "Blink",
+   "description": "Now you see me, now you don’t! Instantly teleports you a short distance in the blink of an eye.",
+   "category": "technology",
+   "icon": "teleport_icon"
+  },
+  {
+   "id": "ability_blizzard",
+   "name": "Blizzard",
+   "description": "Cast a blizzard at your location which freezes all enemies who enter",
+   "category": "knowledge",
+   "icon": "ice_xiv_icon"
+  },
+  {
+   "id": "ability_bomb",
+   "name": "Bomb",
+   "description": "Highly explosive, handle with caution",
+   "category": "technology",
+   "icon": "ability_bomb_icon"
+  },
+  {
+   "id": "ability_bomb_blackhole",
+   "name": "Blackhole Bomb",
+   "description": "Theory can only get you so far... A grenade that releases a black hole that pulls enemies in.",
+   "category": "technology",
+   "icon": "ability_bomb_blackhole_icon"
+  },
+  {
+   "id": "ability_caltrops",
+   "name": "Caltrops",
+   "description": "Place a zone of caltrops that slow enemies and increase your movement speed for a short time",
+   "category": "dexterity",
+   "icon": "skill_dexterity_icon"
+  },
+  {
+   "id": "ability_chain_lightning",
+   "name": "Chain Lightning",
+   "description": "Chain lightning, go chain lightning! Multiple lightning chains bounce between enemies. Will bounce back to enemies already hit.",
+   "category": "knowledge",
+   "icon": "ability_chain_lightning_icon"
+  },
+  {
+   "id": "ability_chakram",
+   "name": "Chakram",
+   "description": "It's like they mixed a boomerang with pain. Throws a chakram in one direction and returns in the same direction. If caught, cooldown resets.",
+   "category": "dexterity",
+   "icon": "ability_chakram_icon"
+  },
+  {
+   "id": "ability_daggers",
+   "name": "Daggers",
+   "description": "Throw three short range daggers in front of you, damange the first enemy they come into contact with",
+   "category": "dexterity",
+   "icon": "sword_thousand_truths_icon"
+  },
+  {
+   "id": "ability_drone",
+   "name": "Drone",
+   "description": "A deadly lil friend Orbits around you. Explodes on impact.",
+   "category": "technology",
+   "icon": "ability_drone_icon"
+  },
+  {
+   "id": "ability_firenova",
+   "name": "Firenova",
+   "description": "A nova of fire damage that burns enemies",
+   "category": "knowledge",
+   "icon": "ability_pyrosphere_icon"
+  },
+  {
+   "id": "ability_fist",
+   "name": "Fist",
+   "description": "No weapon",
+   "icon": "ability_fist_icon"
+  },
+  {
+   "id": "ability_flame_slash",
+   "name": "Flame Slash",
+   "description": "A fiery barrier that protects and burns",
+   "category": "knowledge",
+   "icon": "fire_bunny_carrot_icon"
+  },
+  {
+   "id": "ability_fortify",
+   "name": "Fortify",
+   "description": "Spawns an area of effect granting shield to any players within.",
+   "category": "technology",
+   "icon": "ability_fortify_icon"
+  },
+  {
+   "id": "ability_healing_mark",
+   "name": "Healing Mark",
+   "description": "Mark a party member, healing them when they receive damage or healing, and bouncing to the next party member.",
+   "category": "technology",
+   "icon": "ability_healing_mark_icon"
+  },
+  {
+   "id": "ability_healing_pulse",
+   "name": "Healing Pulse",
+   "description": "Releases a soothing aura that heals you and nearby players.",
+   "category": "knowledge",
+   "icon": "ability_renew_icon"
+  },
+  {
+   "id": "ability_hook",
+   "name": "Hook",
+   "description": "Grab a nearby enemy and pull them to your location",
+   "category": "dexterity",
+   "icon": "scythe_fallen_1_icon"
+  },
+  {
+   "id": "ability_icecube",
+   "name": "Ice Cube",
+   "description": "It's getting cold in here, so put on all your clothes! Circular pulse knocks enemies back and freezes them.",
+   "category": "knowledge",
+   "icon": "ability_icecube_icon"
+  },
+  {
+   "id": "ability_icesphere",
+   "name": "Icesphere",
+   "description": "Slam the ground with lightning damage causing enemies hit to take a large amount of damage",
+   "category": "knowledge",
+   "icon": "ability_icesphere_icon"
+  },
+  {
+   "id": "ability_iron_will",
+   "name": "Iron Will",
+   "description": "Drastically increase your defensives for a short period of time",
+   "category": "technology",
+   "icon": "plasma_shield_icon"
+  },
+  {
+   "id": "ability_kusarigama",
+   "name": "Kusarigama",
+   "description": "Maybe these Chains Saw a Massacre... Throw three chained scythes in a cone-shape. Recast to pull them back, dragging enemies in.",
+   "category": "dexterity",
+   "icon": "ability_kusarigama_icon"
+  },
+  {
+   "id": "ability_lightning_drone",
+   "name": "Flashwing",
+   "description": "A charged orb circling you",
+   "category": "technology",
+   "icon": "ability_drone_lightning_icon"
+  },
+  {
+   "id": "ability_lightningnova",
+   "name": "Lightning Nova",
+   "description": "Casts a nova of electrical energy around the caster dealing electrical damage to nearby enemies",
+   "category": "knowledge",
+   "icon": "ability_lightningnova_icon"
+  },
+  {
+   "id": "ability_machinegun",
+   "name": "Machinegun",
+   "description": "Say hello to my MACHINEGUN! Orbits the user and fires bullets in arc range",
+   "category": "marksmanship",
+   "icon": "ability_machinegun_icon"
+  },
+  {
+   "id": "ability_minigun",
+   "name": "Minigun",
+   "description": "Say hello to my MINIGUN! Orbits the user and fires bullets in all directions.",
+   "category": "marksmanship",
+   "icon": "ability_minigun_icon"
+  },
+  {
+   "id": "ability_minor_chaos",
+   "name": "Minor Chaos",
+   "description": "Buffs allies randomly within the area",
+   "category": "technology",
+   "icon": "head_cos_evilTwins_icon"
+  },
+  {
+   "id": "ability_paralyzing_shout",
+   "name": "Paralysis Aura",
+   "description": "Briefly stun all nearby enemies for a short period",
+   "category": "technology",
+   "icon": "energy_infused_solution_icon"
+  },
+  {
+   "id": "ability_psionic_bolt",
+   "name": "Psionic Bolt",
+   "description": "Casts an explosive piercing bolt that damages enemies and shields players.",
+   "icon": "ability_psionic_bolt_icon"
+  },
+  {
+   "id": "ability_pyrosphere",
+   "name": "Pyrosphere",
+   "description": "Goodness gracious, great balls of fire! Fires a projectile that explodes on impact.",
+   "category": "knowledge",
+   "icon": "ability_pyrosphere_icon"
+  },
+  {
+   "id": "ability_rallying_cry",
+   "name": "Rallying Cry",
+   "description": "Provides temporary max HP for a short period of time",
+   "category": "marksmanship",
+   "icon": "arms_cos_hammer_spiked_recolour1_icon"
+  },
+  {
+   "id": "ability_retreat",
+   "name": "Retreat",
+   "description": "Knocks back all nearby enemies and provides a temporary speed boost",
+   "category": "technology",
+   "icon": "skill_dexterity_icon"
+  },
+  {
+   "id": "ability_rocket",
+   "name": "Rocket",
+   "description": "Rockets launched from a weapon",
+   "category": "marksmanship",
+   "icon": "gun_m4_1_icon"
+  },
+  {
+   "id": "ability_slice",
+   "name": "Slice",
+   "description": "Swings your blade in a circle around you",
+   "category": "dexterity",
+   "icon": "string_icon"
+  },
+  {
+   "id": "ability_smg_gleamtwins",
+   "name": "Gleam Twins",
+   "description": "SMGs",
+   "category": "marksmanship",
+   "icon": "ability_smg_gleamtwins_icon"
+  },
+  {
+   "id": "ability_snipe",
+   "name": "Snipe",
+   "description": "An ability that shoots a long range projectile",
+   "category": "marksmanship",
+   "icon": "gun_m4_1_icon"
+  },
+  {
+   "id": "ability_taunt",
+   "name": "Taunt",
+   "description": "Taunts things",
+   "category": "dexterity",
+   "icon": "ability_reprogram_icon"
+  },
+  {
+   "id": "ability_zap",
+   "name": "Zap",
+   "description": "Shoot a high voltage zap at the target",
+   "category": "knowledge",
+   "icon": "chain_lightning_icon"
+  }
+ ]
+}

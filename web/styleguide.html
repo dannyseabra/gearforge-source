@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gearforge styleguide</title>
+<link rel="stylesheet" href="gf.css">
+<style>
+  /* Styleguide chrome only: layout for presenting the system, values from
+     the system itself. Component rules are NOT redefined here; what you see
+     rendered below is gf.css doing the work. */
+  body {
+    background: var(--bg); color: var(--text);
+    font: var(--fs-m)/1.5 var(--uifont);
+    padding: 1.5rem; max-width: var(--page-w); margin: 0 auto;
+  }
+  h1 { font-family: var(--gamefont); font-size: 1.6rem; letter-spacing: .03em; }
+  .intro { color: var(--dim); max-width: 70ch; margin-top: .4rem; }
+  .intro strong { color: var(--gold); font-weight: 600; }
+  /* section headings are the .gf-label style in its gold use (2026-08-07
+     merge); only the margins and rule line are heading-specific */
+  h2 {
+    font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .09em;
+    color: var(--gold); margin: 2.6rem 0 .8rem; padding-bottom: .4rem;
+    border-bottom: 1px solid var(--border); font-weight: 400;
+  }
+  .note { color: var(--dim); font-size: var(--fs-s); max-width: 70ch; margin-bottom: .8rem; }
+  code {
+    font-family: Consolas, monospace; font-size: var(--fs-xs);
+    background: var(--panel2); border: 1px solid var(--border); padding: 0 .3rem;
+  }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: .5rem; }
+  .sw { display: flex; gap: .6rem; align-items: center; background: var(--panel); border: 1px solid var(--border); padding: .5rem; }
+  .sw .c { width: 40px; height: 40px; flex: none; border: 1px solid var(--border); }
+  .sw .v { font-family: Consolas, monospace; font-size: var(--fs-xs); }
+  .sw .u { color: var(--dim); font-size: var(--fs-xs); }
+  .demo { background: var(--panel); border: 1px solid var(--border); padding: 1rem; display: flex; flex-direction: column; gap: .8rem; }
+  .demo + .note { margin-top: .5rem; }
+  .demo .inline { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+  .type-row { display: flex; gap: 1rem; align-items: baseline; border-bottom: 1px dotted var(--border); padding: .3rem 0; }
+  .type-row .tk { font-family: Consolas, monospace; font-size: var(--fs-xs); color: var(--dim); width: 5.5rem; flex: none; }
+  /* static rendering of fixed-position components, for display only */
+  .demo .modal-demo { position: static; background: none; display: block; }
+  /* rendering of character.css's drawer tertiary treatment (defined there
+     under .cs-foot; the primary is now gf.css's .btn-primary) */
+  .demo .tertiary {
+    height: var(--ctl-h); cursor: pointer; font: var(--fs-m) var(--uifont);
+    background: none; border: none; color: #8b90a8;
+    text-decoration: underline; padding: 0 .4rem;
+  }
+  .demo .tertiary:hover { color: var(--text); }
+  /* text-style inventory rows: the sample column renders the real style,
+     via its class where gf.css owns it, replicated inline where the owner
+     file (index.html page styles, character.css) is not loaded here */
+  .ts-row {
+    display: flex; gap: 1rem; align-items: baseline;
+    border-bottom: 1px dotted var(--border); padding: .45rem 0;
+  }
+  .ts-row .tk { font-family: Consolas, monospace; font-size: var(--fs-xs); color: var(--dim); width: 15rem; flex: none; }
+  .ts-row .use { color: var(--dim); font-size: var(--fs-xs); margin-left: auto; text-align: right; max-width: 22rem; flex: none; }
+  .ts-flag { color: var(--gold); }
+  /* card specimens sit at grid width so they read true */
+  .cards-demo { display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-start; }
+  .cards-demo .tt { width: 277px; }
+  .rarity-strip { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .rarity-strip .tt { width: 150px; }
+  .rarity-strip .tt-title { white-space: nowrap; }
+</style>
+</head>
+<body>
+  <header class="gf-header">
+    <img class="logo" src="gearforge-logo.svg" alt="Gearforge">
+    <nav class="gf-nav" aria-label="Site">
+      <a href="index.html">Items</a>
+      <a href="relics.html">Abilities &amp; Relics<span class="wip">WIP</span></a>
+      <a href="trade.html">Trade<span class="wip">WIP</span></a>
+      <a href="styleguide.html" aria-current="page">Styleguide</a>
+    </nav>
+  </header>
+
+  <h1>Design system</h1>
+  <p class="intro">
+    This page is the <strong>source of truth</strong> for Gearforge's UI. Every token
+    and shared component lives in <code>gf.css</code> and is rendered here by that
+    file, so if it looks right here it is right everywhere. The rule: new UI consumes
+    these tokens and components; hardcoding a new value needs an explicit flag and
+    Danny's sign-off first. Anything that deliberately stays outside the shared
+    system is listed in the <a href="#exceptions" style="color:var(--gold)">exceptions
+    register</a> at the bottom; if a style is neither rendered here nor registered
+    there, it is drift and should be reported.
+  </p>
+
+  <h2>Colour: chrome palette</h2>
+  <p class="note">Page chrome only. Item cards use the tooltip palette below.</p>
+  <div class="swatches">
+    <div class="sw"><div class="c" style="background:var(--bg)"></div><div><div class="v">--bg</div><div class="u">page ground</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--panel)"></div><div><div class="v">--panel</div><div class="u">panels, bars</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--panel2)"></div><div><div class="v">--panel2</div><div class="u">controls, raised surfaces</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--border)"></div><div><div class="v">--border</div><div class="u">every chrome border</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--text)"></div><div><div class="v">--text</div><div class="u">primary text</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--dim)"></div><div><div class="v">--dim</div><div class="u">secondary text, labels</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--accent)"></div><div><div class="v">--accent</div><div class="u">links, focus rings, toast</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--gold)"></div><div><div class="v">--gold</div><div class="u">active state, section headings</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--danger)"></div><div><div class="v">--danger</div><div class="u">weak damage, downgrades, dead stats</div></div></div>
+  </div>
+
+  <h2>Colour: tooltip-card palette</h2>
+  <p class="note">
+    Item cards only; never on chrome. <code>--tt-legendary</code> must match
+    <code>BORDER_COLORS.legendary</code> in index.html's script.
+  </p>
+  <div class="swatches">
+    <div class="sw"><div class="c" style="background:var(--tt-bg)"></div><div><div class="v">--tt-bg</div><div class="u">card ground</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--tt-border)"></div><div><div class="v">--tt-border</div><div class="u">card frame</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--tt-inner)"></div><div><div class="v">--tt-inner</div><div class="u">title plate, inputs</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--tt-stat)"></div><div><div class="v">--tt-stat</div><div class="u">stat values</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--tt-buff)"></div><div><div class="v">--tt-buff</div><div class="u">consumable buffs</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--tt-green)"></div><div><div class="v">--tt-green</div><div class="u">requirements, community badge</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--tt-legendary)"></div><div><div class="v">--tt-legendary</div><div class="u">legendary effects, signature lines</div></div></div>
+  </div>
+
+  <h2>Colour: element palette</h2>
+  <p class="note">
+    Accents for the game's damage and support elements - element chips and
+    conversion markers on the Abilities &amp; Relics page. New token family
+    (2026-08-07), values carried from the relic-tree artifact, awaiting
+    Danny's sign-off.
+  </p>
+  <div class="swatches">
+    <div class="sw"><div class="c" style="background:var(--e-fire)"></div><div><div class="v">--e-fire</div><div class="u">fire</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--e-cold)"></div><div><div class="v">--e-cold</div><div class="u">cold</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--e-lightning)"></div><div><div class="v">--e-lightning</div><div class="u">lightning</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--e-void)"></div><div><div class="v">--e-void</div><div class="u">void</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--e-physical)"></div><div><div class="v">--e-physical</div><div class="u">physical</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--e-explosive)"></div><div><div class="v">--e-explosive</div><div class="u">explosive</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--e-healing)"></div><div><div class="v">--e-healing</div><div class="u">healing</div></div></div>
+    <div class="sw"><div class="c" style="background:var(--e-shielding)"></div><div><div class="v">--e-shielding</div><div class="u">shielding</div></div></div>
+  </div>
+
+  <h2>Typefaces</h2>
+  <p class="note">
+    Two families, one job each. <code>--uifont</code> is the chrome voice;
+    <code>--gamefont</code> is the game voice, for item cards and game-flavoured
+    accents only. Reality, not aspiration: <code>fonts/</code> ships no font files
+    today, so both <code>@font-face</code> declarations miss and
+    <code>--gamefont</code> renders as its Consolas fallback everywhere. The real
+    faces are Bird Seed by ChevyRay (the in-game tooltip font,
+    <code>'GameFontBird'</code>) and VCR OSD Mono (<code>'GameFont'</code>); drop
+    the licensed ttfs into <code>fonts/</code> and every card picks them up with
+    no code change. The specimens below render whatever your machine actually
+    resolves, which is the point.
+  </p>
+  <div class="demo">
+    <div class="type-row"><span class="tk">--uifont</span><span>system-ui / Segoe UI. The quick brown fox jumps over the lazy dog 0123456789</span></div>
+    <div class="type-row"><span class="tk">--gamefont</span><span style="font-family:var(--gamefont)">'GameFontBird' (Bird Seed), 'GameFont' (VCR OSD Mono), Consolas. The quick brown fox 0123456789</span></div>
+  </div>
+
+  <h2>Type scale</h2>
+  <p class="note">
+    Chrome uses these four tokens in <code>--uifont</code>; whole pixels, floor 12px.
+    Item cards are deliberately off this scale (.95rem body, 1.05rem title, fixed
+    12px section text, in <code>--gamefont</code>) for game-tooltip fidelity.
+  </p>
+  <div class="demo">
+    <div class="type-row"><span class="tk">--fs-xs 12px</span><span style="font-size:var(--fs-xs)">Labels, hints, footer small print</span></div>
+    <div class="type-row"><span class="tk">--fs-s 13px</span><span style="font-size:var(--fs-s)">Controls, chips, secondary copy</span></div>
+    <div class="type-row"><span class="tk">--fs-m 14px</span><span style="font-size:var(--fs-m)">Inputs, buttons, body-adjacent text</span></div>
+    <div class="type-row"><span class="tk">--fs-l 16px</span><span style="font-size:var(--fs-l)">Modal headings, drawer stat values</span></div>
+  </div>
+
+  <h2>Text styles in use</h2>
+  <p class="note">
+    Every distinct text treatment currently on the site, crawled from
+    index.html, character.css, relics.html and trade.html. Consolidated
+    2026-08-07 (Danny's call): the label spread, the heading/label split and
+    the three muted variants each merged into one style, and the old drift
+    flags are gone because the drift is gone.
+  </p>
+  <div class="demo">
+    <div class="ts-row"><span class="tk">page body</span>
+      <span style="font-size:var(--fs-m)">Body copy at --fs-m/1.5 in --uifont</span>
+      <span class="use">all four pages (was off-token 15px on index, relics and
+        styleguide; merged 2026-08-07)</span></div>
+    <div class="ts-row"><span class="tk">.gf-label</span>
+      <span class="gf-label">Inline label</span>
+      <span class="gf-label gold">Section heading</span>
+      <span class="use">THE uppercase label: --fs-xs, .09em. Dim for control and
+        inline labels (.flabel, .gf-table th, trade panels and form labels,
+        drawer headers); gold for section headings (styleguide h2, relics picks
+        headers, drawer advice headers, share-view stat headers). Merged
+        2026-08-07 from a .05-.12em, 12-14px spread</span></div>
+    <div class="ts-row"><span class="tk">.gf-muted</span>
+      <span class="gf-muted">Listed 3d ago - press / to search</span>
+      <span class="use">THE muted secondary style: --fs-s dim. Absorbed .count
+        (relics bar), trade listing meta, .kbdhint, trade hints and counters,
+        .note. Merged 2026-08-07</span></div>
+    <div class="ts-row"><span class="tk">panel heading</span>
+      <span style="font-size:var(--fs-l);font-weight:600">Healing Pulse</span>
+      <span class="use">.phead h2 (relics.html pool cards): --fs-l 600 normal
+        case, for content titles on chrome panels. Distinct from .gf-label,
+        which labels; this one names</span></div>
+    <div class="ts-row"><span class="tk">kbd cap</span>
+      <span><kbd style="background:var(--panel2);border:1px solid var(--border);padding:0 .3rem;font-family:var(--gamefont);font-size:var(--fs-xs);color:var(--dim)">Esc</kbd></span>
+      <span class="use">.kbdhint kbd (index page styles)</span></div>
+    <div class="ts-row"><span class="tk">display heading</span>
+      <span style="font-family:var(--gamefont);font-size:1.6rem;letter-spacing:.03em">Design system</span>
+      <span class="use">styleguide h1; share view .sv-name runs it in gold
+        (character.css)</span></div>
+    <div class="ts-row"><span class="tk">drawer stat value</span>
+      <span style="color:var(--tt-stat);font-size:var(--fs-l)">27.8</span>
+      <span class="use">.cs-primaries .row .val (character.css, replicated)</span></div>
+    <div class="ts-row"><span class="tk">card title</span>
+      <span style="font-family:var(--gamefont);font-size:1.05rem">Ferrox Braids</span>
+      <span class="use">.tt-title; card fidelity, off the scale by design. The
+        drawer heading (#charsheet h3) merged into this style 2026-08-07</span></div>
+    <div class="ts-row"><span class="tk">card body</span>
+      <span style="font-family:var(--gamefont);font-size:.95rem">+22 Knockback</span>
+      <span class="use">.tt base; section text runs fixed 12px (.tt-roll, .tt-src,
+        .tt-fx and kin)</span></div>
+    <div class="ts-row"><span class="tk">card gold header</span>
+      <span style="font-family:var(--gamefont);font-size:12px;color:var(--gold)">Possible rolls (+2 of):</span>
+      <span class="use">.tt-req-h, .tt-roll-h, .tt-fx-h, .tt-src-h, .tt-recipe-h</span></div>
+    <div class="ts-row"><span class="tk">footer small print</span>
+      <span style="font-size:var(--fs-xs);color:var(--dim)">Policy notices and the disclaimer</span>
+      <span class="use">footer .notice / .disclaimer / .colophon at --fs-xs --dim
+        (was two off-token greys; mapped 2026-08-07)</span></div>
+  </div>
+
+  <h2>Sizing and shape</h2>
+  <p class="note">
+    <code>--page-w: 1280px</code>: the one page width; every page's main column
+    uses it (2026-08-07, was 1280/1280/1100/1080 by page), and the planner mode
+    widens on top of it by the drawer width.
+    <code>--ctl-h: 34px</code>: every control in a bar shares it.
+    <code>--drawer-w: 400px</code> is owned by character.css.
+    Square corners everywhere: <code>* { border-radius: 0 }</code> is the
+    backstop; do not reintroduce radii. The last legacy holdouts (toast, suggest
+    modal, empty-state button, kbd caps) were squared on 2026-08-07, so the rule
+    now holds without exception.
+    The z-index ladder, lowest to highest: drawer and its dropdowns 40, hover
+    preview 50, modal overlay 60, toast 70, shared-build view 300. New layers
+    slot into this ladder; never invent an arbitrary stack value.
+  </p>
+
+  <h2>Focus</h2>
+  <p class="note">
+    Every interactive element carries the same visible keyboard focus:
+    <code>outline: 2px solid var(--accent); outline-offset: 1px</code> on
+    <code>:focus-visible</code>. gf.css applies it to its own components;
+    character.css mirrors it for the drawer's controls. Tab through this page
+    to see it live.
+  </p>
+
+  <h2>Control bar</h2>
+  <p class="note"><code>.controls</code> panel of <code>.crow</code> rows; <code>.flabel</code> labels, <code>.gf-input</code> text input, <code>.chip</code>/<code>select</code>/<code>.btn</code> controls. Active state is <code>.chip.active</code>.</p>
+  <div class="controls" style="margin-bottom:0">
+    <div class="crow">
+      <input class="gf-input" style="flex:1;min-width:200px" type="search" placeholder="Search...">
+      <button class="btn" type="button">A button</button>
+    </div>
+    <div class="crow">
+      <span class="flabel">Filter</span>
+      <button class="chip active" type="button">Active chip</button>
+      <button class="chip" type="button">Chip</button>
+      <select><option>A select</option></select>
+    </div>
+  </div>
+
+  <h2>Buttons</h2>
+  <p class="note">
+    <code>.btn</code> is the chrome default. <code>.btn-primary</code> (added
+    2026-08-07, Danny's ask: primaries were getting missed) is the one gold,
+    filled action on a view - submit, post listing, copy build link - and there
+    is never more than one per view. It is applied on index's suggest modal
+    submit, trade's Post listing and auth submit, and the planner drawer's Copy
+    build link (character.css mirrors the treatment). The tertiary link-style
+    still lives in character.css.
+  </p>
+  <div class="demo"><div class="inline">
+    <button class="btn" type="button">.btn</button>
+    <button class="btn-primary" type="button">.btn-primary</button>
+    <button class="btn-primary" type="button" disabled>.btn-primary:disabled</button>
+    <button class="tertiary" type="button">.tertiary (character.css)</button>
+  </div></div>
+
+  <h2>Or-divider</h2>
+  <p class="note">
+    <code>.gf-or</code> for a form that offers two routes to the same thing -
+    trade's create panel uses it between the item search and the screenshot
+    zone. Layout only: compose it with <code>.gf-label</code>
+    (<code>class="gf-or gf-label"</code>) so the word takes THE label style
+    instead of a second set of uppercase metrics. The rules are
+    <code>::before</code>/<code>::after</code>, so the markup is just the word.
+  </p>
+  <div class="demo">
+    <input class="gf-input" type="search" placeholder="Search an item to add...">
+    <div class="gf-or gf-label">or</div>
+    <button class="btn" type="button">Some other route</button>
+  </div>
+
+  <h2>Chips and tags</h2>
+  <p class="note">
+    Every small bordered pill in the project, gathered here 2026-08-07 because
+    they had never been compared side by side. <strong>The finding: only two of
+    the seven are interactive, but the interactive one sets the look everyone
+    copied.</strong> <code>.chip</code> shares a single rule with
+    <code>.btn</code>, <code>.btn-primary</code> and <code>select</code> - same
+    <code>--ctl-h</code> height, same padding, same panel fill - so a filter chip
+    is pixel-identical to a button, and the static tags that borrowed from it
+    inherited the button look without the button behaviour. That is the thing
+    worth changing: a chip is a <em>state</em>, a button is an <em>action</em>,
+    and a tag is neither.
+  </p>
+  <div class="gf-scroll"><table class="gf-table">
+    <thead><tr><th>Class</th><th>Lives in</th><th>Interactive</th><th>Job</th></tr></thead>
+    <tbody>
+      <tr><td><code>.chip</code> / <code>.chip.active</code></td><td>gf.css</td><td>yes, a toggle</td>
+        <td>Filter state. Shares its whole box with .btn / .btn-primary / select</td></tr>
+      <tr><td><code>.chip</code> + inline rarity colour</td><td>gf.css + trade.html</td><td>yes, a choice</td>
+        <td>Which rarity of this item you hold. Data colour on a control</td></tr>
+      <tr><td><code>.wip</code></td><td>gf.css</td><td>no</td>
+        <td>Feature is live but incomplete. Sits inside a link or button</td></tr>
+      <tr><td><code>.status-tag</code></td><td>trade.html</td><td>no</td>
+        <td>A listing's state: completed, cancelled, expired</td></tr>
+      <tr><td><code>.tl-item</code></td><td>trade.html</td><td>no</td>
+        <td>An item reference with its 20px icon, inline in a sentence</td></tr>
+      <tr><td><code>.echip</code></td><td>relics.html</td><td>no</td>
+        <td>Element identity. Border is currentColor, so one --e-* token colours it</td></tr>
+      <tr><td><code>.attr</code></td><td>relics.html</td><td>no</td>
+        <td>Which attribute an ability scales with</td></tr>
+    </tbody>
+  </table></div>
+  <!-- Mirrored, not imported: .status-tag, .tl-item, .echip and .attr are still
+       page-local. Kept byte-identical to their sources on purpose so this page
+       shows the real thing; if you change one, change both. Promoting them into
+       gf.css is Danny's call and is listed in the exceptions register. -->
+  <style>
+    .sg-chips { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    .sg-chips .status-tag {
+      border: 1px solid var(--border); color: var(--dim);
+      font-size: var(--fs-xs); padding: 0 .35rem;
+    }
+    .sg-chips .tl-item {
+      display: inline-flex; align-items: center; gap: .35rem;
+      border: 1px solid var(--border); background: var(--panel2);
+      padding: .15rem .45rem; font-size: var(--fs-s);
+    }
+    .sg-chips .echip {
+      font-size: var(--fs-xs); letter-spacing: .06em; padding: 0 .35rem;
+      border: 1px solid currentColor; text-transform: lowercase;
+    }
+    .sg-chips .attr {
+      font-size: var(--fs-xs); padding: 0 .3rem; color: var(--dim);
+      background: var(--bg); border: 1px solid var(--border); text-transform: capitalize;
+    }
+  </style>
+  <div class="demo"><div class="sg-chips">
+    <button class="chip active" type="button">.chip.active</button>
+    <button class="chip" type="button">.chip</button>
+    <button class="chip" type="button" style="color:#8789BE">.chip (legendary)</button>
+    <a class="btn" href="#chips-and-tags" style="text-decoration:none">a link with <span class="wip">WIP</span></a>
+    <span class="status-tag">completed</span>
+    <span class="tl-item">Ferrox Braids <span class="tl-qty">x2</span></span>
+    <span class="echip" style="color: var(--e-cold)">cold</span>
+    <span class="attr">ferocity</span>
+  </div></div>
+  <p class="note">
+    Note the scale jump: the two controls are 34px tall and the five tags are
+    text-height, yet they all carry the same 1px border and the same corners, so
+    the eye groups them. Options if you want them distinguishable - lose the
+    fill on tags, or drop their border for a background, or give chips a shape
+    buttons never use. Nothing has been changed here yet; this is the inventory.
+  </p>
+
+  <h2>Header and nav</h2>
+  <p class="note"><code>.gf-header</code> with the wordmark and <code>.gf-nav</code> links; current page gets <code>aria-current="page"</code>, and an incomplete section carries <code>.wip</code> inside its link. The per-page <code>.tag</code> tagline was removed 2026-08-07 (Danny): the nav already says which page you are on. The wordmark is not a logo: the Third-Party Extensions policy bans Soulbound branding from the tool's name and icon. This very page's header is the live rendering.</p>
+
+  <h2>Table</h2>
+  <p class="note"><code>.gf-table</code> inside a <code>.gf-scroll</code> wrapper when it can overflow.</p>
+  <div class="gf-scroll"><table class="gf-table">
+    <thead><tr><th>Item</th><th>Rarity</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Example row</td><td>epic</td><td>Hover highlights the row</td></tr>
+      <tr><td>Second row</td><td>rare</td><td>Cells wrap anywhere</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Modal</h2>
+  <p class="note"><code>.gf-modal</code> fixed overlay with a <code>.box</code>; square, chrome palette. (index.html's #suggest predates this and keeps its game-font styling until migrated.) Rendered statically below.</p>
+  <div class="demo"><div class="gf-modal modal-demo"><div class="box">
+    <h3>Modal heading</h3>
+    <p class="note" style="margin:0">Body content.</p>
+    <div class="row"><button class="btn" type="button">Cancel</button><button class="btn" type="button">Confirm</button></div>
+  </div></div></div>
+
+  <h2>Toast</h2>
+  <p class="note">
+    <code>#toast</code>, shown with <code>.show</code>; fixed bottom-centre,
+    above the modal overlay. Redesigned 2026-08-07 (was small, accent-blue and
+    the site's last rounded corners): gold fill so it speaks with the same voice
+    as <code>.btn-primary</code>, --fs-m weight 600, and a small rise on entry.
+    This is the live component:
+  </p>
+  <div class="demo"><div class="inline">
+    <button class="btn" type="button" id="fireToast">Fire the toast</button>
+  </div></div>
+
+  <h2>Item cards</h2>
+  <p class="note">
+    The tooltip-fidelity card (<code>.tt</code>, moved into gf.css 2026-08-07 so
+    it can render here). Deliberately off the chrome scale and in
+    <code>--gamefont</code>, because it imitates the in-game tooltip. Title and
+    border colours are <em>data</em>: the renderer applies
+    <code>RARITY_COLORS</code> (title text) and <code>BORDER_COLORS</code>
+    (frames) from index.html's script as inline styles;
+    <code>--tt-legendary</code> must match <code>BORDER_COLORS.legendary</code>.
+    Specimens below are static markup with illustrative values; index.html's
+    <code>ttCard()</code> is the only real producer.
+  </p>
+  <div class="rarity-strip">
+    <div class="tt" style="border-color:#FFFFFF"><div class="tt-title" style="color:#808080;border-color:#FFFFFF">Common</div></div>
+    <div class="tt" style="border-color:#3AC445"><div class="tt-title" style="color:#6cd820;border-color:#3AC445">Uncommon</div></div>
+    <div class="tt" style="border-color:#3A55C4"><div class="tt-title" style="color:#009ef3;border-color:#3A55C4">Rare</div></div>
+    <div class="tt" style="border-color:#713AC4"><div class="tt-title" style="color:#a020f0;border-color:#713AC4">Epic</div></div>
+    <div class="tt" style="border-color:#C4783A"><div class="tt-title" style="color:#EC4D03;border-color:#C4783A">Legendary</div></div>
+  </div>
+  <p class="note" style="margin-top:.8rem">
+    Gear with rolls and requirements; a legendary with the orange effect and
+    signature lines plus the community-corrected badge; a consumable with teal
+    buffs and a recipe. The legendary effect is its own roll, so a copy can
+    drop without one: live cards label it "not guaranteed" and the planner
+    carries a tick for whether your copy has it, which never costs a roll pick.
+  </p>
+  <div class="cards-demo">
+    <div class="tt" style="border-color:#713AC4">
+      <div class="tt-title" style="color:#a020f0;border-color:#713AC4">Ferrox Braids</div>
+      <div class="tt-body">
+        <div class="tt-head"><div class="lines">
+          <div class="tt-sub" style="color:#a020f0">Epic Feet</div>
+          <div class="tt-level">Level 20</div>
+        </div><div class="tt-icon"><span class="noicon">??</span></div></div>
+        <div class="tt-sec"><h4>Primary</h4>
+          <div class="tt-stat">+8 <b>Power</b></div>
+          <div class="tt-stat">+6 <b>Ferocity</b></div>
+        </div>
+        <div class="tt-req-h">Requires:</div>
+        <div class="tt-req">Strength: 24</div>
+        <div class="tt-roll-h">Possible rolls (+2 of):</div>
+        <div class="tt-roll">Knockback +(11-22)</div>
+        <div class="tt-roll">Max Health +(14-27.5)</div>
+        <div class="tt-roll">Health Regen +(0.3-0.55)</div>
+        <div class="tt-src-h">Source:</div>
+        <div class="tt-src">Fractured dungeon chests</div>
+        <div class="tt-flavour">Woven from something that did not want to be caught.</div>
+      </div>
+      <div class="tt-sell"><span class="lbl">Sell: <span class="v">50</span></span><span class="lbl">Tradable: Yes</span></div>
+    </div>
+    <div class="tt" style="border-color:#C4783A">
+      <div class="tt-title" style="color:#EC4D03;border-color:#C4783A">Voidline Belt</div>
+      <div class="tt-body">
+        <div class="tt-head"><div class="lines">
+          <div class="tt-sub" style="color:#EC4D03">Legendary Belt</div>
+          <div class="tt-community">Community corrected</div>
+          <div class="tt-level">Tier 5</div>
+        </div><div class="tt-icon"><span class="noicon">??</span></div></div>
+        <div class="tt-sec">
+          <div class="tt-stat">+15% <b>Void Damage</b></div>
+          <div class="tt-sig">Signature: +1 Void Sphere per cast</div>
+        </div>
+        <div class="tt-fx-h">Legendary effect</div>
+        <div class="tt-fx">Void hits have a 10% chance to open a rift that pulls enemies in.</div>
+        <div class="tt-fx-sub">on hit &middot; 8s cooldown</div>
+        <div class="tt-src-h">Source:</div>
+        <div class="tt-src unknown">??</div>
+        <div class="tt-flavour">The line between here and elsewhere, worn at the waist.</div>
+      </div>
+      <div class="tt-sell"><span class="lbl">Sell: <span class="v">120</span></span><span class="lbl">Tradable: Yes</span></div>
+    </div>
+    <div class="tt" style="border-color:#3AC445">
+      <div class="tt-title" style="color:#6cd820;border-color:#3AC445">Hearty Stew</div>
+      <div class="tt-body">
+        <div class="tt-head"><div class="lines">
+          <div class="tt-sub" style="color:#6cd820">Uncommon Food</div>
+        </div><div class="tt-icon"><span class="noicon">??</span></div></div>
+        <div class="tt-sec">
+          <div class="tt-buff">+12 Max Health for 20 min</div>
+          <div class="tt-buff">+0.4 Health Regen for 20 min</div>
+        </div>
+        <div class="tt-recipe-h">Recipe:</div>
+        <div class="tt-recipe-meta">Cooking Station &middot; Cooking &middot; 10s</div>
+        <div class="tt-ingrow"><span class="tt-recipe">2x Tomato</span></div>
+        <div class="tt-ingrow"><span class="tt-recipe">1x Beef</span></div>
+        <div class="tt-src-h">Source:</div>
+        <div class="tt-src">Crafted</div>
+        <div class="tt-flavour">Tastes like the third day of a long trip.</div>
+      </div>
+      <div class="tt-sell"><span class="lbl">Sell: <span class="v">8</span></span><span class="lbl">Tradable: Yes</span></div>
+    </div>
+  </div>
+
+  <h2 id="exceptions">Exceptions register</h2>
+  <p class="note">
+    Everything that deliberately lives outside the shared components, with its
+    owner and its reason (audit 2026-08-07). If it is not rendered above and not
+    in this list, it is unclassified drift: fix it or register it.
+  </p>
+  <div class="gf-scroll"><table class="gf-table">
+    <thead><tr><th>Exception</th><th>Owner</th><th>Why it is not shared</th></tr></thead>
+    <tbody>
+      <tr><td>Item card internals (fixed 12px section text, .95/1.05rem, 11px roll
+        input, the card grey family #fff / #8d8fa0 / #cfd1dd / #b9a7e6 / #373737)</td>
+        <td>gf.css (.tt block)</td>
+        <td>Game-tooltip fidelity; the card imitates the in-game look, values
+        sampled from it</td></tr>
+      <tr><td>Planner drawer grammar (32px tabs, slot grid, ability slots and
+        dropdown, ranking fill-rows, advice cards, tips, builds cards, hover
+        preview, share view)</td>
+        <td>character.css</td>
+        <td>Killable prototype with its own denser grammar; primary/tertiary and
+        focus treatments mirror the system</td></tr>
+      <tr><td>Drawer muted family (#8b90a8, #b8bacd, #d5d7e4, #575c72, #20222e)</td>
+        <td>character.css</td>
+        <td>2026-08-02 accessibility pass: lifted to &gt;=4.5:1 on the drawer's
+        surfaces at drawer sizes; --dim does not clear that bar everywhere
+        there</td></tr>
+      <tr><td>#suggest modal (game-font grammar, tooltip palette)</td>
+        <td>index.html</td>
+        <td>Predates .gf-modal; speaks the card language on purpose; migrates to
+        .gf-modal eventually</td></tr>
+      <tr><td>Empty states: .empty in the grid (gamefont voice) and on relics
+        (plain chrome)</td>
+        <td>index.html, relics.html</td>
+        <td>Two variants; merge candidate once the trade page's third variant is
+        audited - Danny's call</td></tr>
+      <tr><td>Type tiles and rarity dots (.typetile, .rdot; swatch outline
+        #00000066)</td>
+        <td>index.html</td>
+        <td>Page instances of the chip pattern carrying data colours; the
+        translucent outline keeps light swatches visible on any ground</td></tr>
+      <tr><td>Grid card width 277px</td>
+        <td>index.html (.grid), character.css (.sv-cell)</td>
+        <td>Card layout constant, sized to fit 3-up beside the open drawer at
+        1440px</td></tr>
+      <tr><td>Relic tier-rail numerals (9px, below the 12px floor)</td>
+        <td>relics.html</td>
+        <td>Glyphs on the rail markers, not copy</td></tr>
+      <tr><td>Element chips .echip (.06em, lowercase, --e-* colours)</td>
+        <td>relics.html</td>
+        <td>Element identity chips; distinct from .gf-label and from the drawer's
+        .05em element suffixes (.el)</td></tr>
+      <tr><td>Page-local chip family (.status-tag, .tl-item, .echip, .attr)</td>
+        <td>trade.html, relics.html</td>
+        <td>Each is used on one page today, so none has earned a place in gf.css.
+        The Chips and tags section above mirrors them to render the real thing;
+        that mirror is the drift risk. Promote them when a second page needs one,
+        or when the chip redesign lands</td></tr>
+      <tr><td>Gamefont accent spacings (.03em display headings, .04em header
+        tagline / share title / weapon-slot cap)</td>
+        <td>gf.css, styleguide, character.css</td>
+        <td>Display-size gamefont needs a little air; deliberately not the
+        .09em label spacing</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Footer</h2>
+  <p class="note">
+    The footer below is the live component, including the two policy notices whose
+    wording is fixed by Spiderware's policies and must appear verbatim on every page.
+  </p>
+
+  <footer>
+    <p class="credit">
+      <strong>Soulbound</strong> is made by
+      <a href="https://spiderware.gg" target="_blank" rel="noopener noreferrer">Spiderware</a>
+      (Webb Technology Limited).
+    </p>
+    <!-- Wording fixed by Spiderware's policies (Fan Content, and Third-Party
+         Extensions & Plugins). Both are quoted exactly as published; do not
+         paraphrase, shorten or restyle them away. -->
+    <p class="notice">
+      This project is an independent creation and is not affiliated with, endorsed,
+      or sponsored by Soulbound.
+    </p>
+    <p class="notice">
+      Created using Soulbound content under the terms of the Soulbound Fan Content
+      Policy. This content is not officially affiliated with or endorsed by Soulbound.
+    </p>
+    <p class="colophon">
+      <a href="https://soulbound.game/legal-portal/fan-content/" target="_blank" rel="noopener noreferrer">Fan Content Policy</a>
+      &middot;
+      <a href="https://soulbound.game/legal-portal/third-party-extensions/" target="_blank" rel="noopener noreferrer">Third-Party Extensions Policy</a>
+      &middot; Tooltip font: Bird Seed by ChevyRay
+    </p>
+  </footer>
+
+  <div id="toast">Saved to the build</div>
+  <script>
+    // the one bit of script on this page: fire the live toast component
+    (function () {
+      var t = document.getElementById('toast'), timer;
+      document.getElementById('fireToast').addEventListener('click', function () {
+        t.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+      });
+    })();
+  </script>
+</body>
+</html>

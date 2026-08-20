@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gearforge</title>
+<link rel="stylesheet" href="gf.css">
+<link rel="stylesheet" href="character.css">
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<style>
+  /* Tokens, fonts, the square-corners reset and the shared components
+     (control bar, chips, buttons, inputs, toast, footer) live in gf.css,
+     the design-system source of truth documented in styleguide.html.
+     Only page-specific rules belong below. */
+  body {
+    background: var(--bg); color: var(--text);
+    font: var(--fs-m)/1.5 var(--uifont); /* was off-token 15px; merged 2026-08-07 */
+    padding: 1.5rem; max-width: var(--page-w); margin: 0 auto;
+    transition: padding-right .25s ease;
+  }
+  /* planner mode: the drawer (character.css) takes the right edge and the
+     content squishes out of its way rather than hiding under it. The max-width
+     grows by the drawer's width so a big screen keeps its 4 columns; smaller
+     ones squish to 3 (277px cards fit 3-up at 1440), tiny ones overlay. */
+  body.planner {
+    padding-right: calc(var(--drawer-w, 380px) + 1.5rem);
+    max-width: calc(var(--page-w) + var(--drawer-w, 380px) + 1.5rem);
+  }
+  @media (max-width: 900px) { body.planner { padding-right: 1.5rem; } }
+
+  /* the page header is the gf.css .gf-header/.gf-nav component */
+
+  /* controls: .controls/.crow/.flabel/.fgroup and the chip/select/.btn set
+     are gf.css components; #search is this page's instance of the pattern */
+  /* #search is the .gf-input component (audit 2026-08-07: it duplicated the
+     class rule for rule); only its bar layout is local */
+  #search { flex: 1; min-width: 240px; }
+  #typegrid, #raritydots { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .typetile img { width: 18px; height: 18px; object-fit: contain; image-rendering: pixelated; }
+  .typetile .lbl { text-transform: capitalize; }
+  .rdot .sw { width: 11px; height: 11px; flex: none; border: 1px solid #00000066; }
+  #clearFilters[hidden] { display: none; }
+
+  /* ---------- cards ---------- */
+  .grid {
+    display: grid; gap: .6rem;
+    grid-template-columns: repeat(auto-fill, minmax(277px, 1fr));
+    align-items: stretch;
+  }
+  /* item cards (.tt-*) and their planner block moved to gf.css on
+     2026-08-07 so styleguide.html can render the card variants;
+     .grid stays here because it is page layout, not the card */
+
+  .empty { color: var(--dim); padding: 2rem; text-align: center; grid-column: 1/-1; font-family: var(--gamefont); }
+  .empty button {
+    background: var(--panel); border: 1px solid var(--border); color: var(--text);
+    font-family: var(--gamefont); font-size: var(--fs-m);
+    padding: .45rem 1rem; cursor: pointer; margin-top: .8rem;
+  }
+  .empty button:hover { border-color: var(--tt-border); }
+  /* text values from .gf-muted (the 2026-08-07 merge); layout stays local */
+  .kbdhint { color: var(--dim); font-size: var(--fs-s); text-align: center; margin-top: -.9rem; margin-bottom: 1rem; }
+  .kbdhint kbd {
+    background: var(--panel2); border: 1px solid var(--border);
+    padding: 0 .3rem; font-family: var(--gamefont); font-size: var(--fs-xs); color: var(--dim);
+  }
+  /* #toast and the footer (incl. .notice/.credit/.colophon) are gf.css components */
+</style>
+</head>
+<body>
+  <!-- Wordmark, not a logo: the Third-Party Extensions policy bans the
+       Soulbound name/logo/branding from a fan tool's name and icon (#14).
+       Soulbound stays credited in the footer, which is attribution. -->
+  <header class="gf-header">
+    <h1><img class="logo" src="gearforge-logo.svg" alt="Gearforge"></h1>
+    <nav class="gf-nav" aria-label="Site">
+      <a href="index.html" aria-current="page">Items</a>
+      <a href="relics.html">Abilities &amp; Relics<span class="wip">WIP</span></a>
+      <a href="trade.html">Trade<span class="wip">WIP</span></a>
+    </nav>
+  </header>
+
+  <!-- build planner drawer: fixed to the right edge by character.css, slides
+       in when body.planner is set, empty and off-screen until then -->
+  <div id="charsheet"></div>
+
+  <div class="controls">
+    <div class="crow">
+      <input id="search" class="gf-input" type="search" autofocus
+             placeholder="Search by name, stat or slot&hellip;"
+             title="Also matches stats an item can roll, so &quot;cooldown&quot; finds everything that rolls it">
+      <button id="buildBtn" type="button" aria-pressed="false">Build planner <span class="wip">WIP</span></button>
+    </div>
+    <div class="crow">
+      <span class="flabel" id="lblType">Type</span>
+      <div id="typegrid" role="group" aria-labelledby="lblType"></div>
+    </div>
+    <div class="crow">
+      <span class="flabel" id="lblRarity">Rarity</span>
+      <div id="raritydots" role="group" aria-labelledby="lblRarity"></div>
+    </div>
+    <div class="crow">
+      <label class="flabel" for="fSlot">Slot</label>
+      <select id="fSlot"><option value="">Any</option></select>
+      <span class="fgroup">
+        <label class="flabel" for="fObtain">Source</label>
+        <select id="fObtain">
+          <option value="">Any</option>
+        </select>
+      </span>
+      <span class="fgroup">
+        <label class="flabel" for="fSort">Sort</label>
+        <select id="fSort">
+          <option value="">Default</option>
+          <option value="name_asc">Name: A to Z</option>
+          <option value="name_desc">Name: Z to A</option>
+          <option value="rarity_desc">Rarity: high to low</option>
+          <option value="rarity_asc">Rarity: low to high</option>
+          <option value="level_desc">Level: high to low</option>
+          <option value="level_asc">Level: low to high</option>
+          <option value="gold_desc">Gold: high to low</option>
+          <option value="gold_asc">Gold: low to high</option>
+        </select>
+      </span>
+      <button id="clearFilters" class="btn" hidden>Clear filters</button>
+    </div>
+  </div>
+  <p class="kbdhint">
+    Search covers stat names too, so &ldquo;cooldown&rdquo; finds everything that rolls it.
+    <kbd>/</kbd> to search, <kbd>Esc</kbd> to clear.
+  </p>
+
+  <div class="grid" id="grid"></div>
+  <div id="toast">Copied!</div>
+
+  <footer>
+    <p class="credit">
+      <strong>Soulbound</strong> is made by
+      <a href="https://spiderware.gg" target="_blank" rel="noopener noreferrer">Spiderware</a>
+      (Webb Technology Limited). Every item, name, icon and piece of art here is theirs,
+      and the game is worth your time:
+      <a href="https://soulbound.game" target="_blank" rel="noopener noreferrer">soulbound.game</a>.
+    </p>
+    <p class="credit">
+      The item data comes from the community-run
+      <a href="https://wiki.soulbound.game" target="_blank" rel="noopener noreferrer">Soulbound Wiki</a>,
+      read through its public API. Thank you to everyone who writes and looks after
+      those pages. This is only ever as good as their work.
+    </p>
+    <p class="credit">
+      Legendary effects, hidden stats and drop chances come from
+      <a href="https://arcadia.carl-prewitt.com" target="_blank" rel="noopener noreferrer">Arcadia</a>
+      by Carl Prewitt (<a href="https://github.com/rages4calm/arcadia" target="_blank" rel="noopener noreferrer">MIT</a>),
+      a fellow fan project. Those values are their measurements, not ours, and the
+      drop and proc chances predate the 2026-07-28 patch, so they may be stale.
+    </p>
+    <p class="disclaimer">
+      Numbers here are worked out by watching the game and comparing notes, so they
+      can be wrong. Where nothing is known it says <span class="q">??</span> rather
+      than guessing. Trust your in-game stat panel over anything on this page.
+    </p>
+    <!-- Wording fixed by Spiderware's policies (Fan Content, and Third-Party
+         Extensions & Plugins). Both are quoted exactly as published; do not
+         paraphrase, shorten or restyle them away. -->
+    <p class="notice">
+      This project is an independent creation and is not affiliated with, endorsed,
+      or sponsored by Soulbound.
+    </p>
+    <p class="notice">
+      Created using Soulbound content under the terms of the Soulbound Fan Content
+      Policy. This content is not officially affiliated with or endorsed by Soulbound.
+    </p>
+    <p class="colophon">
+      <a href="https://soulbound.game/legal-portal/fan-content/" target="_blank" rel="noopener noreferrer">Fan Content Policy</a>
+      &middot;
+      <a href="https://soulbound.game/legal-portal/third-party-extensions/" target="_blank" rel="noopener noreferrer">Third-Party Extensions Policy</a>
+      &middot; Tooltip font: Bird Seed by ChevyRay
+    </p>
+  </footer>
+
+<script src="items.js"></script>
+<script>
+  const HIDDEN_TYPES = new Set(['relic', 'container', 'station',
+    'emote', 'follower', 'furniture', 'cosmetic']);
+  const items = DB.items.filter(i => !HIDDEN_TYPES.has(i.type));
+  const RARITY_COLORS = DB._meta.rarity_colors;
+  // card border colours differ from the title-text colours (sampled in-game)
+  const BORDER_COLORS = { common: '#FFFFFF', uncommon: '#3AC445', rare: '#3A55C4',
+    epic: '#713AC4', legendary: '#C4783A' };
+  const RANK = { common: 1, uncommon: 2, rare: 3, epic: 4, legendary: 5 };
+  const PRIMARY_STATS = ['power', 'precision', 'focus', 'ferocity', 'vitality', 'will'];
+  const PERCENT_STATS = new Set(['critical_strike_chance', 'critical_strike_damage',
+    'attack_speed', 'heavy_hit_chance', 'dodge_chance', 'cooldown_reduction', 'power_healing',
+    'dot_interval', 'duration', 'aoe_radius']);
+  const LABEL_WORDS = { aoe: 'AoE', dot: 'DoT', hp: 'HP' };
+  // the power_* keys read badly word-for-word ("Power Ethereal"); show them the
+  // way the in-game stat panel does. Must sit above the search-haystack loop,
+  // which calls statLabel before the rest of the script has run.
+  const LABEL_OVERRIDES = {
+    power_physical: 'Physical Damage', power_fire: 'Fire Damage',
+    power_cold: 'Cold Damage', power_lightning: 'Lightning Damage',
+    power_void: 'Void Damage', power_ethereal: 'Ethereal Damage',
+    power_explosive: 'Explosive Damage', power_healing: 'Healing Power',
+    power_shielding: 'Shield Power',
+  };
+  const TYPE_ICONS = {
+    gear: 'icons/Iron_Cuirass.png',
+    weapon: 'icons/Basic_Claymore_icon.png',
+    tool: 'icons/Astralite_Pickaxe_icon.png',
+    consumable: 'icons/Ironclad_Stim.png',
+    food: 'icons/Beef_Burger_Food.png',
+    fish: 'icons/Catfish.png',
+    material: 'icons/Iron_Bar.png',
+    item: 'icons/Aluminium_Scrap.png',
+    station: 'icons/Kitchen.png',
+    cosmetic: 'icons/Anime_Black.gif',
+    mount: 'icons/Koi_Fish_Mount.png',
+    follower: 'icons/Blitzbit_Icon.png',
+    furniture: 'icons/Basic_3-seater_Sofa_-_Orange.png',
+    relic: 'Sprites/sRelicIconDamage/sRelicIconDamage_0.png',
+    container: 'Sprites/sHCMMetalLockbox/sHCMMetalLockbox_0.png',
+    currency: 'Sprites/sItemGold/sItemGold_0.png',
+  };
+  // Captured before anything runs. The first render() calls writeUrl(), which
+  // rewrites the hash down to the filter params it knows about, so by the time
+  // character.js loads a #build= link is already gone from the address bar.
+  const INITIAL_HASH = location.hash.replace(/^#/, '');
+  const grid = document.getElementById('grid');
+  const toast = document.getElementById('toast');
+  const search = document.getElementById('search');
+  const fSlot = document.getElementById('fSlot');
+  const fObtain = document.getElementById('fObtain');
+  const fSort = document.getElementById('fSort');
+
+  // name -> item, for deciding whether a recipe ingredient gets a link
+  const NAME_INDEX = new Map();
+  for (const i of items) if (i.name) NAME_INDEX.set(i.name.toLowerCase(), i);
+
+  // Search haystack. Stat names are included both raw (critical_strike_chance)
+  // and as displayed (Critical Strike Chance) so "crit", "cooldown" or
+  // "dot_potency" all hit. Roll affixes count too: an item you can roll
+  // cooldown reduction on is a cooldown reduction item as far as search cares.
+  for (const i of items) {
+    const bits = [i.name, i.id, i.subtype, i.slot, i.type, i.set, i.rarity];
+    if (i.stats) {
+      for (const k of Object.keys(i.stats)) bits.push(k, statLabel(k));
+    }
+    if (i.roll && i.roll.affixes) {
+      for (const a of i.roll.affixes) bits.push(a.stat, statLabel(a.stat));
+    }
+    if (i.recipes) {
+      // "ginseng" finds what ginseng crafts into; "craftable" finds everything
+      // with a recipe; station and skill names count too
+      bits.push('craftable');
+      for (const r of i.recipes) {
+        bits.push(r.station, r.skill);
+        for (const m of r.materials) bits.push(m.name);
+      }
+    }
+    if (i.arcadia) {
+      // legendary effects and hidden stats are searchable: "burn" should find
+      // the items that proc burns
+      const a = i.arcadia;
+      if (a.effect) bits.push(a.effect.desc, a.effect.trigger, a.effect.scope);
+      if (a.wiki_fx) bits.push(a.wiki_fx.n, a.wiki_fx.d);
+      if (a.hidden) bits.push(a.hidden);
+    }
+    i._search = bits.filter(Boolean).join(' ').toLowerCase();
+  }
+  const typegrid = document.getElementById('typegrid');
+  const raritydots = document.getElementById('raritydots');
+  const activeTypes = new Set();
+  const activeRarities = new Set();
+
+  // type tiles in data (= display) order
+  const typeOrder = [];
+  for (const i of items) if (i.type && i.source !== 'datamined' && !typeOrder.includes(i.type)) typeOrder.push(i.type);
+  const typeTiles = new Map();
+  for (const t of typeOrder) {
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'chip typetile';
+    tile.setAttribute('aria-pressed', 'false');
+    tile.innerHTML = (TYPE_ICONS[t] ? '<img src="' + TYPE_ICONS[t] + '" alt="">' : '')
+      + '<span class="lbl">' + t + '</span>';
+    tile.addEventListener('click', () => {
+      activeTypes.has(t) ? activeTypes.delete(t) : activeTypes.add(t);
+      syncTile(t);
+      render();
+    });
+    typeTiles.set(t, tile);
+    typegrid.appendChild(tile);
+  }
+  function syncTile(t) {
+    const tile = typeTiles.get(t);
+    if (!tile) return;
+    const on = activeTypes.has(t);
+    tile.classList.toggle('active', on);
+    tile.setAttribute('aria-pressed', String(on));
+  }
+
+  const rarityDots = new Map();
+  for (const r of Object.keys(RANK)) {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'chip rdot';
+    dot.innerHTML = '<span class="sw" style="background:' + RARITY_COLORS[r] + '"></span>' +
+      '<span class="lbl">' + cap(r) + '</span>';
+    dot.setAttribute('aria-pressed', 'false');
+    dot.addEventListener('click', () => {
+      activeRarities.has(r) ? activeRarities.delete(r) : activeRarities.add(r);
+      syncDot(r);
+      render();
+    });
+    rarityDots.set(r, dot);
+    raritydots.appendChild(dot);
+  }
+  function syncDot(r) {
+    const dot = rarityDots.get(r);
+    if (!dot) return;
+    const on = activeRarities.has(r);
+    dot.classList.toggle('active', on);
+    dot.setAttribute('aria-pressed', String(on));
+  }
+
+  for (const v of [...new Set(items.map(i => i.slot).filter(Boolean))].sort()) fSlot.add(new Option(v, v));
+
+  // The Source filter lists the dungeons items drop in. Dungeon-shaped sources
+  // are API-sourced and always carry " · " (region · difficulty); wiki-prose
+  // sources ("Events / store", "Crafted at ...") never do, so they are left
+  // out. dungeonLabel returns the region/dungeon name (the part before the
+  // middot) or null for a non-dungeon source.
+  function dungeonLabel(src) {
+    return src.includes(' · ') ? src.split(' · ')[0].trim() : null;
+  }
+  // Source-select predicate: "" passes all (handled by the caller); "__none__"
+  // keeps items with no source at all; a dungeon label keeps items dropping there.
+  function matchObtain(i) {
+    const srcs = (i.sources || []).filter(Boolean);
+    if (fObtain.value === '__none__') return !srcs.length;
+    return srcs.some(s => dungeonLabel(s) === fObtain.value);
+  }
+  const dungeons = new Set();
+  for (const i of items) if (i.sources) for (const s of i.sources) {
+    const d = dungeonLabel(s);
+    if (d) dungeons.add(d);
+  }
+  // A-Z groups a region's own entries together (all "Eastern Reach - ..." adjacent)
+  for (const d of [...dungeons].sort()) fObtain.add(new Option(d, d));
+  // preserves the old "Unknown (??)" utility: an item with no source at all
+  fObtain.add(new Option('No known source (??)', '__none__'));
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+  }
+
+  function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+  function fmtNum(n) { return Number.isInteger(n) ? n : +n.toFixed(2); }
+  function statLabel(k) {
+    return LABEL_OVERRIDES[k] ||
+      k.split('_').map(w => LABEL_WORDS[w] || cap(w)).join(' ');
+  }
+  function isPercent(k) {
+    // power_* are the elemental damage / healing / shielding percentages
+    // (plain 'power' is the flat primary stat and never matches)
+    return PERCENT_STATS.has(k) || k.startsWith('resistance_') ||
+      k.startsWith('power_') || k === 'movement_speed' || k === 'defense_rate';
+  }
+  function fmtStat(k, v) {
+    return (v < 0 ? '' : '+') + v + (isPercent(k) ? '%' : '') + ' <b>' + statLabel(k) + '</b>';
+  }
+
+  function splitStats(stats) {
+    const primary = [], secondary = [], reqs = [];
+    if (stats) for (const [k, v] of Object.entries(stats)) {
+      if (k.endsWith('_req') || k === 'skill_level') {
+        reqs.push([k === 'skill_level' ? 'Skill Level' : statLabel(k.slice(0, -4)), v]);
+      } else if (PRIMARY_STATS.includes(k)) {
+        primary.push([k, v]);
+      } else {
+        secondary.push([k, v]);
+      }
+    }
+    return { primary, secondary, reqs };
+  }
+
+  function iconHtml(it) {
+    const src = it.icon_local || it.icon_url;
+    return src
+      ? '<img loading="lazy" src="' + src + '" alt="" onerror="this.outerHTML=\'<span class=noicon>?</span>\'">'
+      : '<span class="noicon">?</span>';
+  }
+
+  // applied: rolls chosen in the build planner ({stat,value}[]); when given,
+  // the card renders like the real equipped copy - chosen rolls under
+  // Secondary, no "Possible rolls" pool
+  // Does this item have a legendary effect to speak of? Legendary effects are
+  // their OWN roll (Danny, in game 2026-08-07): a legendary copy may drop
+  // without one, so this asks what the item CAN have, never what a copy does.
+  // The carrier is Arcadia's effect / the wiki's named effect; buffs lines
+  // catch the one legendary the wiki transcribed directly.
+  function hasLegendaryFx(it) {
+    if (!it || it.rarity !== 'legendary') return false;
+    const a = it.arcadia;
+    return !!((a && (a.effect || a.wiki_fx)) || (it.buffs && it.buffs.length));
+  }
+
+  // copyFx is tri-state: undefined = the database view (show the effect and
+  // say it is not guaranteed), true = this copy has it, false = this copy
+  // does not, so the effect block is replaced by a line saying so.
+  function ttCard(it, rc, bc, applied, copyFx) {
+    const card = document.createElement('div');
+    card.className = 'tt';
+    card.style.borderColor = bc;
+    const { primary, secondary, reqs } = splitStats(it.stats);
+    const subBits = [];
+    if (it.rarity) subBits.push(cap(it.rarity));
+    subBits.push(cap(it.subtype || it.slot || it.type));
+    // datamined-only entries: label what they are and what clicking does -
+    // a bare internal id in a tall empty frame explained nothing (UX audit #4)
+    if (it.source === 'datamined') card.classList.add('datamined');
+    let h = '<div class="tt-title" style="color:' + rc + ';border-color:' + bc + '">' +
+      (it.name || it.id) +
+      '<span class="tt-acts">' +
+      (it.url ? '<button type="button" class="tt-act" data-wiki data-tip="Open the wiki page"' +
+        ' aria-label="Open the wiki page">&#8599;</button>' : '') +
+      '</span></div>';
+    h += '<div class="tt-body">';
+    h += '<div class="tt-head"><div class="lines">';
+    h += '<div class="tt-sub" style="color:' + rc + '">' + subBits.join(' ') + '</div>';
+    if (it.community) {
+      h += '<div class="tt-community" data-tip="' +
+        ((it.community.note || '') + ' (' + it.community.by + ', ' + it.community.date + ')').replace(/"/g, '&quot;') +
+        '">' + (it.community.fields.includes('new') ? 'community-added' : 'community-verified') +
+        ' ' + it.community.date + '</div>';
+    }
+    if (it.set) h += '<div class="tt-level">Set: ' + it.set + '</div>';
+    if (it.level != null) h += '<div class="tt-level">Level ' + it.level + '</div>';
+    if (it.tier != null) h += '<div class="tt-level">Tier ' + it.tier + '</div>';
+    h += '</div><div class="tt-icon">' + iconHtml(it) + '</div></div>';
+
+    if (it.legacy_stats) h += '<div class="tt-legacy">(pre-rework stat data)</div>';
+    if (primary.length) {
+      h += '<div class="tt-sec"><h4>Primary</h4>' +
+        primary.map(([k, v]) => '<div class="tt-stat">' + fmtStat(k, v) + '</div>').join('') + '</div>';
+    }
+    const rolled = (applied && applied.length)
+      ? applied.map(r => '<div class="tt-stat">' + fmtStat(r.stat, r.value) + '</div>').join('')
+      : '';
+    if (secondary.length || rolled) {
+      h += '<div class="tt-sec"' + (rolled ? ' data-tip="Includes the rolls picked in the build planner"' : '') + '>' +
+        (primary.length ? '<h4>Secondary</h4>' : '') +
+        secondary.map(([k, v]) => '<div class="tt-stat">' + fmtStat(k, v) + '</div>').join('') +
+        rolled + '</div>';
+    }
+    // On a legendary, the signature buffs line IS the legendary effect, so a
+    // copy marked without one must not show it. Consumable and epic buffs are
+    // untouched: only legendary effects are a roll.
+    if (it.buffs && !(copyFx === false && it.rarity === 'legendary')) {
+      // gear/weapon buffs are signature proc lines, orange in-game (Voidline
+      // Belt finding); consumable buffs stay teal
+      const buffCls = (it.type === 'gear' || it.type === 'weapon') ? 'tt-sig' : 'tt-buff';
+      h += '<div class="tt-sec">' + it.buffs.map(b =>
+        '<div class="' + (/^(consume|duration)/i.test(b) ? 'tt-white' : buffCls) + '">' + b + '</div>'
+      ).join('') + '</div>';
+    }
+    // Arcadia layer: displayed as theirs, never as ours. Legendary effects only
+    // exist on legendary copies (their 20-with/33-without finding), so the
+    // effect block renders on the legendary variant alone. And not even every
+    // legendary copy has one: the effect is its own roll, so the block says
+    // what the item can have, and copyFx says what a specific copy does.
+    const arc = it.arcadia;
+    if (copyFx === false && hasLegendaryFx(it)) {
+      h += '<div class="tt-fx-h">Legendary effect</div>' +
+        '<div class="tt-fx-sub">This copy does not have one.</div>';
+    } else if (arc && it.rarity === 'legendary' && (arc.effect || arc.wiki_fx)) {
+      h += '<div class="tt-fx-h" data-tip="Sourced from Arcadia (see footer)">Legendary effect' +
+        (copyFx === true
+          ? ''
+          : ' <span class="tt-fx-sub">(its own roll, not guaranteed)</span>') +
+        '</div>';
+      if (arc.effect) {
+        const fx = arc.effect;
+        h += '<div class="tt-fx">' + (fx.desc || fx.ability_id) + '</div>' +
+          '<div class="tt-fx-sub">' + (fx.trigger || '').replace(/_/g, ' ') +
+          (fx.scope ? ' &middot; ' + fx.scope : '') +
+          (fx.chance != null ? ' &middot; ' + fx.chance + '% <span data-tip="Arcadia marks chances stale since the 2026-07-28 patch">(stale)</span>' : '') +
+          '</div>';
+      } else {
+        h += '<div class="tt-fx">' + arc.wiki_fx.n + ': ' + arc.wiki_fx.d +
+          ' <span class="tt-fx-sub">(wiki-named, unmeasured)</span></div>';
+      }
+    }
+    if (arc && arc.hidden) {
+      h += '<div class="tt-hidden" data-tip="Stat the in-game tooltip never prints. Sourced from Arcadia (see footer)">Hidden: ' +
+        arc.hidden + '</div>';
+    }
+    if (it.roll && !rolled) {
+      // picks == null: official envelope roll - the API publishes the affix
+      // pool and ranges but not how many lines a copy gets
+      h += '<div class="tt-roll-h">' + (it.roll.picks != null
+        ? 'Possible rolls (+' + it.roll.picks + ' of):'
+        : 'Possible rolls:') + '</div>' +
+        it.roll.affixes.map(a => {
+          const unit = isPercent(a.stat) ? '%' : '';
+          const sign = a.min < 0 ? '' : '+';
+          const range = a.min === a.max
+            ? sign + fmtNum(a.min) + unit
+            : sign + '(' + fmtNum(a.min) + '–' + fmtNum(a.max) + ')' + unit;
+          return '<div class="tt-roll">' + statLabel(a.stat) + ' ' + range + '</div>';
+        }).join('');
+    }
+    if (reqs.length) {
+      h += '<div class="tt-req-h">Requires:</div>' +
+        reqs.map(([label, v]) => '<div class="tt-req">' + label + ': ' + v + '</div>').join('');
+    }
+    // recipes parsed from the wiki's Creation/Crafting tables; ingredients we
+    // have a card for become links (they set the search box to that item)
+    if (it.recipes) {
+      for (const r of it.recipes) {
+        h += '<div class="tt-recipe-h">Recipe:</div>';
+        const meta = [];
+        if (r.station) meta.push(r.station + (r.station_level ? ' (Lv ' + r.station_level + ')' : ''));
+        if (r.skill) meta.push(r.skill + (r.skill_level != null ? ' ' + r.skill_level : ''));
+        if (r.time) meta.push(r.time);
+        // a bare "Cooking" meta duplicates the Source line on every food card
+        if (meta.length && meta.join('') !== 'Cooking') {
+          h += '<div class="tt-recipe-meta">' + meta.join(' &middot; ') + '</div>';
+        }
+        for (const m of r.materials) {
+          const ingr = NAME_INDEX.get(m.name.toLowerCase());
+          const src = ingr && (ingr.icon_local || ingr.icon_url);
+          const label = esc((m.qty ? m.qty + '× ' : '') + m.name);
+          h += '<div class="tt-recipe tt-ingrow">' +
+            (src ? '<img loading="lazy" src="' + src + '" alt="" onerror="this.remove()">' : '') +
+            (ingr
+              ? '<button type="button" class="tt-ing" data-ing="' + esc(m.name) + '">' + label + '</button>'
+              : '<span>' + label + '</span>') +
+            '</div>';
+        }
+      }
+    }
+    if (it.used_in) {
+      h += '<div class="tt-recipe-h">Used to craft:</div><div class="tt-recipe">' +
+        it.used_in.map(n =>
+          '<button type="button" class="tt-ing" data-ing="' + esc(n) + '">' + esc(n) + '</button>'
+        ).join(', ') + '</div>';
+    }
+    if (it.source === 'datamined') {
+      h += '<div class="tt-dm">Datamined ID - the wiki has no page for this yet.<br>' +
+        'Click the card to copy the ID.</div>';
+    } else if (!it.url && it.source === 'api') {
+      h += '<div class="tt-dm">No wiki page yet - from the official API.<br>' +
+        'Click the card to copy the ID.</div>';
+    }
+    // a known drop chance directly under "Source: ??" read as a contradiction
+    // (audit #12); when the drop line is all we have, let it BE the source line
+    const dropKnown = arc && arc.drop && arc.drop.chance != null;
+    // the API dungeon union made source lists long, so the full list lives in
+    // a hover tooltip; the card shows one line (Danny, 2026-08-07). A single
+    // source still prints directly - hiding one line behind a hover is worse.
+    if (it.sources && it.sources.length === 1) {
+      h += '<div class="tt-src-h">Source:</div><div class="tt-src">' + it.sources[0] + '</div>';
+    } else if (it.sources && it.sources.length) {
+      h += '<div class="tt-src-h tt-srcs">Source: ' +
+        '<span class="tt-src">' + it.sources.length + ' known locations</span>' +
+        '<div class="tt-srcpop">' +
+        it.sources.map(s => '<div class="tt-src">' + s + '</div>').join('') +
+        '</div></div>';
+    } else {
+      h += '<div class="tt-src-h">Source:</div>' +
+        (dropKnown ? '' : '<div class="tt-src unknown">??</div>');
+    }
+    if (arc && arc.drop && arc.drop.chance != null) {
+      // captured server value: Arcadia's, credited in the footer; the internal
+      // table name stays out of the visible text but reachable on hover
+      const pct = +(arc.drop.chance * 100).toPrecision(3);
+      h += '<div class="tt-src tt-drop" data-tip="' + arc.drop.table +
+        ' &middot; from Arcadia, captured 2026-07, may be stale">Drop chance: ' +
+        pct + '%</div>';
+    }
+    if (it.examine) h += '<div class="tt-flavour">' + it.examine + '</div>';
+    h += '</div>';
+    if (it.value != null || it.tradeable) {
+      h += '<div class="tt-sell" style="border-color:' + bc +
+        '"><span><span class="lbl">Sell:</span> <span class="v">' +
+        (it.value != null ? it.value : '?') + ' &#129689;</span></span>' +
+        (it.tradeable ? '<span class="lbl">Tradable: ' + cap(it.tradeable) + '</span>' : '') + '</div>';
+    }
+    card.innerHTML = h;
+    return card;
+  }
+
+  // nulls always sort last regardless of direction: an item with no recorded
+  // gold value is not "cheapest", it is unknown
+  function byNum(get, dir) {
+    return (a, b) => {
+      const x = get(a), y = get(b);
+      if (x == null && y == null) return 0;
+      if (x == null) return 1;
+      if (y == null) return -1;
+      return dir * (x - y);
+    };
+  }
+  const SORTS = {
+    name_asc: (a, b) => (a.name || '').localeCompare(b.name || ''),
+    name_desc: (a, b) => (b.name || '').localeCompare(a.name || ''),
+    rarity_desc: byNum(i => RANK[i.rarity] ?? null, -1),
+    rarity_asc: byNum(i => RANK[i.rarity] ?? null, 1),
+    level_desc: byNum(i => i.level, -1),
+    level_asc: byNum(i => i.level, 1),
+    gold_desc: byNum(i => i.value, -1),
+    gold_asc: byNum(i => i.value, 1),
+  };
+
+  const clearBtn = document.getElementById('clearFilters');
+
+  function anyFilterActive() {
+    return !!(search.value.trim() || activeTypes.size || activeRarities.size ||
+      fSlot.value || fObtain.value || fSort.value);
+  }
+
+  function clearFilters() {
+    search.value = '';
+    for (const t of [...activeTypes]) { activeTypes.delete(t); syncTile(t); }
+    for (const r of [...activeRarities]) { activeRarities.delete(r); syncDot(r); }
+    fSlot.value = ''; fObtain.value = ''; fSort.value = '';
+    render();
+    search.focus();
+  }
+  clearBtn.addEventListener('click', clearFilters);
+
+  // ---- filter state in the URL hash, so a view can be bookmarked or shared ----
+  let restoring = false;
+  function writeUrl() {
+    if (restoring) return;
+    const p = new URLSearchParams();
+    if (search.value.trim()) p.set('q', search.value.trim());
+    if (activeTypes.size) p.set('type', [...activeTypes].join(','));
+    if (activeRarities.size) p.set('rarity', [...activeRarities].join(','));
+    if (fSlot.value) p.set('slot', fSlot.value);
+    if (fObtain.value) p.set('obtain', fObtain.value);
+    if (fSort.value) p.set('sort', fSort.value);
+    // while the shared-build view is up, keep its payload in the bar so the
+    // recipient can re-copy the link from the address bar (character.js sets it)
+    if (window.SHARE_HASH) p.set('build', window.SHARE_HASH);
+    const s = p.toString();
+    history.replaceState(null, '', s ? '#' + s : location.pathname);
+  }
+
+  function readUrl() {
+    const raw = location.hash.replace(/^#/, '');
+    if (!raw) return;
+    const p = new URLSearchParams(raw);
+    restoring = true;
+    search.value = p.get('q') || '';
+    for (const t of (p.get('type') || '').split(',').filter(Boolean)) {
+      if (typeTiles.has(t)) { activeTypes.add(t); syncTile(t); }
+    }
+    for (const r of (p.get('rarity') || '').split(',').filter(Boolean)) {
+      if (rarityDots.has(r)) { activeRarities.add(r); syncDot(r); }
+    }
+    // only accept values the selects actually offer, so a stale link cannot
+    // wedge the UI into a filter with no way to see it is set
+    const setIfValid = (sel, v) => {
+      if (v && [...sel.options].some(o => o.value === v)) sel.value = v;
+    };
+    setIfValid(fSlot, p.get('slot'));
+    setIfValid(fObtain, p.get('obtain'));
+    setIfValid(fSort, p.get('sort'));
+    restoring = false;
+  }
+
+  function render() {
+    const q = search.value.trim().toLowerCase();
+    const shown = items.filter(i =>
+      (!q || i._search.includes(q)) &&
+      (i.source !== 'datamined' || q) &&
+      (!activeTypes.size || activeTypes.has(i.type)) &&
+      (!activeRarities.size || activeRarities.has(i.rarity)) &&
+      (!fSlot.value || i.slot === fSlot.value) &&
+      (!fObtain.value || matchObtain(i))
+    );
+    const sorter = SORTS[fSort.value];
+    if (sorter) shown.sort(sorter);
+    clearBtn.hidden = !anyFilterActive();
+    writeUrl();
+    grid.innerHTML = '';
+    if (!shown.length) {
+      grid.innerHTML = '<div class="empty">No items match.' +
+        (anyFilterActive()
+          ? '<br><button id="emptyClear">Clear filters</button>'
+          : '') + '</div>';
+      const ec = document.getElementById('emptyClear');
+      if (ec) ec.addEventListener('click', clearFilters);
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    for (const it of shown) {
+      // no rarity (materials etc.) renders as common
+      const rkey = (it.rarity && RARITY_COLORS[it.rarity]) ? it.rarity : 'common';
+      const card = ttCard(it, RARITY_COLORS[rkey], BORDER_COLORS[rkey]);
+      if (it.url) {
+        card.querySelector('[data-wiki]').addEventListener('click', e => {
+          e.stopPropagation();
+          window.open(it.url, '_blank', 'noopener');
+        });
+      } else {
+        const copyKey = it.id || it.name;
+        card.classList.add('copyable');
+        card.tabIndex = 0; // keyboard: focus + Enter copies, same as click
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', 'Copy the id ' + copyKey);
+        const copy = () => {
+          copyText(copyKey);
+          toast.textContent = 'Copied ' + copyKey;
+          toast.classList.add('show');
+          clearTimeout(toast._t);
+          toast._t = setTimeout(() => toast.classList.remove('show'), 1200);
+        };
+        card.addEventListener('click', copy);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); copy(); }
+        });
+      }
+      // ingredient / used-in links: jump the search to that item
+      for (const b of card.querySelectorAll('[data-ing]')) {
+        b.addEventListener('click', e => {
+          e.stopPropagation();
+          search.value = b.getAttribute('data-ing');
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+      window.CharSheet?.decorateCard(card, it);
+      frag.appendChild(card);
+    }
+    grid.appendChild(frag);
+  }
+
+  // Toast helper. character.js calls this global for its build notifications,
+  // so it lives in the page script rather than inside any one feature.
+  function showToast(msg, ms) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.classList.remove('show'), ms || 2200);
+  }
+
+  let searchTimer;
+  search.addEventListener('input', () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(render, 120);
+  });
+  [fSlot, fObtain, fSort].forEach(s => s.addEventListener('change', render));
+
+  // ---- keyboard ----
+  document.addEventListener('keydown', e => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    if (e.key === 'Escape') {
+      // staged, one undo-able step per press: the focused search, then the
+      // planner drawer, then search, then chips, then selects.
+      // One reflexive Esc must never nuke a whole curated filter set.
+      if (document.activeElement === search && search.value) {
+        search.value = '';
+        render();
+        return;
+      }
+      if (window.CharSheet && window.CharSheet.close && window.CharSheet.close()) return;
+      if (search.value.trim()) { search.value = ''; render(); return; }
+      if (activeTypes.size || activeRarities.size) {
+        for (const t of [...activeTypes]) { activeTypes.delete(t); syncTile(t); }
+        for (const r of [...activeRarities]) { activeRarities.delete(r); syncDot(r); }
+        render();
+        return;
+      }
+      if (fSlot.value || fObtain.value || fSort.value) {
+        fSlot.value = ''; fObtain.value = ''; fSort.value = '';
+        render();
+      }
+      return;
+    }
+    // "/" jumps to search, the convention every search-first site uses
+    if (e.key === '/' && !typing) {
+      e.preventDefault();
+      search.focus();
+      search.select();
+    }
+  });
+
+  readUrl();
+  render();
+</script>
+<script src="character.js"></script>
+</body>
+</html>

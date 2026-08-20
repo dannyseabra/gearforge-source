@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gearforge &middot; Abilities &amp; Relics</title>
+<link rel="stylesheet" href="gf.css">
+<style>
+  /* Page-specific layout only; every token and shared component comes from
+     gf.css (see styleguide.html). The element accent colours (--e-*) are a
+     gf.css token family added for this page. */
+  body {
+    background: var(--bg); color: var(--text);
+    font: var(--fs-m)/1.5 var(--uifont); /* was off-token 15px; merged 2026-08-07 */
+    padding: 1.5rem; max-width: var(--page-w); margin: 0 auto;
+  }
+  .intro { color: var(--dim); font-size: var(--fs-m); max-width: 72ch; margin-bottom: 1rem; }
+  .intro b { color: var(--text); font-weight: 600; }
+
+  /* pool cards: chrome panels, same grammar as the controls panel */
+  .pool { background: var(--panel); border: 1px solid var(--border); margin-bottom: 1rem; }
+  .phead {
+    display: flex; flex-wrap: wrap; gap: .6rem; align-items: baseline;
+    padding: .7rem .8rem; background: var(--panel2);
+    border-bottom: 1px solid var(--border);
+  }
+  .phead h2 { font-size: var(--fs-l); font-weight: 600; }
+  .pmeta { margin-left: auto; color: var(--dim); font-size: var(--fs-xs); }
+  .echip {
+    font-size: var(--fs-xs); letter-spacing: .06em; padding: 0 .35rem;
+    border: 1px solid currentColor; text-transform: lowercase;
+  }
+  .attr {
+    font-size: var(--fs-xs); padding: 0 .3rem; color: var(--dim);
+    background: var(--bg); border: 1px solid var(--border); text-transform: capitalize;
+  }
+  .branches {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+  .branch { padding: .7rem .8rem; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
+  .bname { display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; margin-bottom: .5rem; }
+  .bname b { font-weight: 600; font-size: var(--fs-m); }
+  .seen, .unique { font-size: var(--fs-xs); color: var(--gold); border: 1px solid var(--gold); padding: 0 .3rem; }
+  .unknown { color: var(--dim); font-size: var(--fs-s); font-style: italic; }
+  /* tier rail: numbered squares on a vertical line, first tier gold */
+  .tiers { list-style: none; padding-left: 1.15rem; position: relative; }
+  .tiers::before {
+    content: ""; position: absolute; left: 5px; top: 5px; bottom: 6px;
+    width: 2px; background: var(--border);
+  }
+  .tier { position: relative; padding: 0 0 .55rem .25rem; font-size: var(--fs-s); }
+  .tier:last-child { padding-bottom: 0; }
+  .tier::before {
+    content: attr(data-lvl); position: absolute; left: -1.15rem; top: 1px;
+    width: 13px; height: 13px; background: var(--panel);
+    border: 2px solid var(--border); color: var(--dim);
+    font-size: 9px; line-height: 10px; text-align: center;
+  }
+  .tier:first-child::before { border-color: var(--gold); color: var(--gold); }
+  .simple { padding: .6rem .8rem; border-bottom: 1px solid var(--border); }
+  /* text metrics come from .gf-label on the h3s (audit 2026-08-07: the local
+     copy of the values is gone); only the margin is layout */
+  .simple h3, .picks h3 { margin-bottom: .45rem; }
+  .slist { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .spick {
+    font-size: var(--fs-s); background: var(--panel2);
+    border: 1px solid var(--border); padding: .15rem .45rem;
+  }
+  .picks { padding: .6rem .8rem; }
+  .picks .ico { width: 24px; height: 24px; object-fit: contain; image-rendering: pixelated; vertical-align: middle; margin-right: .35rem; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .gf-table td.num, .gf-table th.num { text-align: right; }
+  .empty { padding: 2rem; text-align: center; color: var(--dim); }
+  .src { color: var(--dim); font-size: var(--fs-s); max-width: 72ch; margin: 1.2rem 0 0; }
+</style>
+</head>
+<body>
+  <!-- Wordmark, not a logo: the Third-Party Extensions policy bans the
+       Soulbound name/logo/branding from a fan tool's name and icon (#14).
+       Soulbound stays credited in the footer, which is attribution. -->
+  <header class="gf-header">
+    <h1><img class="logo" src="gearforge-logo.svg" alt="Gearforge"></h1>
+    <nav class="gf-nav" aria-label="Site">
+      <a href="index.html">Items</a>
+      <a href="relics.html" aria-current="page">Abilities &amp; Relics<span class="wip">WIP</span></a>
+      <a href="trade.html">Trade<span class="wip">WIP</span></a>
+    </nav>
+  </header>
+
+  <p class="intro">
+    Relics are <b>temporary, in-run upgrades</b>: you pick them on level-up
+    inside a dungeon and lose them when the run ends, so this is a run planner,
+    not a build planner. Every pool belongs to one ability, which means
+    <b>only the abilities you equip</b> put their branches in the offer pool.
+    Branch upgrade text is what Arcadia recorded and may be stale; named picks
+    and their per-rarity values come from the community wiki. Anything marked
+    <span class="seen">seen in game</span> was spotted in game and added by
+    hand - gaps here are gaps in the sources, not proof a relic does not exist.
+  </p>
+
+  <div class="controls">
+    <div class="crow">
+      <input id="q" type="search" class="gf-input" style="flex:1; min-width: 220px"
+             placeholder="Search a relic, branch or effect&hellip;" aria-label="Search relics">
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+    <div class="crow" role="group" aria-label="Filter pools">
+      <button class="chip active" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="abil" aria-pressed="false">Abilities</button>
+      <button class="chip" data-f="wpn" aria-pressed="false">Weapons</button>
+      <button class="chip" data-f="conv" aria-pressed="false">Converts element</button>
+    </div>
+  </div>
+
+  <div id="pools"></div>
+
+  <section class="picks pool" id="generalwrap">
+    <div class="phead"><h2>General relic picks</h2>
+      <span class="pmeta">not tied to one ability &middot; from the wiki</span></div>
+    <div class="picks" id="general"></div>
+  </section>
+
+  <section class="pool" id="uniquewrap">
+    <div class="phead"><h2>One of a kind</h2>
+      <span class="pmeta">pool-independent uniques &middot; official API</span></div>
+    <div class="branches" id="uniques"></div>
+  </section>
+
+  <p class="src">
+    Sources: branch trees and upgrade text are Arcadia's recordings (Carl
+    Prewitt, MIT), self-declared stale since the 2026-07-28 patch - treat them
+    as "Arcadia says", not as measured. Pick values, caps, per-level rarities
+    and everything marked <span class="unique">one of a kind</span> come from
+    Spiderware's official public API (api.soulbound.tools); named picks the API
+    does not cover keep their community-wiki values. In-game corrections live
+    in the community overrides file and render with the seen-in-game chip.
+  </p>
+
+  <footer>
+    <p class="credit">
+      <strong>Soulbound</strong> is made by
+      <a href="https://spiderware.gg" target="_blank" rel="noopener noreferrer">Spiderware</a>
+      (Webb Technology Limited). Every item, name, icon and piece of art here is theirs,
+      and the game is worth your time:
+      <a href="https://soulbound.game" target="_blank" rel="noopener noreferrer">soulbound.game</a>.
+    </p>
+    <p class="credit">
+      Relic names and values come from the community-run
+      <a href="https://wiki.soulbound.game" target="_blank" rel="noopener noreferrer">Soulbound Wiki</a>;
+      branch trees and upgrade text from
+      <a href="https://arcadia.carl-prewitt.com" target="_blank" rel="noopener noreferrer">Arcadia</a>
+      by Carl Prewitt (<a href="https://github.com/rages4calm/arcadia" target="_blank" rel="noopener noreferrer">MIT</a>),
+      a fellow fan project, stale since the 2026-07-28 patch.
+    </p>
+    <p class="disclaimer">
+      Numbers here are worked out by watching the game and comparing notes, so they
+      can be wrong. Where nothing is known it says <span class="q">??</span> rather
+      than guessing. Trust your in-game stat panel over anything on this page.
+    </p>
+    <!-- Wording fixed by Spiderware's policies (Fan Content, and Third-Party
+         Extensions & Plugins). Both are quoted exactly as published; do not
+         paraphrase, shorten or restyle them away. -->
+    <p class="notice">
+      This project is an independent creation and is not affiliated with, endorsed,
+      or sponsored by Soulbound.
+    </p>
+    <p class="notice">
+      Created using Soulbound content under the terms of the Soulbound Fan Content
+      Policy. This content is not officially affiliated with or endorsed by Soulbound.
+    </p>
+    <p class="colophon">
+      <a href="https://soulbound.game/legal-portal/fan-content/" target="_blank" rel="noopener noreferrer">Fan Content Policy</a>
+      &middot;
+      <a href="https://soulbound.game/legal-portal/third-party-extensions/" target="_blank" rel="noopener noreferrer">Third-Party Extensions Policy</a>
+      &middot; Tooltip font: Bird Seed by ChevyRay
+    </p>
+  </footer>
+
+<script src="relics.js"></script>
+<script>
+const POOLS = RELICS.pools, RC = RELICS._meta.rarity_colors;
+const ELEM = { FIRE: '--e-fire', COLD: '--e-cold', LIGHTNING: '--e-lightning',
+  VOID: '--e-void', PHYSICAL: '--e-physical', EXPLOSIVE: '--e-explosive',
+  HEALING: '--e-healing', SHIELDING: '--e-shielding' };
+const RARITIES = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'unique'];
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g,
+  c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const q = document.getElementById('q'), count = document.getElementById('count'),
+      out = document.getElementById('pools'), general = document.getElementById('general'),
+      generalwrap = document.getElementById('generalwrap');
+let filter = 'all';
+
+function echip(el) {
+  const v = ELEM[el];
+  return v ? `<span class="echip" style="color: var(${v})">${esc(el)}</span>` : '';
+}
+
+function branchHtml(b) {
+  const tags = [];
+  if (b.unique) tags.push('<span class="unique" data-tip="ONE OF A KIND - official API">one of a kind</span>');
+  if (b.converts_to) tags.push(echip(b.converts_to));
+  if (b.applies_dot) tags.push('<span class="attr">DoT</span>');
+  if (b.from_override) tags.push(`<span class="seen" data-tip="${esc(b.note || b.seen)}">seen in game</span>`);
+  const tiers = b.tiers.length
+    ? '<ol class="tiers">' + b.tiers.map((t, i) =>
+        `<li class="tier" data-lvl="${i + 1}">${esc(t)}</li>`).join('') + '</ol>'
+    : '<div class="unknown">Known to exist; upgrade text not recorded yet.</div>';
+  return `<div class="branch"><div class="bname"><b>${esc(b.name)}</b>${tags.join('')}</div>${tiers}</div>`;
+}
+
+// a named pick as a pill, matching the Arcadia text pills: name, stat, then
+// the value at each rarity in that rarity's colour (unit once at the end)
+function pickPill(p) {
+  const vals = RARITIES.filter(r => p.values[r] != null)
+    .map(r => `<span style="color:${RC[r]}">${esc(p.values[r])}</span>`).join('/');
+  return `<span class="spick"><b>${esc(p.name)}</b> ${esc(p.stat)} ${vals}${p.unit ? esc(p.unit) : ''}</span>`;
+}
+
+function poolHtml(id, p) {
+  const attrs = p.scales_with.map(a => `<span class="attr">${esc(a)}</span>`).join('');
+  const meta = `${p.branches.length} branches &middot; ${p.simple.length + p.picks.length} picks`;
+  const pills = [...p.picks.map(pickPill),
+                 ...p.simple.map(s => `<span class="spick">${esc(s)}</span>`)];
+  const picks = pills.length
+    ? `<div class="simple"><h3 class="gf-label">Picks</h3><div class="slist">${pills.join('')}</div></div>`
+    : '';
+  return `<section class="pool" data-id="${esc(id)}">
+    <div class="phead"><h2>${esc(p.label)}</h2>${echip(p.element)}
+      ${p.is_weapon ? '<span class="attr">weapon attack</span>' : ''}${attrs}
+      <span class="pmeta">${meta}</span></div>
+    <div class="branches">${p.branches.map(branchHtml).join('')}</div>
+    ${picks}</section>`;
+}
+
+function haystack(p) {
+  return [p.label, p.arcadia_name,
+    ...p.branches.flatMap(b => [b.name, ...b.tiers]),
+    ...p.simple, ...p.picks.flatMap(x => [x.name, x.stat])
+  ].join(' ').toLowerCase();
+}
+
+function keep(p, term) {
+  if (filter === 'abil' && p.is_weapon) return false;
+  if (filter === 'wpn' && !p.is_weapon) return false;
+  if (filter === 'conv' && !p.branches.some(b => b.converts_to)) return false;
+  return !term || haystack(p).includes(term);
+}
+
+function render() {
+  const term = q.value.trim().toLowerCase();
+  const shown = Object.entries(POOLS).filter(([, p]) => keep(p, term));
+  out.innerHTML = shown.map(([id, p]) => poolHtml(id, p)).join('') ||
+    '<div class="empty pool">No pool matches. Relics missing here may simply not be recorded yet - the sources have gaps.</div>';
+  const gp = RELICS.general_picks.filter(p => !term ||
+    (p.name + ' ' + p.stat).toLowerCase().includes(term));
+  general.innerHTML = gp.length
+    ? '<div class="slist">' + gp.map(pickPill).join('') + '</div>'
+    : '<div class="empty">No general pick matches.</div>';
+  generalwrap.hidden = filter !== 'all' && filter !== 'abil' ? true : !gp.length && !!term;
+  const uw = document.getElementById('uniquewrap');
+  const gu = (RELICS.general_uniques || []).filter(b => !term ||
+    (b.name + ' ' + b.tiers.join(' ')).toLowerCase().includes(term));
+  document.getElementById('uniques').innerHTML = gu.map(branchHtml).join('');
+  uw.hidden = (filter !== 'all' && filter !== 'abil') || !gu.length;
+  count.textContent = `${shown.length} of ${Object.keys(POOLS).length} pools` +
+    (gp.length && !generalwrap.hidden ? ` + ${gp.length} general picks` : '') +
+    (gu.length && !uw.hidden ? ` + ${gu.length} uniques` : '');
+}
+
+let t;
+q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 120); });
+document.querySelectorAll('.chip[data-f]').forEach(c => c.addEventListener('click', () => {
+  filter = c.dataset.f;
+  document.querySelectorAll('.chip[data-f]').forEach(x => {
+    x.classList.toggle('active', x === c);
+    x.setAttribute('aria-pressed', x === c);
+  });
+  render();
+}));
+render();
+</script>
+</body>
+</html>

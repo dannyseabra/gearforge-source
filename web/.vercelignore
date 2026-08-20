@@ -1,0 +1,16 @@
+# Deployment surface control.
+#
+# The Vercel "Root Directory" for this project is `web/`, so the deploy sees
+# ONLY the files in this folder. Everything that used to need an exclude rule
+# here - the Python pipeline, data intermediates, the API snapshot, the vendored
+# importer, and the internal docs - now lives OUTSIDE web/ (in ../pipeline,
+# ../data, ../arcadia and the repo root) and is therefore never part of the
+# deploy. No rule is needed to keep them out.
+#
+# What remains under web/ is exactly the runtime surface: the four pages
+# (index/relics/trade/styleguide), their JS/CSS, gearforge-logo.svg, items.js,
+# relics.js, arcadia.json, icons/, the 8 referenced Sprites/ folders, and the
+# api/ serverless functions served at /api/*. All of it is loaded by the site,
+# so nothing here should be excluded.
+#
+# Add an entry below only if you introduce a file under web/ that must not ship.

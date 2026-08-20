@@ -1,0 +1,15 @@
+{
+ "version": "2026-08-07.1",
+ "published": "2026-08-07T17:52:21Z",
+ "counts": {
+  "items": 1452,
+  "abilities": 39,
+  "relics": 692,
+  "followers": 54,
+  "stats": 58
+ },
+ "license": "Community and fan use under the terms at https://soulbound.game/legal-portal/",
+ "terms": "https://soulbound.game/legal-portal/",
+ "copyright": "© Webb Technology Limited, trading as SpiderWare. Soulbound: Online™.",
+ "docs": "https://api.soulbound.tools/docs"
+}

@@ -1,0 +1,384 @@
+{
+ "_dataset": "2026-08-07.1",
+ "count": 54,
+ "data": [
+  {
+   "id": "pet_berryPatisserie",
+   "name": "Berry Cupcake",
+   "rarity": 2,
+   "rarityName": "rare",
+   "icon": "pet_berryPatisserie_icon"
+  },
+  {
+   "id": "pet_BootCrab",
+   "name": "Boot Crab",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pet_BootCrab_icon"
+  },
+  {
+   "id": "pet_cactus",
+   "name": "Wiggling Cactus",
+   "rarity": 2,
+   "rarityName": "rare",
+   "icon": "Avatar_cactus_icon"
+  },
+  {
+   "id": "Pet_CannedCrab",
+   "name": "Crab in a can",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pet_CannedCrab_icon"
+  },
+  {
+   "id": "pet_cny_lion",
+   "name": "Fortune Talisman",
+   "rarity": 2,
+   "rarityName": "rare",
+   "icon": "cny_lion_talisman_icon"
+  },
+  {
+   "id": "pet_corrupted_bunny",
+   "name": "Ominous Carrot",
+   "rarity": 4,
+   "rarityName": "legendary",
+   "icon": "corrupted_bunny_item_icon"
+  },
+  {
+   "id": "pet_cowboy_lizard",
+   "name": "Rancher Egg",
+   "rarity": 2,
+   "rarityName": "rare",
+   "icon": "cowboyLizard_egg_icon"
+  },
+  {
+   "id": "pet_daemonair",
+   "name": "Daemon Core",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pet_daemonair_icon"
+  },
+  {
+   "id": "pet_despeBardo",
+   "name": "Dressed-up Ball Cactus",
+   "rarity": 2,
+   "rarityName": "rare",
+   "icon": "pet_despe-Bardo_icon"
+  },
+  {
+   "id": "pet_fire_bunny",
+   "name": "Fire Carrot",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "fire_bunny_carrot_icon"
+  },
+  {
+   "id": "pet_fishing",
+   "name": "Splashling Sigil",
+   "rarity": 4,
+   "rarityName": "legendary",
+   "icon": "pet_fishing_icon"
+  },
+  {
+   "id": "pet_floateye_blue",
+   "name": "Piercing Blue Orb",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pet_floateye_blue_icon"
+  },
+  {
+   "id": "pet_floateye_purple",
+   "name": "Piercing Purple Orb",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pet_floateye_purple_icon"
+  },
+  {
+   "id": "pet_foraging",
+   "name": "Leafling Sigil",
+   "rarity": 4,
+   "rarityName": "legendary",
+   "icon": "pet_foraging_icon"
+  },
+  {
+   "id": "pet_gamer_mouse_green",
+   "name": "RGB Cheese - Lime",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pet_gamer_mouse_green_icon"
+  },
+  {
+   "id": "pet_gamer_mouse_purple",
+   "name": "RGB Cheese - Violet",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pet_gamer_mouse_purple_icon"
+  },
+  {
+   "id": "pet_genesis_sprite",
+   "name": "Genesis Sprite",
+   "rarity": 4,
+   "rarityName": "legendary",
+   "icon": "pet_genesis_icon"
+  },
+  {
+   "id": "pet_genesis_sprite_gold",
+   "name": "Golden Genesis Sprite",
+   "rarity": 4,
+   "rarityName": "legendary",
+   "icon": "pet_genesis_cube_icon"
+  },
+  {
+   "id": "pet_goat_black",
+   "name": "Dark Pyrenean Horn",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pet_goat_black_icon"
+  },
+  {
+   "id": "pet_goat_white",
+   "name": "Light Pyrenean Horn",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pet_goat_white_icon"
+  },
+  {
+   "id": "pet_hacking",
+   "name": "Tinkering Sigil",
+   "rarity": 4,
+   "rarityName": "legendary",
+   "icon": "pet_hacking_icon"
+  },
+  {
+   "id": "pet_halloween_black_cat",
+   "name": "Ominous Collar",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "halloween_black_cat_choker_icon"
+  },
+  {
+   "id": "pet_halloween_ghost",
+   "name": "Haunted Gravestone",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "halloween_ghost_gravestone_icon"
+  },
+  {
+   "id": "pet_leafyLurker1",
+   "name": "Green moss ball",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pet_leafyLurker_green_icon"
+  },
+  {
+   "id": "pet_leafyLurker2",
+   "name": "Red moss ball",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pet_leafyLurker_red_icon"
+  },
+  {
+   "id": "pet_masterMind_jellyfish",
+   "name": "Master Mind Activation Code - FF0000",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "jellyfish_memory_chip_icon"
+  },
+  {
+   "id": "pet_masterMind_jellyfish_green",
+   "name": "Master Mind Activation Code - 00FF00",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "jellyfish_memory_chip_green_icon"
+  },
+  {
+   "id": "pet_masterMind_yellow_jellyfish",
+   "name": "Master Mind Activation Code - FFFF00",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "jellyfish_memory_chip_yellow_icon"
+  },
+  {
+   "id": "pet_metal_bunny",
+   "name": "Metal Carrot",
+   "rarity": 1,
+   "rarityName": "uncommon",
+   "icon": "metal_bunny_carrot_icon"
+  },
+  {
+   "id": "pet_mining",
+   "name": "Bouldering Sigil",
+   "rarity": 4,
+   "rarityName": "legendary",
+   "icon": "pet_mining_icon"
+  },
+  {
+   "id": "pet_mint_bunny",
+   "name": "Mint Carrot",
+   "rarity": 2,
+   "rarityName": "rare",
+   "icon": "mint_bunny_carrot_icon"
+  },
+  {
+   "id": "pet_panda_kungfu",
+   "name": "Scarfed Bamboo",
+   "rarity": 2,
+   "rarityName": "rare",
+   "icon": "pet_panda_kungfu_icon"
+  },
+  {
+   "id": "pet_panda_kungfu_recolour1",
+   "name": "Scarfed Bamboo",
+   "rarity": 2,
+   "rarityName": "rare",
+   "icon": "pet_panda_kungfu_recolour_icon"
+  },
+  {
+   "id": "pet_panda_twinBuns",
+   "name": "Cuffed Bamboo",
+   "rarity": 2,
+   "rarityName": "rare",
+   "icon": "pet_panda_twinBuns_icon"
+  },
+  {
+   "id": "pet_panda_twinBuns_recolour1",
+   "name": "Cuffed Bamboo",
+   "rarity": 2,
+   "rarityName": "rare",
+   "icon": "pet_panda_twinBuns_recoloour_icon"
+  },
+  {
+   "id": "pet_pioneer_black_owl",
+   "name": "Black Pioneer Envelope",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pioneerguild_black_owl_letter_icon"
+  },
+  {
+   "id": "pet_pioneer_brown_owl",
+   "name": "Brown Pioneer Envelope",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pioneerguild_brown_owl_letter_icon"
+  },
+  {
+   "id": "pet_pioneer_flyingBot_pink",
+   "name": "Pink Pioneer Orb",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pioneerguild_pink_flyingbot_icon"
+  },
+  {
+   "id": "pet_pioneer_flyingBot_teal",
+   "name": "Teal Pioneer Orb",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pioneerguild_teal_flyingbot_icon"
+  },
+  {
+   "id": "pet_pioneer_flyingBot_yellow",
+   "name": "Yellow Pioneer Orb",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pioneerguild_yellow_flyingbot_icon"
+  },
+  {
+   "id": "pet_pioneer_walkingbot_blue",
+   "name": "Blue Pioneer Core",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pioneerguild_blue_walkingbot_icon"
+  },
+  {
+   "id": "pet_pioneer_walkingbot_orange",
+   "name": "Flynn Robot",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pioneerguild_orange_walkingbot_icon"
+  },
+  {
+   "id": "pet_pioneer_walkingbot_red",
+   "name": "Red Pioneer Core",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pioneerguild_red_walkingbot_icon"
+  },
+  {
+   "id": "pet_pioneer_white_owl",
+   "name": "White Pioneer Envelope",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pioneerguild_white_owl_letter_icon"
+  },
+  {
+   "id": "pet_pot",
+   "name": "Waddling Plant",
+   "rarity": 2,
+   "rarityName": "rare",
+   "icon": "pet_pot_icon"
+  },
+  {
+   "id": "pet_rageMossBall",
+   "name": "Rage Moss Ball",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pet_leafyLurker_green_icon"
+  },
+  {
+   "id": "pet_scholarly_eagle",
+   "name": "Divine Scroll",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "scholarly_eagle_scroll_icon"
+  },
+  {
+   "id": "pet_sunset_payara",
+   "name": "Jar of Golden payara",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pet_tadpole3_icon"
+  },
+  {
+   "id": "pet_tadpole1",
+   "name": "Jar of Tadpole",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pet_tadpole1_icon"
+  },
+  {
+   "id": "pet_tadpole2",
+   "name": "Jar of Polliwog",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pet_tadpole2_icon"
+  },
+  {
+   "id": "pet_tako",
+   "name": "Crawling Spectacle",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pet_tako_icon"
+  },
+  {
+   "id": "pet_wood_bunny",
+   "name": "Wooden Carrot",
+   "rarity": 0,
+   "rarityName": "common",
+   "icon": "wood_bunny_carrot_icon"
+  },
+  {
+   "id": "pet_xrayFlyingMutant",
+   "name": "Mutant X-Ray Film",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pet_xrayFlyingMutant_spritesheet_icon"
+  },
+  {
+   "id": "pet_xrayMutant",
+   "name": "Mutant X-Ray Film",
+   "rarity": 3,
+   "rarityName": "epic",
+   "icon": "pet_xrayMutant_spritesheet_icon"
+  }
+ ]
+}

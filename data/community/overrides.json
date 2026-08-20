@@ -1,0 +1,219 @@
+{
+  "_meta": {
+    "purpose": "Crowdsourced corrections and additions layered over the wiki+datamined merge. Applied by merge_items.py AFTER both sources; community wins. Every entry needs provenance (by/date/note, evidence screenshot in community/evidence/ strongly preferred).",
+    "fields": {
+      "match": "id (preferred) or exact display name of the target entry",
+      "was": "snapshot of the wiki values being corrected, for 3-way staleness/conflict detection on later crawls",
+      "set": "fields to overwrite",
+      "evidence": "filename in community/evidence/",
+      "by": "contributor", "date": "YYYY-MM-DD", "note": "free text"
+    },
+    "lifecycle": "merge_items.py prints STALE when the wiki catches up to a 'set' (retire the entry) and CONFLICT when the wiki moves to a third value (re-verify in game). new_items are skipped with a warning once the wiki gains the item."
+  },
+  "overrides": [
+    {
+      "match": {"name": "Ferrox Braids"},
+      "was": {"rarity": "epic", "level": 48},
+      "set": {
+        "rarity": "rare",
+        "level": 28,
+        "value": 48,
+        "legacy_stats": false,
+        "stats": {
+          "vitality": 14, "power": 7, "will": 7,
+          "strength_req": 22, "knowledge_req": 19
+        },
+        "examine": "Battle braids, Virelda style. Forged at the Gearforge, or found in Fractured dungeon chests.",
+        "roll": {
+          "rarity": "rare",
+          "picks": 3,
+          "affixes": [
+            {"stat": "knockback", "min": 22, "max": 22},
+            {"stat": "max_health", "min": 55, "max": 55},
+            {"stat": "health_regen", "min": 1.1, "max": 1.1}
+          ]
+        }
+      },
+      "evidence": "ferrox-braids-rare.png",
+      "by": "danny", "date": "2026-08-02",
+      "note": "Wiki page is the pre-rework version (was flagged legacy_stats), no roll tables. Primary block and requirements transcribed from the in-game tooltip. 2026-08-03: the tooltip's Secondary lines (KB 22, MH 55, regen 1.1) moved from base to a roll package per the gear base rule - single-sample fixed values, same shape as the wiki's own one-copy roll rows; ranges unknown until more copies show up."
+    },
+    {
+      "match": {"id": "neck_coin_pendant"},
+      "was": {"rarity": "uncommon", "level": null},
+      "set": {
+        "rarity": "rare",
+        "level": 15,
+        "roll": {
+          "rarity": "rare",
+          "picks": 3,
+          "affixes": [
+            {"stat": "cooldown_reduction", "min": 3, "max": 3},
+            {"stat": "critical_strike_chance", "min": 5, "max": 5},
+            {"stat": "heavy_hit_chance", "min": 3, "max": 3}
+          ]
+        }
+      },
+      "evidence": "old-coin-pendant-2026-08-03.png",
+      "by": "danny", "date": "2026-08-02",
+      "note": "Observed Rare in game 2026-08-02; screenshot arrived 2026-08-03 and confirms it, plus Level 15. Primaries/examine already match the wiki. The Secondary lines (CDR 3, CSC 5, HHC 3) are that copy's rolls - single sample, fixed values, no wiki roll tables for this page."
+    },
+    {
+      "match": {"name": "Pyrosphere Ring"},
+      "was": {"stats": {"critical_strike_damage": 24, "cooldown_reduction": 12, "projectile_count": 1}},
+      "set": {"stats": {"projectile_count": 1}},
+      "by": "danny", "date": "2026-08-02",
+      "note": "Wiki base block (+24% CSD, +12% CDR) is a hardcoded roll aggregate, not real. In-game base is only +1 Pyrosphere Projectile; user's epic copy = base + 2 rolled mods matching the epic pool exactly (AS 2.65, CDR 1.25). Values from chat; screenshot pending."
+    },
+    {
+      "match": {"name": "Catalyst Ring"},
+      "was": {"stats": {"cooldown_reduction": 12, "dot_potency": 24}},
+      "set": {"stats": {"dot_interval": -50}},
+      "by": "danny", "date": "2026-08-02",
+      "note": "Wiki base block (+12% CDR, +24 potency) is a hardcoded roll aggregate. In-game base is -50% DoT Interval; user's epic copy = base + 2 rolled mods matching the epic pool (potency 12.5, physical 3.15). Values from chat; screenshot pending."
+    },
+    {
+      "match": {"id": "accessory_t3_ring_007"},
+      "was": {"stats": {"heavy_hit_chance": 8, "power_physical": 24}},
+      "set": {
+        "stats": {"scythe_count": 1},
+        "examine": "Because one scythe was clearly never going to be enough. Found in Fractured and Collapsing dungeon chests."
+      },
+      "evidence": "kusarigama-ring-epic-2026-08-02-6.png",
+      "by": "danny", "date": "2026-08-02",
+      "note": "Kusarigama Ring: wiki base block (+8% HHC, +24% phys) is a hardcoded roll aggregate. In-game base is +1 Scythe Count; user's epic copy adds 2 rolled mods matching the epic pool exactly (phys 3%, HHC 3%). First submission through the in-tool Update Data flow."
+    },
+    {
+      "match": {"id": "weapon_t3_sword_foundation_001"},
+      "was": {
+        "level": null,
+        "stats": {
+          "power": 8, "precision": 8, "focus": 8,
+          "technology_req": 22, "marksmanship_req": 22, "strength_req": 20
+        }
+      },
+      "set": {
+        "level": 22,
+        "stats": {
+          "power": 7, "precision": 8, "will": 7,
+          "strength_req": 24, "marksmanship_req": 20, "technology_req": 17
+        }
+      },
+      "evidence": "encoded-cleaver-epic-2026-08-03.png",
+      "by": "danny", "date": "2026-08-03",
+      "note": "Encoded Cleaver: wiki Primary block is wrong (8/8/8 with Focus; in-game is +7 Power +8 Precision +7 Will) and requirements differ (in-game Str 24 / Mrk 20 / Tech 17 vs wiki Str 20 / Mrk 22 / Tech 22). Level 22 from the tooltip. The epic copy's Secondary lines (AS 5.5, HHC 5.5, KB 22) match the epic roll pool; base has no secondaries. 'was' reflects the post-pipeline base (the CSC/AS aggregate is already stripped by the gear base rule)."
+    },
+    {
+      "match": {"name": "Gecko Backpack"},
+      "was": {
+        "level": 15, "value": null, "legacy_stats": true,
+        "stats": {
+          "damage": 30, "max health": 12, "dodge chance": 2, "buff power": 20,
+          "dexterity_req": 25, "foraging_req": 25, "knowledge_req": 30
+        }
+      },
+      "set": {
+        "level": 12,
+        "value": 60,
+        "legacy_stats": false,
+        "stats": {
+          "will": 6, "focus": 6, "buff_power": 20,
+          "knowledge_req": 30, "foraging_req": 25, "dexterity_req": 25
+        },
+        "examine": "An Everdune Gecko has taken a particular liking to you...",
+        "roll": {
+          "rarity": "epic",
+          "picks": 1,
+          "affixes": [
+            {"stat": "dodge_chance", "min": 2, "max": 2}
+          ]
+        }
+      },
+      "evidence": "gecko-backpack-2026-08-03.png",
+      "by": "danny", "date": "2026-08-03",
+      "note": "Wiki page is pre-rework. Modern tooltip: Primary +6 Will +6 Focus; the orange signature line ('Increase effectiveness of healing and shielding by 20%') is Buff Power 20, kept as base like ring signature stats; the blue +2% Dodge Chance is that copy's roll (single sample, picks unknown). Level 12, sell 60."
+    },
+    {
+      "match": {"id": "accessory_t3_ring_003"},
+      "was": {
+        "legacy_stats": true,
+        "stats": {"max_health": 44, "health_regen": 6, "threat": 1000}
+      },
+      "set": {
+        "legacy_stats": false,
+        "stats": {"threat": 1000}
+      },
+      "by": "danny", "date": "2026-08-03",
+      "note": "Ring of Intimidation: in-game base is +1000 Threat only (Danny, in game 2026-08-03, no screenshot); the wiki's MH 44 / regen 6 are a transcribed copy's rolls, same disease as the other rings. Wiki roll tables for this ring stay as-is."
+    },
+    {
+      "match": {"id": "accessory_t3_ring_001"},
+      "was": {"stats": {"cooldown_reduction": 16, "dodge_chance": 10, "power_shielding": 24}},
+      "set": {"stats": {"dodge_chance": 10}},
+      "evidence": "ring-of-avoidance-legendary-2026-08-03.png",
+      "by": "danny", "date": "2026-08-03",
+      "note": "Ring of Avoidance: wiki base block (CDR 16, dodge 10, shielding 24) is a roll aggregate. In-game base is +10% Dodge Chance only - the legendary copy's other three lines (CSD 13.50, AS 3.35, CDR 1.75) all sit inside the legendary roll pools and match picks 3 exactly, while dodge appears in no pool. Arcadia's base_sec repeats the wiki's wrong block; left as theirs."
+    },
+    {
+      "match": {"name": "Necrotic Warrior Crown"},
+      "was": {
+        "rarity": "epic", "level": 50, "legacy_stats": true,
+        "stats": {
+          "max_health": 118, "damage": 130, "defense_rate": 4,
+          "heavy_hit_chance": 13, "gearforging_req": 30
+        }
+      },
+      "set": {
+        "rarity": "legendary",
+        "level": 54,
+        "legacy_stats": false,
+        "stats": {
+          "power": 13, "ferocity": 13, "vitality": 28,
+          "dexterity_req": 45, "marksmanship_req": 40
+        },
+        "roll": {
+          "rarity": "legendary",
+          "picks": 4,
+          "affixes": [
+            {"stat": "critical_strike_damage", "min": 42, "max": 42},
+            {"stat": "power_physical", "min": 11, "max": 11},
+            {"stat": "duration", "min": -50, "max": -50},
+            {"stat": "aoe_radius", "min": 200, "max": 200}
+          ]
+        }
+      },
+      "evidence": "necrotic-warrior-crown-2026-08-04.png",
+      "by": "live submitter", "date": "2026-08-04",
+      "note": "Wiki page is pre-rework (was flagged legacy_stats) and says epic. Tooltip: Legendary Head, Level 54, Primary +13 Power +13 Ferocity +28 Vitality (sum = level 54), Requires Dex 45 / Mrk 40, sell 155 (already matched). All four Secondary lines are this copy's rolls - Arcadia's measured record (armor_t5_head_necro_001) corroborates: base_sec null, roll pool {aoe_radius, attack_speed, critical_strike_damage, status_duration, knockback, power_physical}, rarities [4] = drops legendary only. The -50% Duration line is Arcadia's status_duration; kept under our 'duration' key to match the tooltip label. Single sample, fixed values; picks 4 observed. Second identical screenshot (…-112419.png) was a duplicate submission."
+    },
+    {
+      "match": {"id": "accessory_t5_belt_006"},
+      "was": {
+        "level": null,
+        "stats": {"cooldown_reduction": 2.25, "aoe_radius": 6, "dot_potency": 16.5}
+      },
+      "set": {
+        "level": 0,
+        "stats": {},
+        "buffs": ["Critical hits with Void damage grant +3% Void damage for 5s, stacking up to 10."]
+      },
+      "evidence": "voidline-belt-epic-2026-08-03.png",
+      "by": "danny", "date": "2026-08-03",
+      "note": "Voidline Belt: wiki base block (CDR 2.25, AoE 6, potency 16.5) is a roll aggregate - all three sit inside the roll pools. Real base is the orange void-crit proc, verbatim from the tooltip; the EPIC copy displays it, so it is the item's base signature, not rarity-gated (Arcadia files the same proc as this belt's legendary-only effect - their strip still renders legendary-only, ours shows on all rarities). The copy's blues (CSC 3.35, CSD 16) fit the epic pools."
+    }
+  ],
+  "new_items": [
+    {
+      "item": {
+        "name": "Chieftain's Desert Cloak",
+        "type": "gear", "slot": "back", "rarity": "rare", "level": 3,
+        "value": 0,
+        "stats": {"ferocity": 1, "precision": 1, "focus": 1, "dodge_chance": 2},
+        "examine": "A surprisingly lightweight cloak with a number of small storage compartments designed for emergency ration storage."
+      },
+      "evidence": "chieftains-desert-cloak-rare.png",
+      "by": "danny", "date": "2026-08-02",
+      "note": "Not on the wiki at all; transcribed from the in-game tooltip."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "headers": [
+    {
+      "source": "/(index.html|items.js|character.js|character.css|arcadia.json|gf.css|styleguide.html|relics.html|relics.js|trade.html)",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    },
+    {
+      "source": "/icons/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    },
+    {
+      "source": "/Sprites/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    }
+  ]
+}

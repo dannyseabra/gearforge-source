@@ -1,0 +1,25 @@
+{
+ "_doc": "In-game corrections to the relic tree, applied by build_relic_tree.py.",
+ "_why": "The tree's branch names and upgrade text come from arcadia.json, which is a third-party dataset, self-declared stale since the 2026-07-28 patch, and demonstrably incomplete. Anything Danny sees in game that the tree lacks or gets wrong is recorded here rather than hand-edited into capture/relic_tree.json, which is generated and would be overwritten on the next build.",
+ "_this_file_is_committed": "Unlike capture/, these are Danny's own in-game observations, not captured server data, so they are safe to keep in the repo.",
+ "_schema": {
+  "pools.<pool_id>.add_branches": "branches the source is missing entirely; same shape as a generated branch (name, tiers[], converts_to, applies_dot)",
+  "pools.<pool_id>.rename": "{ \"old name\": \"correct name\" } where the source's name is wrong",
+  "pools.<pool_id>.drop": "[names] the source lists but the game does not have"
+ },
+
+ "pools": {
+  "healing_pulse": {
+   "add_branches": [
+    {
+     "name": "Sanctuary",
+     "tiers": [],
+     "converts_to": null,
+     "applies_dot": false,
+     "_seen": "2026-08-06, Danny, in game",
+     "_note": "Confirmed to exist on Healing Pulse. Arcadia has only Benediction, Consecration and Resonance. Tier effects not recorded yet, so this renders as a known branch with unknown upgrades rather than being invented."
+    }
+   ]
+  }
+ }
+}

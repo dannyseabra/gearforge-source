@@ -1,0 +1,1423 @@
+crosswalk vs dataset 2026-08-07.1
+{"merged": 2591, "matched": 1722, "by_method": {"id": 1690, "name": 8, "name+rarity+tier": 1, "name+rarity": 23}, "rarity_conflicts": 376, "type_incoherent": 3, "ambiguous": 91, "unmatched_in_scope": 75, "api_unclaimed": 854}
+
+== id matched, rarity differs (wiki base page vs API record) ==
+  accessory_t3_belt_006: merged 'Abyssal Girdle (Legendary)' legendary vs api epic
+  accessory_t3_belt_006: merged 'Abyssal Girdle (Rare)' rare vs api epic
+  accessory_t3_ring_008: merged 'Always Catch Ring (Legendary)' legendary vs api epic
+  accessory_t3_ring_008: merged 'Always Catch Ring (Rare)' rare vs api epic
+  accessory_t5_belt_005: merged 'Blastline Belt (T5) (Epic)' epic vs api legendary
+  accessory_t5_belt_005: merged 'Blastline Belt (T5) (Rare)' rare vs api legendary
+  accessory_t6_belt_005: merged 'Blastline Belt (T6) (Epic)' epic vs api legendary
+  accessory_t6_belt_005: merged 'Blastline Belt (T6) (Rare)' rare vs api legendary
+  accessory_t3_ring_002: merged 'Catalyst Ring (Legendary)' legendary vs api epic
+  accessory_t3_ring_002: merged 'Catalyst Ring (Rare)' rare vs api epic
+  accessory_t6_necklace_foundation_001: merged 'Celestial Blast Pendant (Epic)' epic vs api legendary
+  accessory_t6_necklace_neotilus_001: merged 'Celestial Elemental Pendant (Epic)' epic vs api legendary
+  accessory_t6_necklace_lunar_001: merged 'Celestial Yoku Gunner's Locket (Epic)' epic vs api legendary
+  armor_t3_feet_lunar_001: merged 'ChronoTehc Boots (Legendary)' legendary vs api epic
+  armor_t3_feet_lunar_001: merged 'ChronoTehc Boots (Rare)' rare vs api epic
+  armor_t3_feet_lunar_001: merged 'ChronoTehc Boots (Uncommon)' uncommon vs api epic
+  armor_t3_head_lunar_001: merged 'ChronoTehc Hood (Legendary)' legendary vs api epic
+  armor_t3_head_lunar_001: merged 'ChronoTehc Hood (Rare)' rare vs api epic
+  armor_t3_head_lunar_001: merged 'ChronoTehc Hood (Uncommon)' uncommon vs api epic
+  armor_t3_chest_lunar_001: merged 'ChronoTehc Padded Cloak (Legendary)' legendary vs api epic
+  armor_t3_chest_lunar_001: merged 'ChronoTehc Padded Cloak (Rare)' rare vs api epic
+  armor_t3_chest_lunar_001: merged 'ChronoTehc Padded Cloak (Uncommon)' uncommon vs api epic
+  accessory_t3_necklace_lunar_001: merged 'ChronoTehc Warden's Locket (Legendary)' legendary vs api epic
+  accessory_t3_necklace_lunar_001: merged 'ChronoTehc Warden's Locket (Rare)' rare vs api epic
+  accessory_t2_belt_004: merged 'Cindercloth Belt (Epic)' epic vs api rare
+  armor_t4_chest_lunar_001: merged 'Dark Obsidian Chest (Epic)' epic vs api legendary
+  armor_t4_chest_lunar_001: merged 'Dark Obsidian Chest (Rare)' rare vs api legendary
+  armor_t4_chest_lunar_001: merged 'Dark Obsidian Chest (Uncommon)' uncommon vs api legendary
+  armor_t4_head_lunar_001: merged 'Dark Obsidian Helm (Epic)' epic vs api legendary
+  armor_t4_head_lunar_001: merged 'Dark Obsidian Helm (Rare)' rare vs api legendary
+  armor_t4_head_lunar_001: merged 'Dark Obsidian Helm (Uncommon)' uncommon vs api legendary
+  armor_t4_feet_lunar_001: merged 'Dark Obsidian Legs (Epic)' epic vs api legendary
+  armor_t4_feet_lunar_001: merged 'Dark Obsidian Legs (Rare)' rare vs api legendary
+  armor_t4_feet_lunar_001: merged 'Dark Obsidian Legs (Uncommon)' uncommon vs api legendary
+  accessory_t4_necklace_lunar_001: merged 'Dark Yoku Gunner's Locket (Epic)' epic vs api legendary
+  accessory_t4_necklace_lunar_001: merged 'Dark Yoku Gunner's Locket (Rare)' rare vs api legendary
+  armor_t1_chest_001: merged 'Desert Chest (Common)' common vs api uncommon
+  armor_t1_chest_001: merged 'Desert Chest (Rare)' rare vs api uncommon
+  armor_t1_head_002: merged 'Desert Hair Wax (Common)' common vs api uncommon
+  armor_t1_head_002: merged 'Desert Hair Wax (Rare)' rare vs api uncommon
+  armor_t1_head_001: merged 'Desert Hood (Common)' common vs api uncommon
+  armor_t1_head_001: merged 'Desert Hood (Rare)' rare vs api uncommon
+  accessory_t3_ring_004: merged 'Double Tap Ring (Legendary)' legendary vs api epic
+  accessory_t3_ring_004: merged 'Double Tap Ring (Rare)' rare vs api epic
+  accessory_t3_ring_006: merged 'Drone Base Count Ring (Legendary)' legendary vs api epic
+  accessory_t3_ring_006: merged 'Drone Base Count Ring (Rare)' rare vs api epic
+  accessory_t5_belt_001: merged 'Emberline Belt (T5) (Epic)' epic vs api legendary
+  accessory_t5_belt_001: merged 'Emberline Belt (T5) (Rare)' rare vs api legendary
+  accessory_t6_belt_001: merged 'Emberline Belt (T6) (Epic)' epic vs api legendary
+  accessory_t6_belt_001: merged 'Emberline Belt (T6) (Rare)' rare vs api legendary
+  accessory_t3_belt_004: merged 'Embersteel Girdle (Legendary)' legendary vs api epic
+  accessory_t3_belt_004: merged 'Embersteel Girdle (Rare)' rare vs api epic
+  armor_t3_feet_foundation_001: merged 'Encoded Boots (Legendary)' legendary vs api epic
+  armor_t3_feet_foundation_001: merged 'Encoded Boots (Rare)' rare vs api epic
+  armor_t3_feet_foundation_001: merged 'Encoded Boots (Uncommon)' uncommon vs api epic
+  armor_t3_chest_foundation_001: merged 'Encoded Cuirass (Legendary)' legendary vs api epic
+  armor_t3_chest_foundation_001: merged 'Encoded Cuirass (Rare)' rare vs api epic
+  armor_t3_head_foundation_001: merged 'Encoded Helm (Legendary)' legendary vs api epic
+  armor_t3_head_foundation_001: merged 'Encoded Helm (Rare)' rare vs api epic
+  armor_t3_head_foundation_001: merged 'Encoded Helm (Uncommon)' uncommon vs api epic
+  accessory_t3_necklace_foundation_001: merged 'Encoded Marksman's Pendant (Legendary)' legendary vs api epic
+  accessory_t3_necklace_foundation_001: merged 'Encoded Marksman's Pendant (Rare)' rare vs api epic
+  accessory_t3_belt_005: merged 'Ethereal Girdle (Legendary)' legendary vs api epic
+  accessory_t3_belt_005: merged 'Ethereal Girdle (Rare)' rare vs api epic
+  armor_t5_chest_foundation_001: merged 'Foundation Bulwark Chestguard (T5) (Epic)' epic vs api legendary
+  armor_t5_chest_foundation_001: merged 'Foundation Bulwark Chestguard (T5) (Rare)' rare vs api legendary
+  armor_t5_chest_foundation_001: merged 'Foundation Bulwark Chestguard (T5) (Uncommon)' uncommon vs api legendary
+  armor_t6_chest_foundation_001: merged 'Foundation Bulwark Chestguard (T6) (Epic)' epic vs api legendary
+  armor_t6_chest_foundation_001: merged 'Foundation Bulwark Chestguard (T6) (Rare)' rare vs api legendary
+  armor_t5_feet_foundation_001: merged 'Foundation Bulwark Greaves (T5) (Epic)' epic vs api legendary
+  armor_t5_feet_foundation_001: merged 'Foundation Bulwark Greaves (T5) (Rare)' rare vs api legendary
+  armor_t5_feet_foundation_001: merged 'Foundation Bulwark Greaves (T5) (Uncommon)' uncommon vs api legendary
+  armor_t6_feet_foundation_001: merged 'Foundation Bulwark Greaves (T6) (Epic)' epic vs api legendary
+  armor_t6_feet_foundation_001: merged 'Foundation Bulwark Greaves (T6) (Rare)' rare vs api legendary
+  armor_t5_head_foundation_001: merged 'Foundation Bulwark Helm (T5) (Epic)' epic vs api legendary
+  armor_t5_head_foundation_001: merged 'Foundation Bulwark Helm (T5) (Rare)' rare vs api legendary
+  armor_t5_head_foundation_001: merged 'Foundation Bulwark Helm (T5) (Uncommon)' uncommon vs api legendary
+  armor_t6_head_foundation_001: merged 'Foundation Bulwark Helm (T6) (Epic)' epic vs api legendary
+  armor_t6_head_foundation_001: merged 'Foundation Bulwark Helm (T6) (Rare)' rare vs api legendary
+  accessory_t5_belt_002: merged 'Frostline Belt (T5) (Epic)' epic vs api legendary
+  accessory_t5_belt_002: merged 'Frostline Belt (T5) (Rare)' rare vs api legendary
+  accessory_t6_belt_002: merged 'Frostline Belt (T6) (Epic)' epic vs api legendary
+  accessory_t6_belt_002: merged 'Frostline Belt (T6) (Rare)' rare vs api legendary
+  accessory_t2_belt_002: merged 'Frostweave Belt (Epic)' epic vs api rare
+  accessory_t3_belt_002: merged 'Glacial Girdle (Legendary)' legendary vs api epic
+  accessory_t3_belt_002: merged 'Glacial Girdle (Rare)' rare vs api epic
+  accessory_t4_belt_004: merged 'Infernal Cinch (Epic)' epic vs api legendary
+  accessory_t4_belt_004: merged 'Infernal Cinch (Rare)' rare vs api legendary
+  accessory_t2_belt_001: merged 'Iron Brawler's Belt (Epic)' epic vs api rare
+  accessory_t5_belt_004: merged 'Ironline Belt (T5) (Epic)' epic vs api legendary
+  accessory_t5_belt_004: merged 'Ironline Belt (T5) (Rare)' rare vs api legendary
+  accessory_t6_belt_004: merged 'Ironline Belt (T6) (Epic)' epic vs api legendary
+  accessory_t6_belt_004: merged 'Ironline Belt (T6) (Rare)' rare vs api legendary
+  accessory_t3_ring_007: merged 'Kusarigama Ring (Legendary)' legendary vs api epic
+  accessory_t3_ring_007: merged 'Kusarigama Ring (Rare)' rare vs api epic
+  armor_t5_head_lunar_001: merged 'Lunar Conduit Crown (T5) (Epic)' epic vs api legendary
+  armor_t5_head_lunar_001: merged 'Lunar Conduit Crown (T5) (Rare)' rare vs api legendary
+  armor_t5_head_lunar_001: merged 'Lunar Conduit Crown (T5) (Uncommon)' uncommon vs api legendary
+  armor_t6_head_lunar_001: merged 'Lunar Conduit Crown (T6) (Epic)' epic vs api legendary
+  armor_t6_head_lunar_001: merged 'Lunar Conduit Crown (T6) (Rare)' rare vs api legendary
+  armor_t5_chest_lunar_001: merged 'Lunar Conduit Robe (T5) (Epic)' epic vs api legendary
+  armor_t5_chest_lunar_001: merged 'Lunar Conduit Robe (T5) (Rare)' rare vs api legendary
+  armor_t5_chest_lunar_001: merged 'Lunar Conduit Robe (T5) (Uncommon)' uncommon vs api legendary
+  armor_t6_chest_lunar_001: merged 'Lunar Conduit Robe (T6) (Epic)' epic vs api legendary
+  armor_t6_chest_lunar_001: merged 'Lunar Conduit Robe (T6) (Rare)' rare vs api legendary
+  armor_t5_feet_lunar_001: merged 'Lunar Conduit Treads (T5) (Epic)' epic vs api legendary
+  armor_t5_feet_lunar_001: merged 'Lunar Conduit Treads (T5) (Rare)' rare vs api legendary
+  armor_t5_feet_lunar_001: merged 'Lunar Conduit Treads (T5) (Uncommon)' uncommon vs api legendary
+  armor_t6_feet_lunar_001: merged 'Lunar Conduit Treads (T6) (Epic)' epic vs api legendary
+  armor_t6_feet_lunar_001: merged 'Lunar Conduit Treads (T6) (Rare)' rare vs api legendary
+  accessory_t4_necklace_virelda_001: merged 'Midnight Brawler's Chain (Epic)' epic vs api legendary
+  accessory_t4_necklace_virelda_001: merged 'Midnight Brawler's Chain (Rare)' rare vs api legendary
+  armor_t4_head_virelda_001: merged 'Midnight Hair (Epic)' epic vs api legendary
+  armor_t4_head_virelda_001: merged 'Midnight Hair (Rare)' rare vs api legendary
+  armor_t4_head_virelda_001: merged 'Midnight Hair (Uncommon)' uncommon vs api legendary
+  armor_t4_chest_virelda_001: merged 'Midnight Kimono (Epic)' epic vs api legendary
+  armor_t4_chest_virelda_001: merged 'Midnight Kimono (Rare)' rare vs api legendary
+  armor_t4_chest_virelda_001: merged 'Midnight Kimono (Uncommon)' uncommon vs api legendary
+  armor_t4_feet_virelda_001: merged 'Midnight Legwraps (Epic)' epic vs api legendary
+  armor_t4_feet_virelda_001: merged 'Midnight Legwraps (Rare)' rare vs api legendary
+  armor_t4_feet_virelda_001: merged 'Midnight Legwraps (Uncommon)' uncommon vs api legendary
+  armor_t2_head_002: merged 'Nanofibre Beanie (Common)' common vs api rare
+  armor_t2_head_002: merged 'Nanofibre Beanie (Epic)' epic vs api rare
+  armor_t2_head_002: merged 'Nanofibre Beanie (Uncommon)' uncommon vs api rare
+  armor_t2_feet_002: merged 'Nanofibre Cargos (Common)' common vs api rare
+  armor_t2_feet_002: merged 'Nanofibre Cargos (Epic)' epic vs api rare
+  armor_t2_feet_002: merged 'Nanofibre Cargos (Uncommon)' uncommon vs api rare
+  armor_t2_chest_003: merged 'Nanofibre Gi (Common)' common vs api rare
+  armor_t2_chest_003: merged 'Nanofibre Gi (Epic)' epic vs api rare
+  armor_t2_chest_003: merged 'Nanofibre Gi (Uncommon)' uncommon vs api rare
+  armor_t2_head_003: merged 'Nanofibre Lenses (Common)' common vs api rare
+  armor_t2_head_003: merged 'Nanofibre Lenses (Epic)' epic vs api rare
+  armor_t2_head_003: merged 'Nanofibre Lenses (Uncommon)' uncommon vs api rare
+  armor_t2_chest_001: merged 'Nanofibre Plated Jacket (Common)' common vs api rare
+  armor_t2_chest_001: merged 'Nanofibre Plated Jacket (Epic)' epic vs api rare
+  armor_t2_chest_001: merged 'Nanofibre Plated Jacket (Uncommon)' uncommon vs api rare
+  armor_t2_chest_002: merged 'Nanofibre Sweater (Common)' common vs api rare
+  armor_t2_chest_002: merged 'Nanofibre Sweater (Epic)' epic vs api rare
+  armor_t2_chest_002: merged 'Nanofibre Sweater (Uncommon)' uncommon vs api rare
+  armor_t2_feet_001: merged 'Nanofibre Threaded Pants (Common)' common vs api rare
+  armor_t2_feet_001: merged 'Nanofibre Threaded Pants (Epic)' epic vs api rare
+  armor_t2_feet_001: merged 'Nanofibre Threaded Pants (Uncommon)' uncommon vs api rare
+  armor_t2_feet_003: merged 'Nanofibre Treads (Common)' common vs api rare
+  armor_t2_feet_003: merged 'Nanofibre Treads (Epic)' epic vs api rare
+  armor_t2_feet_003: merged 'Nanofibre Treads (Uncommon)' uncommon vs api rare
+  armor_t2_head_001: merged 'Nanofibre Vizor (Common)' common vs api rare
+  armor_t2_head_001: merged 'Nanofibre Vizor (Epic)' epic vs api rare
+  armor_t2_head_001: merged 'Nanofibre Vizor (Uncommon)' uncommon vs api rare
+  armor_t5_feet_neotilus_001: merged 'Neotilus Trailseeker Boots (T5) (Epic)' epic vs api legendary
+  armor_t5_feet_neotilus_001: merged 'Neotilus Trailseeker Boots (T5) (Rare)' rare vs api legendary
+  armor_t5_feet_neotilus_001: merged 'Neotilus Trailseeker Boots (T5) (Uncommon)' uncommon vs api legendary
+  armor_t6_feet_neotilus_001: merged 'Neotilus Trailseeker Boots (T6) (Epic)' epic vs api legendary
+  armor_t6_feet_neotilus_001: merged 'Neotilus Trailseeker Boots (T6) (Rare)' rare vs api legendary
+  armor_t5_chest_neotilus_001: merged 'Neotilus Trailseeker Coat (T5) (Epic)' epic vs api legendary
+  armor_t5_chest_neotilus_001: merged 'Neotilus Trailseeker Coat (T5) (Rare)' rare vs api legendary
+  armor_t5_chest_neotilus_001: merged 'Neotilus Trailseeker Coat (T5) (Uncommon)' uncommon vs api legendary
+  armor_t6_chest_neotilus_001: merged 'Neotilus Trailseeker Coat (T6) (Epic)' epic vs api legendary
+  armor_t6_chest_neotilus_001: merged 'Neotilus Trailseeker Coat (T6) (Rare)' rare vs api legendary
+  armor_t5_head_neotilus_001: merged 'Neotilus Trailseeker Visor (T5) (Epic)' epic vs api legendary
+  armor_t5_head_neotilus_001: merged 'Neotilus Trailseeker Visor (T5) (Rare)' rare vs api legendary
+  armor_t5_head_neotilus_001: merged 'Neotilus Trailseeker Visor (T5) (Uncommon)' uncommon vs api legendary
+  armor_t6_head_neotilus_001: merged 'Neotilus Trailseeker Visor (T6) (Epic)' epic vs api legendary
+  armor_t6_head_neotilus_001: merged 'Neotilus Trailseeker Visor (T6) (Rare)' rare vs api legendary
+  accessory_t4_belt_006: merged 'Nihil Cinch (Epic)' epic vs api legendary
+  accessory_t4_belt_006: merged 'Nihil Cinch (Rare)' rare vs api legendary
+  accessory_t4_necklace_foundation_001: merged 'Obsidian Blast Pendant (Epic)' epic vs api legendary
+  accessory_t4_necklace_foundation_001: merged 'Obsidian Blast Pendant (Rare)' rare vs api legendary
+  armor_t4_feet_foundation_001: merged 'Obsidian Cargos (Epic)' epic vs api legendary
+  armor_t4_feet_foundation_001: merged 'Obsidian Cargos (Rare)' rare vs api legendary
+  armor_t4_feet_foundation_001: merged 'Obsidian Cargos (Uncommon)' uncommon vs api legendary
+  armor_t4_feet_neotilus_001: merged 'Obsidian Clogs (Epic)' epic vs api legendary
+  armor_t4_feet_neotilus_001: merged 'Obsidian Clogs (Rare)' rare vs api legendary
+  armor_t4_feet_neotilus_001: merged 'Obsidian Clogs (Uncommon)' uncommon vs api legendary
+  armor_t4_chest_foundation_001: merged 'Obsidian Jacket (Epic)' epic vs api legendary
+  armor_t4_chest_foundation_001: merged 'Obsidian Jacket (Rare)' rare vs api legendary
+  armor_t4_chest_foundation_001: merged 'Obsidian Jacket (Uncommon)' uncommon vs api legendary
+  armor_t4_chest_neotilus_001: merged 'Obsidian Kimono (Epic)' epic vs api legendary
+  armor_t4_chest_neotilus_001: merged 'Obsidian Kimono (Rare)' rare vs api legendary
+  armor_t4_chest_neotilus_001: merged 'Obsidian Kimono (Uncommon)' uncommon vs api legendary
+  armor_t4_head_foundation_001: merged 'Obsidian Visor (Epic)' epic vs api legendary
+  armor_t4_head_foundation_001: merged 'Obsidian Visor (Rare)' rare vs api legendary
+  armor_t4_head_foundation_001: merged 'Obsidian Visor (Uncommon)' uncommon vs api legendary
+  accessory_t4_belt_002: merged 'Permafrost Cinch (Epic)' epic vs api legendary
+  accessory_t4_belt_002: merged 'Permafrost Cinch (Rare)' rare vs api legendary
+  accessory_t4_belt_005: merged 'Phantasmal Cinch (Epic)' epic vs api legendary
+  accessory_t4_belt_005: merged 'Phantasmal Cinch (Rare)' rare vs api legendary
+  accessory_t3_ring_005: merged 'Pyrosphere Ring (Legendary)' legendary vs api epic
+  accessory_t3_ring_005: merged 'Pyrosphere Ring (Rare)' rare vs api epic
+  accessory_t3_ring_001: merged 'Ring of Avoidance (Legendary)' legendary vs api epic
+  accessory_t3_ring_001: merged 'Ring of Avoidance (Rare)' rare vs api epic
+  accessory_t3_ring_003: merged 'Ring of Intimidation (Legendary)' legendary vs api epic
+  accessory_t3_ring_003: merged 'Ring of Intimidation (Rare)' rare vs api epic
+  accessory_t5_necklace_virelda_001: merged 'Sakura Brawler's Chain (Epic)' epic vs api legendary
+  accessory_t2_neck_001: merged 'Smuggler's Locket (Epic)' epic vs api rare
+  armor_t1_feet_001: merged 'Soulsand Shoes (Common)' common vs api uncommon
+  armor_t1_feet_001: merged 'Soulsand Shoes (Rare)' rare vs api uncommon
+  accessory_t2_belt_003: merged 'Sparkthread Belt (Epic)' epic vs api rare
+  accessory_t2_belt_005: merged 'Spiritweave Belt (Epic)' epic vs api rare
+  accessory_t6_necklace_virelda_001: merged 'Starbloom Brawler's Chain (Epic)' epic vs api legendary
+  accessory_t3_belt_003: merged 'Stormforged Girdle (Legendary)' legendary vs api epic
+  accessory_t3_belt_003: merged 'Stormforged Girdle (Rare)' rare vs api epic
+  accessory_t5_belt_003: merged 'Stormline Belt (T5) (Epic)' epic vs api legendary
+  accessory_t5_belt_003: merged 'Stormline Belt (T5) (Rare)' rare vs api legendary
+  accessory_t6_belt_003: merged 'Stormline Belt (T6) (Epic)' epic vs api legendary
+  accessory_t6_belt_003: merged 'Stormline Belt (T6) (Rare)' rare vs api legendary
+  accessory_t4_belt_003: merged 'Thunderlord's Cinch (Epic)' epic vs api legendary
+  accessory_t4_belt_003: merged 'Thunderlord's Cinch (Rare)' rare vs api legendary
+  accessory_t4_belt_001: merged 'Titan's Cinch (Epic)' epic vs api legendary
+  accessory_t4_belt_001: merged 'Titan's Cinch (Rare)' rare vs api legendary
+  accessory_t4_necklace_neotilus_001: merged 'Tritanium Elemental Pendant (Epic)' epic vs api legendary
+  accessory_t4_necklace_neotilus_001: merged 'Tritanium Elemental Pendant (Rare)' rare vs api legendary
+  armor_t5_chest_virelda_001: merged 'Virelda Warcrest Cuirass (T5) (Epic)' epic vs api legendary
+  armor_t5_chest_virelda_001: merged 'Virelda Warcrest Cuirass (T5) (Rare)' rare vs api legendary
+  armor_t5_chest_virelda_001: merged 'Virelda Warcrest Cuirass (T5) (Uncommon)' uncommon vs api legendary
+  armor_t6_chest_virelda_001: merged 'Virelda Warcrest Cuirass (T6) (Epic)' epic vs api legendary
+  armor_t6_chest_virelda_001: merged 'Virelda Warcrest Cuirass (T6) (Rare)' rare vs api legendary
+  armor_t5_feet_virelda_001: merged 'Virelda Warcrest Greaves (T5) (Epic)' epic vs api legendary
+  armor_t5_feet_virelda_001: merged 'Virelda Warcrest Greaves (T5) (Rare)' rare vs api legendary
+  armor_t5_feet_virelda_001: merged 'Virelda Warcrest Greaves (T5) (Uncommon)' uncommon vs api legendary
+  armor_t6_feet_virelda_001: merged 'Virelda Warcrest Greaves (T6) (Epic)' epic vs api legendary
+  armor_t6_feet_virelda_001: merged 'Virelda Warcrest Greaves (T6) (Rare)' rare vs api legendary
+  armor_t5_head_virelda_001: merged 'Virelda Warcrest Helm (T5) (Epic)' epic vs api legendary
+  armor_t5_head_virelda_001: merged 'Virelda Warcrest Helm (T5) (Rare)' rare vs api legendary
+  armor_t5_head_virelda_001: merged 'Virelda Warcrest Helm (T5) (Uncommon)' uncommon vs api legendary
+  armor_t6_head_virelda_001: merged 'Virelda Warcrest Helm (T6) (Epic)' epic vs api legendary
+  armor_t6_head_virelda_001: merged 'Virelda Warcrest Helm (T6) (Rare)' rare vs api legendary
+  accessory_t5_necklace_foundation_001: merged 'Viridium Blast Pendant (Epic)' epic vs api legendary
+  accessory_t5_necklace_neotilus_001: merged 'Viridium Elemental Pendant (Epic)' epic vs api legendary
+  accessory_t5_necklace_lunar_001: merged 'Viridium Yoku Gunner's Locket (Epic)' epic vs api legendary
+  accessory_t5_belt_006: merged 'Voidline Belt (T5) (Epic)' epic vs api legendary
+  accessory_t5_belt_006: merged 'Voidline Belt (T5) (Rare)' rare vs api legendary
+  accessory_t6_belt_006: merged 'Voidline Belt (T6) (Epic)' epic vs api legendary
+  accessory_t6_belt_006: merged 'Voidline Belt (T6) (Rare)' rare vs api legendary
+  accessory_t2_belt_006: merged 'Voidtouched Belt (Epic)' epic vs api rare
+  armor_t3_chest_neotilus_001: merged 'Voltscale Chest (Legendary)' legendary vs api epic
+  armor_t3_chest_neotilus_001: merged 'Voltscale Chest (Rare)' rare vs api epic
+  armor_t3_chest_neotilus_001: merged 'Voltscale Chest (Uncommon)' uncommon vs api epic
+  accessory_t3_necklace_neotilus_001: merged 'Voltscale Healer's Pendant (Legendary)' legendary vs api epic
+  accessory_t3_necklace_neotilus_001: merged 'Voltscale Healer's Pendant (Rare)' rare vs api epic
+  armor_t3_feet_neotilus_001: merged 'Voltscale Legguards (Legendary)' legendary vs api epic
+  armor_t3_feet_neotilus_001: merged 'Voltscale Legguards (Rare)' rare vs api epic
+  armor_t3_feet_neotilus_001: merged 'Voltscale Legguards (Uncommon)' uncommon vs api epic
+  armor_t3_head_neotilus_001: merged 'Voltscale Visor (Legendary)' legendary vs api epic
+  armor_t3_head_neotilus_001: merged 'Voltscale Visor (Rare)' rare vs api epic
+  armor_t3_head_neotilus_001: merged 'Voltscale Visor (Uncommon)' uncommon vs api epic
+  accessory_t3_necklace_virelda_001: merged 'Voltspore Striker's Chain (Legendary)' legendary vs api epic
+  accessory_t3_necklace_virelda_001: merged 'Voltspore Striker's Chain (Rare)' rare vs api epic
+  armor_t1_chest_003: merged 'Vraldean San-Poncho (Common)' common vs api uncommon
+  armor_t1_chest_003: merged 'Vraldean San-Poncho (Rare)' rare vs api uncommon
+  accessory_t3_belt_001: merged 'Warforged Girdle (Legendary)' legendary vs api epic
+  accessory_t3_belt_001: merged 'Warforged Girdle (Rare)' rare vs api epic
+  armor_t4_head_neotilus_001: merged 'Yokunized Eyepatch (Epic)' epic vs api legendary
+  armor_t4_head_neotilus_001: merged 'Yokunized Eyepatch (Rare)' rare vs api legendary
+  armor_t4_head_neotilus_001: merged 'Yokunized Eyepatch (Uncommon)' uncommon vs api legendary
+  weapon_t1_greatsword_002: merged 'Basic Claymore (Common)' common vs api uncommon
+  weapon_t1_greatsword_002: merged 'Basic Claymore (Rare)' rare vs api uncommon
+  weapon_t1_heavy_002: merged 'Basic Hammer (Common)' common vs api uncommon
+  weapon_t1_heavy_002: merged 'Basic Hammer (Rare)' rare vs api uncommon
+  weapon_t6_greatsword_neotilus_001: merged 'Celestial Greatsword (Epic)' epic vs api legendary
+  weapon_t6_greatsword_neotilus_001: merged 'Celestial Greatsword (Rare)' rare vs api legendary
+  weapon_t6_heavy_neotilus_001: merged 'Celestial Hammer (Epic)' epic vs api legendary
+  weapon_t6_heavy_neotilus_001: merged 'Celestial Hammer (Rare)' rare vs api legendary
+  weapon_t6_staff_foundation_001: merged 'Celestial Staff (Epic)' epic vs api legendary
+  weapon_t6_staff_foundation_001: merged 'Celestial Staff (Rare)' rare vs api legendary
+  weapon_t6_heavy_lunar_001: merged 'Celestial Yoku Hammer (Epic)' epic vs api legendary
+  weapon_t6_heavy_lunar_001: merged 'Celestial Yoku Hammer (Rare)' rare vs api legendary
+  weapon_t6_staff_lunar_001: merged 'Celestial Yoku Staff (Epic)' epic vs api legendary
+  weapon_t6_staff_lunar_001: merged 'Celestial Yoku Staff (Rare)' rare vs api legendary
+  weapon_t1_sword_001: merged 'Copper Katana (Common)' common vs api uncommon
+  weapon_t1_sword_001: merged 'Copper Katana (Rare)' rare vs api uncommon
+  weapon_t6_sword_foundation_001: merged 'Cursed Celestial Sword (Epic)' epic vs api legendary
+  weapon_t6_sword_foundation_001: merged 'Cursed Celestial Sword (Rare)' rare vs api legendary
+  weapon_t4_sword_foundation_001: merged 'Cursed Tritanium Sword (Epic)' epic vs api legendary
+  weapon_t4_sword_foundation_001: merged 'Cursed Tritanium Sword (Rare)' rare vs api legendary
+  weapon_t4_sword_foundation_001: merged 'Cursed Tritanium Sword (Uncommon)' uncommon vs api legendary
+  weapon_t5_sword_foundation_001: merged 'Cursed Viridium Sword (Epic)' epic vs api legendary
+  weapon_t5_sword_foundation_001: merged 'Cursed Viridium Sword (Rare)' rare vs api legendary
+  weapon_t5_sword_foundation_001: merged 'Cursed Viridium Sword (Uncommon)' uncommon vs api legendary
+  weapon_t4_heavy_lunar_001: merged 'Dark Yoku Hammer (Epic)' epic vs api legendary
+  weapon_t4_heavy_lunar_001: merged 'Dark Yoku Hammer (Rare)' rare vs api legendary
+  weapon_t4_heavy_lunar_001: merged 'Dark Yoku Hammer (Uncommon)' uncommon vs api legendary
+  weapon_t4_staff_lunar_001: merged 'Dark Yoku Staff (Epic)' epic vs api legendary
+  weapon_t4_staff_lunar_001: merged 'Dark Yoku Staff (Rare)' rare vs api legendary
+  weapon_t4_staff_lunar_001: merged 'Dark Yoku Staff (Uncommon)' uncommon vs api legendary
+  weapon_t1_greatsword_001: merged 'Desert Spine (Common)' common vs api uncommon
+  weapon_t1_greatsword_001: merged 'Desert Spine (Rare)' rare vs api uncommon
+  weapon_t1_heavy_001: merged 'Dune Hammer (Common)' common vs api uncommon
+  weapon_t1_heavy_001: merged 'Dune Hammer (Rare)' rare vs api uncommon
+  weapon_t3_sword_foundation_001: merged 'Encoded Cleaver (Legendary)' legendary vs api epic
+  weapon_t3_sword_foundation_001: merged 'Encoded Cleaver (Rare)' rare vs api epic
+  weapon_t3_sword_foundation_001: merged 'Encoded Cleaver (Uncommon)' uncommon vs api epic
+  weapon_t3_staff_foundation_001: merged 'Encoded Staff (Legendary)' legendary vs api epic
+  weapon_t3_staff_foundation_001: merged 'Encoded Staff (Rare)' rare vs api epic
+  weapon_t3_staff_foundation_001: merged 'Encoded Staff (Uncommon)' uncommon vs api epic
+  weapon_t5_greatsword_virelda_001: merged 'Erupted Viridium Greatsword (Epic)' epic vs api legendary
+  weapon_t5_greatsword_virelda_001: merged 'Erupted Viridium Greatsword (Rare)' rare vs api legendary
+  weapon_t5_greatsword_virelda_001: merged 'Erupted Viridium Greatsword (Uncommon)' uncommon vs api legendary
+  weapon_t5_sword_virelda_001: merged 'Erupted Viridium Katana (Epic)' epic vs api legendary
+  weapon_t5_sword_virelda_001: merged 'Erupted Viridium Katana (Rare)' rare vs api legendary
+  weapon_t5_sword_virelda_001: merged 'Erupted Viridium Katana (Uncommon)' uncommon vs api legendary
+  weapon_t4_sword_virelda_001: merged 'Erupted Yoku Katana (Epic)' epic vs api legendary
+  weapon_t4_sword_virelda_001: merged 'Erupted Yoku Katana (Rare)' rare vs api legendary
+  weapon_t4_sword_virelda_001: merged 'Erupted Yoku Katana (Uncommon)' uncommon vs api legendary
+  weapon_t1_sword_002: merged 'Iron Cutlass (Common)' common vs api uncommon
+  weapon_t1_sword_002: merged 'Iron Cutlass (Rare)' rare vs api uncommon
+  weapon_t6_greatsword_virelda_001: merged 'Redeemed Celestial Greatsword (Epic)' epic vs api legendary
+  weapon_t6_greatsword_virelda_001: merged 'Redeemed Celestial Greatsword (Rare)' rare vs api legendary
+  weapon_t6_sword_virelda_001: merged 'Redeemed Celestial Katana (Epic)' epic vs api legendary
+  weapon_t6_sword_virelda_001: merged 'Redeemed Celestial Katana (Rare)' rare vs api legendary
+  weapon_t4_greatsword_virelda_001: merged 'Redeemed Yoku Sword (Epic)' epic vs api legendary
+  weapon_t4_greatsword_virelda_001: merged 'Redeemed Yoku Sword (Rare)' rare vs api legendary
+  weapon_t4_greatsword_virelda_001: merged 'Redeemed Yoku Sword (Uncommon)' uncommon vs api legendary
+  weapon_t1_staff_001: merged 'Sandstorm Staff (Common)' common vs api uncommon
+  weapon_t1_staff_001: merged 'Sandstorm Staff (Rare)' rare vs api uncommon
+  weapon_t2_heavy_001: merged 'Thorncore Axe (Common)' common vs api rare
+  weapon_t2_heavy_001: merged 'Thorncore Axe (Epic)' epic vs api rare
+  weapon_t2_heavy_001: merged 'Thorncore Axe (Uncommon)' uncommon vs api rare
+  weapon_t2_sword_001: merged 'Thorncore Cleaver (Common)' common vs api rare
+  weapon_t2_sword_001: merged 'Thorncore Cleaver (Epic)' epic vs api rare
+  weapon_t2_sword_001: merged 'Thorncore Cleaver (Uncommon)' uncommon vs api rare
+  weapon_t2_greatsword_001: merged 'Thorncore Greatsword (Common)' common vs api rare
+  weapon_t2_greatsword_001: merged 'Thorncore Greatsword (Epic)' epic vs api rare
+  weapon_t2_greatsword_001: merged 'Thorncore Greatsword (Uncommon)' uncommon vs api rare
+  weapon_t2_staff_001: merged 'Thorncore Staff (Common)' common vs api rare
+  weapon_t2_staff_001: merged 'Thorncore Staff (Epic)' epic vs api rare
+  weapon_t2_staff_001: merged 'Thorncore Staff (Uncommon)' uncommon vs api rare
+  weapon_t4_greatsword_neotilus_001: merged 'Tritanium Greatsword (Epic)' epic vs api legendary
+  weapon_t4_greatsword_neotilus_001: merged 'Tritanium Greatsword (Rare)' rare vs api legendary
+  weapon_t4_greatsword_neotilus_001: merged 'Tritanium Greatsword (Uncommon)' uncommon vs api legendary
+  weapon_t4_heavy_neotilus_001: merged 'Tritanium Hammer (Epic)' epic vs api legendary
+  weapon_t4_heavy_neotilus_001: merged 'Tritanium Hammer (Rare)' rare vs api legendary
+  weapon_t4_heavy_neotilus_001: merged 'Tritanium Hammer (Uncommon)' uncommon vs api legendary
+  weapon_t4_staff_foundation_001: merged 'Tritanium Staff (Epic)' epic vs api legendary
+  weapon_t4_staff_foundation_001: merged 'Tritanium Staff (Rare)' rare vs api legendary
+  weapon_t4_staff_foundation_001: merged 'Tritanium Staff (Uncommon)' uncommon vs api legendary
+  weapon_t5_greatsword_neotilus_001: merged 'Viridium Greatsword (Epic)' epic vs api legendary
+  weapon_t5_greatsword_neotilus_001: merged 'Viridium Greatsword (Rare)' rare vs api legendary
+  weapon_t5_greatsword_neotilus_001: merged 'Viridium Greatsword (Uncommon)' uncommon vs api legendary
+  weapon_t5_heavy_neotilus_001: merged 'Viridium Hammer (Epic)' epic vs api legendary
+  weapon_t5_heavy_neotilus_001: merged 'Viridium Hammer (Rare)' rare vs api legendary
+  weapon_t5_heavy_neotilus_001: merged 'Viridium Hammer (Uncommon)' uncommon vs api legendary
+  weapon_t5_staff_foundation_001: merged 'Viridium Staff (Epic)' epic vs api legendary
+  weapon_t5_staff_foundation_001: merged 'Viridium Staff (Rare)' rare vs api legendary
+  weapon_t5_staff_foundation_001: merged 'Viridium Staff (Uncommon)' uncommon vs api legendary
+  weapon_t5_heavy_lunar_001: merged 'Viridium Yoku Hammer (Epic)' epic vs api legendary
+  weapon_t5_heavy_lunar_001: merged 'Viridium Yoku Hammer (Rare)' rare vs api legendary
+  weapon_t5_heavy_lunar_001: merged 'Viridium Yoku Hammer (Uncommon)' uncommon vs api legendary
+  weapon_t5_staff_lunar_001: merged 'Viridium Yoku Staff (Epic)' epic vs api legendary
+  weapon_t5_staff_lunar_001: merged 'Viridium Yoku Staff (Rare)' rare vs api legendary
+  weapon_t5_staff_lunar_001: merged 'Viridium Yoku Staff (Uncommon)' uncommon vs api legendary
+  weapon_t3_heavy_lunar_001: merged 'Voltlite Axe (Legendary)' legendary vs api epic
+  weapon_t3_heavy_lunar_001: merged 'Voltlite Axe (Rare)' rare vs api epic
+  weapon_t3_heavy_lunar_001: merged 'Voltlite Axe (Uncommon)' uncommon vs api epic
+  weapon_t3_staff_lunar_001: merged 'Voltlite Staff (Legendary)' legendary vs api epic
+  weapon_t3_staff_lunar_001: merged 'Voltlite Staff (Rare)' rare vs api epic
+  weapon_t3_staff_lunar_001: merged 'Voltlite Staff (Uncommon)' uncommon vs api epic
+  weapon_t3_heavy_neotilus_001: merged 'Voltscale Axe (Legendary)' legendary vs api epic
+  weapon_t3_heavy_neotilus_001: merged 'Voltscale Axe (Rare)' rare vs api epic
+  weapon_t3_heavy_neotilus_001: merged 'Voltscale Axe (Uncommon)' uncommon vs api epic
+  weapon_t3_greatsword_neotilus_001: merged 'Voltscale Broadsword (Legendary)' legendary vs api epic
+  weapon_t3_greatsword_neotilus_001: merged 'Voltscale Broadsword (Rare)' rare vs api epic
+  weapon_t3_greatsword_neotilus_001: merged 'Voltscale Broadsword (Uncommon)' uncommon vs api epic
+  weapon_t3_sword_virelda_001: merged 'Voltspore Cleaver (Legendary)' legendary vs api epic
+  weapon_t3_sword_virelda_001: merged 'Voltspore Cleaver (Rare)' rare vs api epic
+  weapon_t3_sword_virelda_001: merged 'Voltspore Cleaver (Uncommon)' uncommon vs api epic
+  weapon_t3_greatsword_virelda_001: merged 'Voltspore Greatsword (Legendary)' legendary vs api epic
+  weapon_t3_greatsword_virelda_001: merged 'Voltspore Greatsword (Rare)' rare vs api epic
+  weapon_t3_greatsword_virelda_001: merged 'Voltspore Greatsword (Uncommon)' uncommon vs api epic
+
+== name-only matches where merged type and API cosmetic flag disagree (suspect) ==
+  'Librarian Hat' (gear) -> head_cos_librarian cosmetic mismatch
+  'Pioneer General Cap' (gear) -> head_cos_guild_female_yellow cosmetic mismatch
+  'Zero' (material) -> chest_cos_zero cosmetic mismatch
+
+== ambiguous (several API candidates, stats could not split them) ==
+  'Arcanetex Hair' (None, tier None): head_AA0001, head_AA0011
+  'Brunette Arcanetex Hair' (None, tier None): head_AA0004, head_AA0012
+  'Farmer's Shawl' (None, tier None): armor_t1_chest_002, chest_tutorial_farmland
+  'Red Power Trousers' (None, tier None): feet_AB0007, feet_loot_powersuit_red
+  'Silentium Helmet' (None, tier None): head_AC0003, head_AX0001
+  'Strengthened Sand Hood' (uncommon, tier None): head_AB0012, head_loot_sand
+  'Steel Axe' (common, tier None): arms_AB0004, arms_axe_tutorial
+  'Steel Broadsword' (common, tier None): arms_AA0002, arms_sword_tutorial
+  'Aftershock' (None, tier None): dc_relic_hammer_aftershock_radius_level1, relic_hammer_extrapulses_epic, relic_hammer_extrapulses_legendary, relic_hammer_extrapulses_rare
+  'Air Cooling' (None, tier None): relic_minigun_cooldown_common, relic_minigun_cooldown_rare, relic_minigun_cooldown_uncommon
+  'Arctic Circle' (None, tier None): relic_icecube_aoe_common, relic_icecube_aoe_epic, relic_icecube_aoe_legendary, relic_icecube_aoe_rare, relic_icecube_aoe_uncommon
+  'Battle Hardened' (None, tier None): relic_dc_upgrade_damagereduction_epic, relic_dc_upgrade_damagereduction_rare
+  'Belt Feeder' (None, tier None): relic_machinegun_firerate_epic, relic_machinegun_firerate_legendary, relic_machinegun_firerate_rare, relic_machinegun_firerate_uncommon
+  'Big Mag' (None, tier None): relic_minigun_rotation_epic, relic_minigun_rotation_legendary, relic_minigun_rotation_rare, relic_minigun_rotation_uncommon
+  'Blast Power' (None, tier None): relic_bomb_critical_damage_modifier_common, relic_bomb_critical_damage_modifier_epic, relic_bomb_critical_damage_modifier_legendary, relic_bomb_critical_damage_modifier_rare, relic_bomb_critical_damage_modifier_uncommon
+  'Blast Radius' (None, tier None): dc_relic_machinegun_explosion_size_level1, relic_bomb_aoe_modifier_common, relic_bomb_aoe_modifier_epic, relic_bomb_aoe_modifier_legendary, relic_bomb_aoe_modifier_rare, relic_bomb_aoe_modifier_uncommon
+  'Chain Reaction' (None, tier None): dc_relic_bomb_chain_reaction_level1, dc_relic_tutorial_pyro_multishot_level1, relic_chainlightning_bounce_epic, relic_chainlightning_bounce_legendary, relic_chainlightning_bounce_rare, relic_chainlightning_bounce_uncommon, relic_kusarigama_knockback_legendary, relic_kusarigama_knockback_rare, relic_kusarigama_knockback_uncommon
+  'Crushing Blows' (None, tier None): relic_greatsword_critical_damage_common, relic_greatsword_critical_damage_epic, relic_greatsword_critical_damage_legendary, relic_greatsword_critical_damage_rare, relic_greatsword_critical_damage_uncommon
+  'Cut Throat' (None, tier None): relic_sword_critical_damage_epic, relic_sword_critical_damage_legendary, relic_sword_critical_damage_rare, relic_sword_critical_damage_uncommon
+  'Deadly Reach' (None, tier None): relic_greatsword_extracircles_epic, relic_greatsword_extracircles_legendary, relic_greatsword_extracircles_rare
+  'Deep Freeze' (None, tier None): relic_icecube_freeze_epic, relic_icecube_freeze_legendary, relic_icecube_freeze_rare, relic_icecube_freeze_uncommon
+  'Domain Expansion' (None, tier None): relic_chakram_aoe_legendary, relic_chakram_aoe_rare, relic_chakram_aoe_uncommon
+  'Drone Swarm' (None, tier None): relic_drone_extracount_epic, relic_drone_extracount_legendary, relic_drone_extracount_rare
+  'Earthquake' (None, tier None): relic_hammer_aoe_epic, relic_hammer_aoe_legendary, relic_hammer_aoe_rare, relic_hammer_aoe_uncommon
+  'Electric Avenue' (None, tier None): relic_chainlightning_cdr_epic, relic_chainlightning_cdr_legendary, relic_chainlightning_cdr_rare, relic_chainlightning_cdr_uncommon
+  'Evasion' (None, tier None): relic_dc_upgrade_dodge_chance_common, relic_dc_upgrade_dodge_chance_epic, relic_dc_upgrade_dodge_chance_legendary, relic_dc_upgrade_dodge_chance_rare, relic_dc_upgrade_dodge_chance_uncommon
+  'Explosive Impact' (None, tier None): relic_drone_radius_common, relic_drone_radius_epic, relic_drone_radius_rare, relic_drone_radius_uncommon
+  'Firing Squad' (None, tier None): relic_pyrosphere_multiball_epic, relic_pyrosphere_multiball_legendary, relic_pyrosphere_multiball_rare
+  'Flashover' (None, tier None): relic_bomb_critical_chance_modifier_common, relic_bomb_critical_chance_modifier_epic, relic_bomb_critical_chance_modifier_legendary, relic_bomb_critical_chance_modifier_rare, relic_bomb_critical_chance_modifier_uncommon
+  'Go the Distance' (None, tier None): relic_chakram_range_epic, relic_chakram_range_legendary, relic_chakram_range_rare, relic_chakram_range_uncommon
+  'Greater Blade' (None, tier None): relic_sword_range_epic, relic_sword_range_legendary, relic_sword_range_rare, relic_sword_range_uncommon
+  'Heartiness' (None, tier None): relic_dc_upgrade_basehealth_common, relic_dc_upgrade_basehealth_legendary, relic_dc_upgrade_basehealth_rare, relic_dc_upgrade_basehealth_uncommon
+  'Heavy Chain' (None, tier None): relic_kusarigama_delayedpull_epic, relic_kusarigama_delayedpull_uncommon
+  'Hot Recoil' (None, tier None): relic_machinegun_knockback_epic, relic_machinegun_knockback_legendary, relic_machinegun_knockback_rare, relic_machinegun_knockback_uncommon
+  'Kickback' (None, tier None): relic_drone_knockback_common, relic_drone_knockback_epic, relic_drone_knockback_rare, relic_drone_knockback_uncommon
+  'Laser Sights' (None, tier None): relic_gleamtwins_range_common, relic_gleamtwins_range_epic, relic_gleamtwins_range_rare, relic_gleamtwins_range_uncommon
+  'Lethal Precision' (None, tier None): relic_greatsword_critical_chance_common, relic_greatsword_critical_chance_epic, relic_greatsword_critical_chance_legendary, relic_greatsword_critical_chance_rare, relic_greatsword_critical_chance_uncommon
+  'Light Speed' (None, tier None): relic_gleamtwins_firerate_epic, relic_gleamtwins_firerate_legendary, relic_gleamtwins_firerate_rare, relic_gleamtwins_firerate_uncommon
+  'Magnetism' (None, tier None): relic_dc_upgrade_magnetism_common, relic_dc_upgrade_magnetism_epic, relic_dc_upgrade_magnetism_legendary, relic_dc_upgrade_magnetism_rare, relic_dc_upgrade_magnetism_uncommon
+  'Magnitude' (None, tier None): relic_hammer_critical_damage_common, relic_hammer_critical_damage_epic, relic_hammer_critical_damage_legendary, relic_hammer_critical_damage_rare, relic_hammer_critical_damage_uncommon
+  'Razor's Edge' (None, tier None): relic_sword_critical_chance_common, relic_sword_critical_chance_epic, relic_sword_critical_chance_legendary, relic_sword_critical_chance_rare, relic_sword_critical_chance_uncommon
+  'Reverend Aura' (None, tier None): relic_renew_radius_common, relic_renew_radius_epic, relic_renew_radius_legendary, relic_renew_radius_rare, relic_renew_radius_uncommon
+  'Reverend Stacks' (None, tier None): relic_renew_stacks_epic, relic_renew_stacks_legendary
+  'Reverend Strength' (None, tier None): relic_renew_strength_epic, relic_renew_strength_legendary, relic_renew_strength_rare
+  'Seismic Risk' (None, tier None): relic_hammer_critical_chance_common, relic_hammer_critical_chance_epic, relic_hammer_critical_chance_legendary, relic_hammer_critical_chance_rare, relic_hammer_critical_chance_uncommon
+  'Shadow Tether' (None, tier None): relic_kusarigama_range_epic, relic_kusarigama_range_legendary, relic_kusarigama_range_rare, relic_kusarigama_range_uncommon
+  'Sleight of Hand' (None, tier None): relic_gleamtwins_cooldown_epic, relic_gleamtwins_cooldown_legendary, relic_gleamtwins_cooldown_rare, relic_gleamtwins_cooldown_uncommon
+  'Some Like it Hot' (None, tier None): relic_pyrosphere_burning_common, relic_pyrosphere_burning_epic, relic_pyrosphere_burning_legendary, relic_pyrosphere_burning_rare, relic_pyrosphere_burning_uncommon
+  'Sonic Strikes' (None, tier None): relic_greatsword_cdr_epic, relic_greatsword_cdr_legendary, relic_greatsword_cdr_rare
+  'Spitfire' (None, tier None): relic_minigun_firerate_epic, relic_minigun_firerate_legendary, relic_minigun_firerate_rare, relic_minigun_firerate_uncommon
+  'Stoke the Flames' (None, tier None): relic_pyrosphere_aoe_epic, relic_pyrosphere_aoe_legendary, relic_pyrosphere_aoe_rare
+  'Stunning Travel' (None, tier None): relic_blackholebomb_stun_epic, relic_blackholebomb_stun_uncommon
+  'Supermassive' (None, tier None): relic_blackholebomb_aoe_rare, relic_blackholebomb_aoe_uncommon
+  'Sweeping Strike' (None, tier None): relic_sword_arc_width_epic, relic_sword_arc_width_legendary, relic_sword_arc_width_rare, relic_sword_arc_width_uncommon
+  'Swift Swinger' (None, tier None): relic_sword_cdr_epic, relic_sword_cdr_legendary, relic_sword_cdr_rare
+  'Synthwave' (None, tier None): relic_gleamtwins_width_epic, relic_gleamtwins_width_legendary, relic_gleamtwins_width_rare, relic_gleamtwins_width_uncommon
+  'Tectonic Fault' (None, tier None): relic_hammer_stun_epic, relic_hammer_stun_legendary, relic_hammer_stun_rare, relic_hammer_stun_uncommon
+  'Thunderstruck' (None, tier None): relic_chainlightning_stun_epic, relic_chainlightning_stun_legendary, relic_chainlightning_stun_rare, relic_chainlightning_stun_uncommon
+  'Anime Black' (rare, tier None): head_mj_black_1, head_mj_black_2, head_mj_black_3, head_mj_black_4
+  'Anime Blonde' (rare, tier None): head_mj_blonde_1, head_mj_blonde_2, head_mj_blonde_3, head_mj_blonde_4
+  'Anime Ginger' (rare, tier None): head_mj_ginger_1, head_mj_ginger_2, head_mj_ginger_3, head_mj_ginger_4
+  'Anime hair brown' (rare, tier None): head_mj_brown_1, head_mj_brown_2, head_mj_brown_3, head_mj_brown_4
+  'Elven Prince Axe' (rare, tier None): arms_cos_axe_elvenPrince_blue, arms_cos_axe_elvenPrince_green
+  'Elven Prince Cape' (rare, tier None): back_cos_elvenPrince_blue, back_cos_elvenPrince_green
+  'Elven Prince Chestpiece' (rare, tier None): chest_cos_elvenPrince_blue, chest_cos_elvenPrince_green
+  'Elven Prince Greatsword' (rare, tier None): arms_cos_gs_elvenPrince_blue, arms_cos_gs_elvenPrince_green
+  'Elven Prince Hair' (rare, tier None): head_cos_elvenPrince_blue, head_cos_elvenPrince_green
+  'Elven Prince Sword' (rare, tier None): arms_cos_sword_elvenPrince_blue, arms_cos_sword_elvenPrince_green
+  'Glyph Binder's Chest' (rare, tier None): chest_cos_glyphbinder, chest_cos_glyphbinder2, chest_cos_glyphbinder3
+  'Glyphbinder's Back' (rare, tier None): back_cos_glyphbinder, back_cos_glyphbinder2, back_cos_glyphbinder3
+  'Mind-Bound Jar' (rare, tier None): head_cos_masterMind, head_cos_masterMind_green
+  'Mind-Bound tank' (rare, tier None): back_cos_masterMind, back_cos_masterMind_green
+  'Mind-Bound top' (rare, tier None): chest_cos_masterMind, chest_cos_masterMind_green
+  'MK-II Chromeveil Sword' (rare, tier None): arm_cos_sword_thingamajig_recolour, arms_berserk
+  'NAME' (rare, tier None): chest_chest_cos_sand2_recolour2, chest_cos_gear4_recolour1, chest_cos_gear4_recolour3, chest_cos_greenHairSamurai, chest_cos_noviceRonin_recolour1, chest_cos_noviceRonin_recolour3, chest_cos_noviceRonin_recolour4, chest_cos_purpleHairSamurai, chest_cos_sand2_recolour1, chest_cos_sand2_recolour3, chest_steelplate_cos_recolour1, chest_steelplate_cos_recolour3, feet_cos_gear4_recolour1, feet_cos_gear4_recolour3, feet_cos_greenHairSamurai, feet_cos_noviceRonin_recolour1, feet_cos_noviceRonin_recolour3, feet_cos_noviceRonin_recolour4, feet_cos_purpleHairSamurai, feet_cos_sand2_recolour1, feet_cos_sand2_recolour2, feet_cos_sand2_recolour3, feet_steel_boots_cos_recolour1, feet_steel_boots_cos_recolour3, head_cos_gear4_recolour1, head_cos_gear4_recolour3, head_cos_greenHairSamurai, head_cos_noviceRonin_recolour1, head_cos_noviceRonin_recolour4, head_cos_purpleHairSamurai, head_cos_sand2_recolour1, head_cos_sand2_recolour2, head_cos_sand2_recolour3, Head_steel_mask_cos_recolour1, head_steel_mask_cos_recolour3
+  'Needs name 1' (rare, tier None): chest_cos_mjrecolour1, feet_cos_mjrecolour1
+  'Needs name 3' (rare, tier None): chest_cos_mjrecolour3, feet_cos_mjrecolour3
+  'Needs name 5' (rare, tier None): chest_cos_mjrecolour5, feet_cos_mjrecolour5
+  'Novice Ronin Hair' (rare, tier None): head_cos_noviceRonin, head_cos_noviceRonin_recolour3
+  'Payara Tail' (rare, tier None): back_cos_payara, back_cos_payara_blue
+  'Ponytail black' (rare, tier None): head_ponytail_black_1, head_ponytail_black_2, head_ponytail_black_3, head_ponytail_black_4
+  'Ponytail blonde' (rare, tier None): head_ponytail_blonde_1, head_ponytail_blonde_2, head_ponytail_blonde_3, head_ponytail_blonde_4
+  'Ponytail brown' (rare, tier None): head_ponytail_brown_1, head_ponytail_brown_2, head_ponytail_brown_3, head_ponytail_brown_4
+  'Ponytail ginger' (rare, tier None): head_ponytail_ginger_1, head_ponytail_ginger_2, head_ponytail_ginger_3, head_ponytail_ginger_4
+  'Red Shirt' (common, tier None): ches_AA0009, chest_redcape_1, chest_redcape_2, chest_redcape_3, chest_redcape_4
+  'Rugged Robe' (common, tier None): ches_AA0000, chest_desertgreen_1, chest_desertgreen_2, chest_desertgreen_3, chest_desertgreen_4
+  'Short hair black' (rare, tier None): head_og_black_1, head_og_black_2, head_og_black_3, head_og_black_4, head_og_brown_1
+  'Short hair blonde' (rare, tier None): head_og_blonde_1, head_og_blonde_2, head_og_blonde_3, head_og_blonde_4
+  'Short hair brown' (rare, tier None): head_og_brown_2, head_og_brown_3, head_og_brown_4
+  'Short hair ginger' (rare, tier None): head_og_ginger_1, head_og_ginger_2, head_og_ginger_3, head_og_ginger_4
+  'Shoulder Plate' (common, tier None): ches_AA0010, chest_shoulderplate_1, chest_shoulderplate_2, chest_shoulderplate_3, chest_shoulderplate_4
+
+== unmatched merged entries, in-scope types ==
+  relic: 40
+  cosmetic: 22
+  gear: 8
+  weapon: 4
+  follower: 1
+    gear: 'Obsidian Hood' id=None rarity=None source=wiki
+    gear: 'Playtest Feet' id=None rarity=None source=wiki
+    gear: 'Quantum Assassin’s Trousers' id=None rarity=None source=wiki
+    gear: 'Steel Faceguard' id=None rarity=rare source=wiki
+    weapon: 'Steel Broadsword (lvl 5)' id=None rarity=common source=wiki
+    relic: 'Bombardment' id=None rarity=None source=wiki
+    relic: 'Deployability' id=None rarity=None source=wiki
+    relic: 'Elementalist' id=None rarity=None source=wiki
+    relic: 'Fleet-Footed' id=None rarity=None source=wiki
+    relic: 'Frostbite' id=None rarity=None source=wiki
+    relic: 'Greatsword' id=None rarity=None source=wiki
+    relic: 'Gunslinger' id=None rarity=None source=wiki
+    relic: 'Hammer' id=None rarity=None source=wiki
+    relic: 'Heavy Hitter' id=None rarity=None source=wiki
+    relic: 'Lucky Strikes' id=None rarity=None source=wiki
+    relic: 'Machine Gun' id=None rarity=None source=wiki
+    relic: 'Melee Mastery' id=None rarity=None source=wiki
+    relic: 'Methodical Might' id=None rarity=None source=wiki
+    relic: 'Multicast' id=None rarity=None source=wiki
+    relic: 'Multihit' id=None rarity=None source=wiki
+    relic: 'Precision' id=None rarity=None source=wiki
+    relic: 'Rapid Deployment' id=None rarity=None source=wiki
+    relic: 'Raw Power' id=None rarity=None source=wiki
+    relic: 'Some' id=None rarity=None source=wiki
+    relic: 'Supporter' id=None rarity=None source=wiki
+    relic: 'Sword' id=None rarity=None source=wiki
+    relic: 'True Armor' id=None rarity=None source=wiki
+    relic: 'Turbo Orbit' id=None rarity=None source=wiki
+    relic: 'Unyielding' id=None rarity=None source=wiki
+    relic: 'Wrecking Ball' id=None rarity=None source=wiki
+    follower: 'Hero' id=None rarity=epic source=wiki
+    cosmetic: 'Amethyst Speedboard' id=mount_amethyst_speedboard rarity=None source=wiki
+    cosmetic: 'Azure Speedboard' id=mount_azure_speedboard rarity=None source=wiki
+    cosmetic: 'Black Pioneer Envelope' id=None rarity=common source=wiki
+    cosmetic: 'Blue Syringe Mount' id=mount_blue_syringe rarity=None source=wiki
+    cosmetic: 'Broken Mount' id=quest_broken_mount rarity=None source=wiki
+    cosmetic: 'Floppy Disk Mount' id=mount_floppy_disk rarity=None source=wiki
+    cosmetic: 'Foundation Hood' id=None rarity=common source=wiki
+    cosmetic: 'Jar of Golden payara' id=None rarity=epic source=wiki
+    cosmetic: 'Koi Fish' id=mount_koi_fish rarity=None source=wiki
+    cosmetic: 'Pet Rock' id=None rarity=None source=wiki
+    cosmetic: 'Purple Syringe Mount' id=mount_purple_syringe rarity=None source=wiki
+    cosmetic: 'Quantum Hopper greatsword' id=None rarity=rare source=wiki
+    cosmetic: 'Quantum Hopper Hammer' id=None rarity=rare source=wiki
+    cosmetic: 'Quantum Hopper Shirt' id=None rarity=rare source=wiki
+    cosmetic: 'Quantum Hopper sword' id=None rarity=rare source=wiki
+    gear: 'None' id=chain_lightning rarity=None source=datamined
+    gear: 'None' id=keepers_goblet rarity=None source=datamined
+    gear: 'None' id=smg_gleamtwins rarity=None source=datamined
+    gear: 'None' id=theHorizon rarity=None source=datamined
+    weapon: 'None' id=arms_elite rarity=None source=datamined
+    weapon: 'None' id=arms_raid rarity=None source=datamined
+    weapon: 'None' id=arms_tutorial rarity=None source=datamined
+    relic: 'None' id=chainlightning_cdr_rare rarity=rare source=datamined
+    relic: 'None' id=chainlightning_cdr_uncommon rarity=uncommon source=datamined
+    relic: 'None' id=dc_upgrade_basehealth_common rarity=common source=datamined
+    relic: 'None' id=dc_upgrade_basehealth_rare rarity=rare source=datamined
+    relic: 'None' id=fallback_crit_common rarity=common source=datamined
+    relic: 'None' id=fallback_damage_common rarity=common source=datamined
+    relic: 'None' id=fallback_health_common rarity=common source=datamined
+    relic: 'None' id=power_core_ability_common rarity=common source=datamined
+    relic: 'None' id=power_core_ability_epic rarity=epic source=datamined
+    relic: 'None' id=power_core_ability_rare rarity=rare source=datamined
+    relic: 'None' id=power_core_ability_uncommon rarity=uncommon source=datamined
+    relic: 'None' id=power_core_weapon_common rarity=common source=datamined
+    relic: 'None' id=power_core_weapon_epic rarity=epic source=datamined
+    relic: 'None' id=power_core_weapon_rare rarity=rare source=datamined
+    relic: 'None' id=power_core_weapon_uncommon rarity=uncommon source=datamined
+    cosmetic: 'None' id=arms_thick rarity=None source=datamined
+    cosmetic: 'None' id=chest_ninja rarity=None source=datamined
+    cosmetic: 'None' id=feet_beanie rarity=None source=datamined
+    cosmetic: 'None' id=feet_ninja rarity=None source=datamined
+    cosmetic: 'None' id=head_desert rarity=None source=datamined
+    cosmetic: 'None' id=head_ninja rarity=None source=datamined
+    cosmetic: 'None' id=head_techwear_hood_red rarity=None source=datamined
+
+== unmatched merged entries, out of API scope (expected) ==
+  material: 283
+  consumable: 174
+  furniture: 141
+  tool: 38
+  fish: 18
+  station: 16
+  mount: 13
+  emote: 13
+  container: 6
+  food: 1
+
+== API records no merged entry claimed (new to us) ==
+  relics: 687
+  items: 141
+  followers: 26
+    followers: pet_BootCrab 'Boot Crab' epic
+    followers: pet_berryPatisserie 'Berry Cupcake' rare
+    followers: pet_cactus 'Wiggling Cactus' rare
+    followers: pet_cowboy_lizard 'Rancher Egg' rare
+    followers: pet_daemonair 'Daemon Core' epic
+    followers: pet_despeBardo 'Dressed-up Ball Cactus' rare
+    followers: pet_floateye_blue 'Piercing Blue Orb' epic
+    followers: pet_floateye_purple 'Piercing Purple Orb' epic
+    followers: pet_gamer_mouse_green 'RGB Cheese - Lime' epic
+    followers: pet_gamer_mouse_purple 'RGB Cheese - Violet' epic
+    followers: pet_genesis_sprite 'Genesis Sprite' legendary
+    followers: pet_genesis_sprite_gold 'Golden Genesis Sprite' legendary
+    followers: pet_goat_black 'Dark Pyrenean Horn' epic
+    followers: pet_goat_white 'Light Pyrenean Horn' epic
+    followers: pet_halloween_ghost 'Haunted Gravestone' epic
+    followers: pet_masterMind_yellow_jellyfish 'Master Mind Activation Code - FFFF00' epic
+    followers: pet_panda_kungfu 'Scarfed Bamboo' rare
+    followers: pet_panda_kungfu_recolour1 'Scarfed Bamboo' rare
+    followers: pet_panda_twinBuns 'Cuffed Bamboo' rare
+    followers: pet_panda_twinBuns_recolour1 'Cuffed Bamboo' rare
+    followers: pet_pioneer_black_owl 'Black Pioneer Envelope' epic
+    followers: pet_rageMossBall 'Rage Moss Ball' epic
+    followers: pet_sunset_payara 'Jar of Golden payara' epic
+    followers: pet_tako 'Crawling Spectacle' epic
+    followers: pet_xrayFlyingMutant 'Mutant X-Ray Film' epic
+    followers: pet_xrayMutant 'Mutant X-Ray Film' epic
+    items: Head_steel_mask_cos_recolour1 'NAME' rare cosmetic
+    items: arm_cos_sword_thingamajig_recolour 'MK-II Chromeveil Sword' rare cosmetic
+    items: armor_t1_chest_002 'Farmer's Shawl' uncommon
+    items: arms_AA0002 'Steel Broadsword' common
+    items: arms_AB0004 'Steel Axe' common
+    items: arms_axe_tutorial 'Steel Axe' common
+    items: arms_berserk 'MK-II Chromeveil Sword' rare
+    items: arms_cos_axe_elvenPrince_blue 'Elven Prince Axe' rare cosmetic
+    items: arms_cos_axe_elvenPrince_green 'Elven Prince Axe' rare cosmetic
+    items: arms_cos_gs_elvenPrince_blue 'Elven Prince Greatsword' rare cosmetic
+    items: arms_cos_gs_elvenPrince_green 'Elven Prince Greatsword' rare cosmetic
+    items: arms_cos_sword_elvenPrince_blue 'Elven Prince Sword' rare cosmetic
+    items: arms_cos_sword_elvenPrince_green 'Elven Prince Sword' rare cosmetic
+    items: arms_sword_tutorial 'Steel Broadsword' common
+    items: back_cos_elvenPrince_blue 'Elven Prince Cape' rare cosmetic
+    items: back_cos_elvenPrince_green 'Elven Prince Cape' rare cosmetic
+    items: back_cos_glyphbinder 'Glyphbinder's Back' rare cosmetic
+    items: back_cos_glyphbinder2 'Glyphbinder's Back' rare cosmetic
+    items: back_cos_glyphbinder3 'Glyphbinder's Back' rare cosmetic
+    items: back_cos_masterMind 'Mind-Bound tank' rare cosmetic
+    items: back_cos_masterMind_green 'Mind-Bound tank' rare cosmetic
+    items: back_cos_payara 'Payara Tail' rare cosmetic
+    items: back_cos_payara_blue 'Payara Tail' rare cosmetic
+    items: ches_AA0000 'Rugged Robe' common cosmetic
+    items: ches_AA0009 'Red Shirt' common cosmetic
+    items: ches_AA0010 'Shoulder Plate' common cosmetic
+    items: chest_chest_cos_sand2_recolour2 'NAME' rare cosmetic
+    items: chest_cos_elvenPrince_blue 'Elven Prince Chestpiece' rare cosmetic
+    items: chest_cos_elvenPrince_green 'Elven Prince Chestpiece' rare cosmetic
+    items: chest_cos_gear4_recolour1 'NAME' rare cosmetic
+    items: chest_cos_gear4_recolour3 'NAME' rare cosmetic
+    items: chest_cos_glyphbinder 'Glyph Binder's Chest' rare cosmetic
+    items: chest_cos_glyphbinder2 'Glyph Binder's Chest' rare cosmetic
+    items: chest_cos_glyphbinder3 'Glyph Binder's Chest' rare cosmetic
+    items: chest_cos_greenHairSamurai 'NAME' rare cosmetic
+    items: chest_cos_masterMind 'Mind-Bound top' rare cosmetic
+    items: chest_cos_masterMind_green 'Mind-Bound top' rare cosmetic
+    items: chest_cos_mjrecolour1 'NEEDS NAME 1' rare cosmetic
+    items: chest_cos_mjrecolour3 'NEEDS NAME 3' rare cosmetic
+    items: chest_cos_mjrecolour5 'NEEDS NAME 5' rare cosmetic
+    items: chest_cos_noviceRonin_recolour1 'NAME' rare cosmetic
+    items: chest_cos_noviceRonin_recolour3 'NAME' rare cosmetic
+    items: chest_cos_noviceRonin_recolour4 'NAME' rare cosmetic
+    items: chest_cos_purpleHairSamurai 'NAME' rare cosmetic
+    items: chest_cos_sand2_recolour1 'NAME' rare cosmetic
+    items: chest_cos_sand2_recolour3 'NAME' rare cosmetic
+    items: chest_desertgreen_1 'Rugged Robe' common cosmetic
+    items: chest_desertgreen_2 'Rugged Robe' common cosmetic
+    items: chest_redcape_1 'Red Shirt' common cosmetic
+    items: chest_redcape_3 'Red Shirt' common cosmetic
+    items: chest_redcape_4 'Red Shirt' common cosmetic
+    items: chest_shoulderplate_2 'Shoulder Plate' common cosmetic
+    items: chest_shoulderplate_3 'Shoulder Plate' common cosmetic
+    items: chest_shoulderplate_4 'Shoulder Plate' common cosmetic
+    items: chest_steelplate_cos_recolour1 'NAME' rare cosmetic
+    items: chest_steelplate_cos_recolour3 'NAME' rare cosmetic
+    items: chest_tutorial_farmland 'Farmer's Shawl' common
+    items: feet_AB0007 'Red Power Trousers' uncommon
+    items: feet_cos_gear4_recolour1 'NAME' rare cosmetic
+    items: feet_cos_gear4_recolour3 'NAME' rare cosmetic
+    items: feet_cos_greenHairSamurai 'NAME' rare cosmetic
+    items: feet_cos_mjrecolour1 'Needs name 1' rare cosmetic
+    items: feet_cos_mjrecolour3 'Needs name 3' rare cosmetic
+    items: feet_cos_mjrecolour5 'Needs name 5' rare cosmetic
+    items: feet_cos_noviceRonin_recolour1 'NAME' rare cosmetic
+    items: feet_cos_noviceRonin_recolour3 'NAME' rare cosmetic
+    items: feet_cos_noviceRonin_recolour4 'NAME' rare cosmetic
+    items: feet_cos_purpleHairSamurai 'NAME' rare cosmetic
+    items: feet_cos_sand2_recolour1 'NAME' rare cosmetic
+    items: feet_cos_sand2_recolour2 'NAME' rare cosmetic
+    items: feet_cos_sand2_recolour3 'NAME' rare cosmetic
+    items: feet_loot_powersuit_red 'Red Power Trousers' rare
+    items: feet_steel_boots_cos_recolour1 'NAME' rare cosmetic
+    items: feet_steel_boots_cos_recolour3 'NAME' rare cosmetic
+    items: head_AA0001 'Arcanetex Hair' common
+    items: head_AA0004 'Brunette Arcanetex Hair' common
+    items: head_AA0011 'Arcanetex Hair' common
+    items: head_AA0012 'Brunette Arcanetex Hair' common
+    items: head_AB0012 'Strengthened Sand Hood' uncommon
+    items: head_AC0003 'Silentium Helmet' epic
+    items: head_cos_elvenPrince_blue 'Elven Prince Hair' rare cosmetic
+    items: head_cos_elvenPrince_green 'Elven Prince Hair' rare cosmetic
+    items: head_cos_gear4_recolour1 'NAME' common cosmetic
+    items: head_cos_gear4_recolour3 'NAME' common cosmetic
+    items: head_cos_greenHairSamurai 'NAME' rare cosmetic
+    items: head_cos_masterMind 'Mind-Bound Jar' rare cosmetic
+    items: head_cos_masterMind_green 'Mind-Bound Jar' rare cosmetic
+    items: head_cos_noviceRonin 'Novice Ronin Hair' rare cosmetic
+    items: head_cos_noviceRonin_recolour1 'NAME' rare cosmetic
+    items: head_cos_noviceRonin_recolour3 'Novice Ronin Hair' rare cosmetic
+    items: head_cos_noviceRonin_recolour4 'NAME' rare cosmetic
+    items: head_cos_purpleHairSamurai 'NAME' rare cosmetic
+    items: head_cos_sand2_recolour1 'NAME' rare cosmetic
+    items: head_cos_sand2_recolour2 'NAME' rare cosmetic
+    items: head_cos_sand2_recolour3 'NAME' rare cosmetic
+    items: head_loot_sand 'Strengthened Sand Hood' uncommon
+    items: head_mj_black_1 'Anime Black' rare cosmetic
+    items: head_mj_black_2 'Anime Black' rare cosmetic
+    items: head_mj_black_3 'Anime Black' rare cosmetic
+    items: head_mj_black_4 'Anime Black' rare cosmetic
+    items: head_mj_blonde_1 'Anime Blonde' rare cosmetic
+    items: head_mj_blonde_2 'Anime Blonde' rare cosmetic
+    items: head_mj_blonde_3 'Anime Blonde' rare cosmetic
+    items: head_mj_blonde_4 'Anime Blonde' rare cosmetic
+    items: head_mj_brown_1 'anime hair brown' rare cosmetic
+    items: head_mj_brown_2 'anime hair brown' rare cosmetic
+    items: head_mj_brown_3 'anime hair brown' rare cosmetic
+    items: head_mj_brown_4 'anime hair brown' rare cosmetic
+    items: head_mj_ginger_1 'Anime Ginger' rare cosmetic
+    items: head_mj_ginger_2 'Anime Ginger' rare cosmetic
+    items: head_mj_ginger_3 'Anime Ginger' rare cosmetic
+    items: head_mj_ginger_4 'Anime Ginger' rare cosmetic
+    items: head_og_black_2 'Short hair black' rare cosmetic
+    items: head_og_black_3 'Short hair black' rare cosmetic
+    items: head_og_black_4 'Short hair black' rare cosmetic
+    items: head_og_blonde_1 'Short hair blonde' rare cosmetic
+    items: head_og_blonde_2 'Short hair blonde' rare cosmetic
+    items: head_og_blonde_4 'Short hair blonde' rare cosmetic
+    items: head_og_brown_1 'Short hair black' rare cosmetic
+    items: head_og_brown_3 'Short hair brown' rare cosmetic
+    items: head_og_brown_4 'Short hair brown' rare cosmetic
+    items: head_og_ginger_1 'Short hair ginger' rare cosmetic
+    items: head_og_ginger_2 'Short hair ginger' rare cosmetic
+    items: head_og_ginger_3 'Short hair ginger' rare cosmetic
+    items: head_ponytail_black_1 'Ponytail black' rare cosmetic
+    items: head_ponytail_black_2 'Ponytail black' rare cosmetic
+    items: head_ponytail_black_3 'Ponytail black' rare cosmetic
+    items: head_ponytail_black_4 'Ponytail black' rare cosmetic
+    items: head_ponytail_blonde_1 'Ponytail blonde' rare cosmetic
+    items: head_ponytail_blonde_2 'Ponytail blonde' rare cosmetic
+    items: head_ponytail_blonde_3 'Ponytail blonde' rare cosmetic
+    items: head_ponytail_blonde_4 'Ponytail blonde' rare cosmetic
+    items: head_ponytail_brown_1 'Ponytail brown' rare cosmetic
+    items: head_ponytail_brown_2 'Ponytail brown' rare cosmetic
+    items: head_ponytail_brown_3 'Ponytail brown' rare cosmetic
+    items: head_ponytail_brown_4 'Ponytail brown' rare cosmetic
+    items: head_ponytail_ginger_1 'Ponytail ginger' rare cosmetic
+    items: head_ponytail_ginger_2 'Ponytail ginger' rare cosmetic
+    items: head_ponytail_ginger_3 'Ponytail ginger' rare cosmetic
+    items: head_ponytail_ginger_4 'Ponytail ginger' rare cosmetic
+    items: head_steel_mask_cos_recolour3 'NAME' rare cosmetic
+    relics: dc_relic_blackhole_bomb_heat_death_level1 'Heat Death' common
+    relics: dc_relic_blackhole_bomb_implosion_level1 'Implosion I' common
+    relics: dc_relic_blackhole_bomb_implosion_level2 'Implosion II' common
+    relics: dc_relic_blackhole_bomb_implosion_level3 'Implosion III' common
+    relics: dc_relic_blackhole_bomb_level1 'Singularity — Phase I' common
+    relics: dc_relic_blackhole_bomb_level2 'Singularity — Phase II' common
+    relics: dc_relic_blackhole_bomb_level3 'Singularity — Phase III' common
+    relics: dc_relic_blackhole_bomb_level4 'Singularity — Phase IV' common
+    relics: dc_relic_blackhole_bomb_level5 'Singularity — Phase V' uncommon
+    relics: dc_relic_blackhole_bomb_level6 'Singularity — Phase VI' rare
+    relics: dc_relic_blackhole_bomb_level7 'Singularity — Phase VII' epic
+    relics: dc_relic_blackhole_bomb_level8 'Singularity — Phase VIII' legendary
+    relics: dc_relic_blackhole_bomb_lightning_level1 'Storm Singularity I' common
+    relics: dc_relic_blackhole_bomb_lightning_level2 'Storm Singularity II' common
+    relics: dc_relic_blackhole_bomb_lightning_level3 'Storm Singularity III' common
+    relics: dc_relic_blackhole_bomb_longer_stun_duration_level1 'Blackhole Bomb: Longer Stun Duration' common
+    relics: dc_relic_blackhole_bomb_radius_size_level1 'Blackhole Bomb: Radius Size' common
+    relics: dc_relic_blackhole_bomb_reduce_fuse_time_level1 'Blackhole Bomb: Quick Collapse' common
+    relics: dc_relic_blackhole_bomb_wormhole_level1 'Wormhole Singularity I' common
+    relics: dc_relic_blackhole_bomb_wormhole_level2 'Wormhole Singularity II' common
+    relics: dc_relic_blackhole_bomb_wormhole_level3 'Wormhole Singularity III' common
+    relics: dc_relic_bomb_big_bang_level1 'Big Bang' common
+    relics: dc_relic_bomb_blast_packing_level1 'Blast Packing' common
+    relics: dc_relic_bomb_chain_reaction_level1 'Chain Reaction' common
+    relics: dc_relic_bomb_cluster_level1 'Cluster Bomb — Phase I' common
+    relics: dc_relic_bomb_cluster_level2 'Cluster Bomb — Phase II' common
+    relics: dc_relic_bomb_cluster_level3 'Cluster Bomb — Phase III' common
+    relics: dc_relic_bomb_concussive_payload_level1 'Concussive Payload' common
+    relics: dc_relic_bomb_demolition_expert_level1 'Demolition Expert' common
+    relics: dc_relic_bomb_demolition_sight_level1 'Demolition Sight' common
+    relics: dc_relic_bomb_engineer_level1 'Engineer — Phase I' common
+    relics: dc_relic_bomb_engineer_level2 'Engineer — Phase II' common
+    relics: dc_relic_bomb_engineer_level3 'Engineer — Phase III' common
+    relics: dc_relic_bomb_fast_hands_level1 'Fast Hands' common
+    relics: dc_relic_bomb_fire_level1 'Fire Bomb — Phase I' common
+    relics: dc_relic_bomb_fire_level2 'Fire Bomb — Phase II' common
+    relics: dc_relic_bomb_heavy_payload_level1 'Heavy Payload' common
+    relics: dc_relic_bomb_kinetic_level1 'Physical Charge — Phase I' common
+    relics: dc_relic_bomb_kinetic_level2 'Physical Charge — Phase II' common
+    relics: dc_relic_bomb_long_throw_level1 'Long Throw' common
+    relics: dc_relic_bomb_poison_level1 'Poison Bomb — Phase I' common
+    relics: dc_relic_bomb_poison_level2 'Poison Bomb — Phase II' common
+    relics: dc_relic_bomb_precision_charge_level1 'Precision Charge' common
+    relics: dc_relic_bomb_proximity_level1 'Proximity Mine — Phase I' common
+    relics: dc_relic_bomb_proximity_level2 'Proximity Mine — Phase II' common
+    relics: dc_relic_bomb_proximity_level3 'Proximity Mine — Phase III' common
+    relics: dc_relic_bomb_quick_fuse_level1 'Quick Fuse' common
+    relics: dc_relic_chain_lightning_conductor_level1 'Conductor — Phase I' common
+    relics: dc_relic_chain_lightning_conductor_level2 'Conductor — Phase II' common
+    relics: dc_relic_chain_lightning_conductor_level3 'Conductor — Phase III' common
+    relics: dc_relic_chain_lightning_critical_surge_level1 'Critical Surge — Phase I' common
+    relics: dc_relic_chain_lightning_critical_surge_level2 'Critical Surge — Phase II' common
+    relics: dc_relic_chain_lightning_critical_surge_level3 'Critical Surge — Phase III' common
+    relics: dc_relic_chain_lightning_storm_relay_level1 'Storm Relay — Phase I' common
+    relics: dc_relic_chain_lightning_storm_relay_level2 'Storm Relay — Phase II' common
+    relics: dc_relic_chain_lightning_storm_relay_level3 'Storm Relay — Phase III' common
+    relics: dc_relic_chain_lightning_unique_cooldown_level1 'Quick Current' common
+    relics: dc_relic_chain_lightning_unique_fire_element_level1 'Path Element: Fire' common
+    relics: dc_relic_chain_lightning_unique_immediate_chain_level1 'Twin Arc' common
+    relics: dc_relic_chain_lightning_unique_path_chain_links_level1 'Deep Circuit' common
+    relics: dc_relic_chain_lightning_unique_void_element_level1 'Path Element: Void' common
+    relics: dc_relic_chakram_catch_cdr_level1 'Quick Catch — Phase I' common
+    relics: dc_relic_chakram_charged_blades_level1 'Charged Blades — Phase I' common
+    relics: dc_relic_chakram_charged_blades_level2 'Charged Blades — Phase II' common
+    relics: dc_relic_chakram_charged_blades_level3 'Charged Blades — Phase III' common
+    relics: dc_relic_chakram_curved_stalker_level1 'Curved Stalker — Phase I' common
+    relics: dc_relic_chakram_curved_stalker_level2 'Curved Stalker — Phase II' common
+    relics: dc_relic_chakram_curved_stalker_level3 'Curved Stalker — Phase III' common
+    relics: dc_relic_chakram_level1 'Curved Stalker — Phase I' common
+    relics: dc_relic_chakram_level2 'Curved Stalker — Phase II' common
+    relics: dc_relic_chakram_level3 'Curved Stalker — Phase III' common
+    relics: dc_relic_chakram_level4 'Curved Stalker — Phase IV' common
+    relics: dc_relic_chakram_level5 'Curved Stalker — Phase V' uncommon
+    relics: dc_relic_chakram_level6 'Curved Stalker — Phase VI' rare
+    relics: dc_relic_chakram_level7 'Curved Stalker — Phase VII' epic
+    relics: dc_relic_chakram_level8 'Curved Stalker — Phase VIII' legendary
+    relics: dc_relic_chakram_phantom_level1 'Phantom — Phase I' common
+    relics: dc_relic_chakram_phantom_level2 'Phantom — Phase II' common
+    relics: dc_relic_chakram_phantom_level3 'Phantom — Phase III' common
+    relics: dc_relic_chakram_range_level1 'Long Arc — Phase I' common
+    relics: dc_relic_chakram_trap_level1 'Trap Master — Phase I' common
+    relics: dc_relic_chakram_trap_level2 'Trap Master — Phase II' common
+    relics: dc_relic_chakram_trap_level3 'Trap Master — Phase III' common
+    relics: dc_relic_chakram_trap_level4 'Trap Master — Phase IV' common
+    relics: dc_relic_chakram_trap_level5 'Trap Master — Phase V' common
+    relics: dc_relic_chakram_void_level1 'Void Chakram — Phase I' common
+    relics: dc_relic_chakram_void_level2 'Void Chakram — Phase II' common
+    relics: dc_relic_defence_level1 'Unyielding L1' common
+    relics: dc_relic_defence_level2 'Unyielding L2' common
+    relics: dc_relic_defence_level3 'Unyielding L3' common
+    relics: dc_relic_defence_level4 'Unyielding L4' common
+    relics: dc_relic_defence_level5 'Unyielding L5' uncommon
+    relics: dc_relic_defence_level6 'Unyielding L6' rare
+    relics: dc_relic_defence_level7 'Unyielding L7' epic
+    relics: dc_relic_drone_heavy_hit_level1 'Heavy Payload I' common
+    relics: dc_relic_drone_heavy_hit_level2 'Heavy Payload II' common
+    relics: dc_relic_drone_heavy_hit_level3 'Heavy Payload III' common
+    relics: dc_relic_drone_level1 'Drone — Phase I' common
+    relics: dc_relic_drone_level2 'Drone — Phase II' common
+    relics: dc_relic_drone_level3 'Drone — Phase III' common
+    relics: dc_relic_drone_level4 'Drone — Phase IV' common
+    relics: dc_relic_drone_level5 'Drone — Phase V' common
+    relics: dc_relic_drone_level6 'Drone — Phase VI' common
+    relics: dc_relic_drone_level7 'Drone — Phase VII' common
+    relics: dc_relic_drone_level8 'Drone — Phase VIII' common
+    relics: dc_relic_drone_overclock_swarm_level1 'Overclock Swarm I' common
+    relics: dc_relic_drone_overclock_swarm_level2 'Overclock Swarm II' common
+    relics: dc_relic_drone_overclock_swarm_level3 'Overclock Swarm III' common
+    relics: dc_relic_drone_unique_burning_payload_1 'Burning Payload' common
+    relics: dc_relic_drone_unique_cold_drone_1 'Cold Drone' common
+    relics: dc_relic_drone_unique_extra_drone_1 'Extra Drone I' common
+    relics: dc_relic_drone_unique_extra_drone_2 'Extra Drone II' common
+    relics: dc_relic_drone_unique_extra_drone_3 'Extra Drone III' common
+    relics: dc_relic_drone_unique_lightning_drone_1 'Lightning Drone' common
+    relics: dc_relic_drone_utility_knockback_level1 'Repulsor Cascade I' common
+    relics: dc_relic_drone_utility_knockback_level2 'Repulsor Cascade II' common
+    relics: dc_relic_drone_utility_knockback_level3 'Repulsor Cascade III' common
+    relics: dc_relic_eternal_freeze_level1 'Eternal Freeze — Phase I' common
+    relics: dc_relic_eternal_freeze_level2 'Eternal Freeze — Phase II' common
+    relics: dc_relic_eternal_freeze_level3 'Eternal Freeze — Phase III' common
+    relics: dc_relic_eternal_freeze_level4 'Eternal Freeze — Phase IV' common
+    relics: dc_relic_eternal_freeze_level5 'Eternal Freeze — Phase V' common
+    relics: dc_relic_fortify_aegis_level1 'Aegis — Phase I' common
+    relics: dc_relic_fortify_aegis_level2 'Aegis — Phase II' common
+    relics: dc_relic_fortify_aegis_level3 'Aegis — Phase III' common
+    relics: dc_relic_fortify_bulwark_level1 'Bulwark — Phase I' common
+    relics: dc_relic_fortify_bulwark_level2 'Bulwark — Phase II' common
+    relics: dc_relic_fortify_bulwark_level3 'Bulwark — Phase III' common
+    relics: dc_relic_fortify_frost_barrier_level1 'Frost Barrier — Phase I' common
+    relics: dc_relic_fortify_frost_barrier_level2 'Frost Barrier — Phase II' common
+    relics: dc_relic_fortify_frost_barrier_level3 'Frost Barrier — Phase III' common
+    relics: dc_relic_fortify_level1 'Bastion — Phase I' common
+    relics: dc_relic_fortify_level2 'Bastion — Phase II' common
+    relics: dc_relic_fortify_level3 'Bastion — Phase III' common
+    relics: dc_relic_fortify_level4 'Bastion — Phase IV' common
+    relics: dc_relic_fortify_level5 'Bastion — Phase V' common
+    relics: dc_relic_fortify_level6 'Bastion — Phase VI' common
+    relics: dc_relic_fortify_level7 'Bastion — Phase VII' common
+    relics: dc_relic_fortify_level8 'Bastion — Phase VIII' common
+    relics: dc_relic_fortify_lifeward_level1 'Lifeward — Phase I' common
+    relics: dc_relic_fortify_lifeward_level2 'Lifeward — Phase II' common
+    relics: dc_relic_fortify_lifeward_level3 'Lifeward — Phase III' common
+    relics: dc_relic_fortify_shockguard_level1 'Shockguard — Phase I' common
+    relics: dc_relic_fortify_shockguard_level2 'Shockguard — Phase II' common
+    relics: dc_relic_fortify_shockguard_level3 'Shockguard — Phase III' common
+    relics: dc_relic_fortify_unique_shield_stack_level1 'Stacking Bastion — Phase I' common
+    relics: dc_relic_frozen_bastion_level1 'Frozen Bastion — Phase I' common
+    relics: dc_relic_frozen_bastion_level2 'Frozen Bastion — Phase II' common
+    relics: dc_relic_frozen_bastion_level3 'Frozen Bastion — Phase III' common
+    relics: dc_relic_frozen_bastion_level4 'Frozen Bastion — Phase IV' common
+    relics: dc_relic_frozen_bastion_level5 'Frozen Bastion — Phase V' common
+    relics: dc_relic_gleamtwins_ballistic_twins_level1 'Ballistic Twins — Phase I' common
+    relics: dc_relic_gleamtwins_ballistic_twins_level2 'Ballistic Twins — Phase II' common
+    relics: dc_relic_gleamtwins_cinder_twins_level1 'Cinder Twins — Phase I' common
+    relics: dc_relic_gleamtwins_cinder_twins_level2 'Cinder Twins — Phase II' common
+    relics: dc_relic_gleamtwins_cinder_twins_level3 'Cinder Twins — Phase III' common
+    relics: dc_relic_gleamtwins_crossfire_level1 'Crossfire — Phase I' common
+    relics: dc_relic_gleamtwins_crossfire_level2 'Crossfire — Phase II' common
+    relics: dc_relic_gleamtwins_crossfire_level3 'Crossfire — Phase III' common
+    relics: dc_relic_gleamtwins_level1 'Convergence — Phase I' common
+    relics: dc_relic_gleamtwins_level2 'Convergence — Phase II' common
+    relics: dc_relic_gleamtwins_level3 'Convergence — Phase III' common
+    relics: dc_relic_gleamtwins_level4 'Convergence — Phase IV' common
+    relics: dc_relic_gleamtwins_level5 'Convergence — Phase V' common
+    relics: dc_relic_gleamtwins_level6 'Convergence — Phase VI' common
+    relics: dc_relic_gleamtwins_level7 'Convergence — Phase VII' common
+    relics: dc_relic_gleamtwins_level8 'Convergence — Phase VIII' common
+    relics: dc_relic_gleamtwins_mirror_image_level1 'Mirror Image — Phase I' common
+    relics: dc_relic_gleamtwins_mirror_image_level2 'Mirror Image — Phase II' common
+    relics: dc_relic_gleamtwins_mirror_image_level3 'Mirror Image — Phase III' common
+    relics: dc_relic_gleamtwins_needle_rounds_level1 'Needle Rounds — Phase I' common
+    relics: dc_relic_gleamtwins_needle_rounds_level2 'Needle Rounds — Phase II' common
+    relics: dc_relic_gleamtwins_needle_rounds_level3 'Needle Rounds — Phase III' common
+    relics: dc_relic_gleamtwins_overclock_level1 'Overclock — Phase I' common
+    relics: dc_relic_gleamtwins_overclock_level2 'Overclock — Phase II' common
+    relics: dc_relic_gleamtwins_overclock_level3 'Overclock — Phase III' common
+    relics: dc_relic_greatsword_explosive_level1 'Detonation — Phase I' common
+    relics: dc_relic_greatsword_explosive_level2 'Detonation — Phase II' common
+    relics: dc_relic_greatsword_fury_level1 'Fury — Phase I' common
+    relics: dc_relic_greatsword_fury_level2 'Fury — Phase II' common
+    relics: dc_relic_greatsword_fury_level3 'Fury — Phase III' common
+    relics: dc_relic_greatsword_guts_level1 'Guts — Phase I' common
+    relics: dc_relic_greatsword_guts_level2 'Guts — Phase II' common
+    relics: dc_relic_greatsword_guts_level3 'Guts — Phase III' common
+    relics: dc_relic_greatsword_level1 'Tremor — Phase I' common
+    relics: dc_relic_greatsword_level2 'Tremor — Phase II' common
+    relics: dc_relic_greatsword_level3 'Tremor — Phase III' common
+    relics: dc_relic_greatsword_level4 'Tremor — Phase IV' common
+    relics: dc_relic_greatsword_level5 'Tremor — Phase V' common
+    relics: dc_relic_greatsword_level6 'Tremor — Phase VI' common
+    relics: dc_relic_greatsword_level7 'Tremor — Phase VII' common
+    relics: dc_relic_greatsword_level8 'Tremor — Phase VIII' common
+    relics: dc_relic_greatsword_shockwave_level1 'Shockwave — Phase I' common
+    relics: dc_relic_greatsword_shockwave_level2 'Shockwave — Phase II' common
+    relics: dc_relic_greatsword_shockwave_level3 'Shockwave — Phase III' common
+    relics: dc_relic_greatsword_tremor_level1 'Tremor — Phase I' common
+    relics: dc_relic_greatsword_tremor_level2 'Tremor — Phase II' common
+    relics: dc_relic_greatsword_tremor_level3 'Tremor — Phase III' common
+    relics: dc_relic_greatsword_void_level1 'Event Horizon — Phase I' common
+    relics: dc_relic_greatsword_void_level2 'Event Horizon — Phase II' common
+    relics: dc_relic_hammer_aftershock_radius_level1 'Aftershock' common
+    relics: dc_relic_hammer_berserker_level1 'Berserker' common
+    relics: dc_relic_hammer_brutal_finish_level1 'Brutal Finish' common
+    relics: dc_relic_hammer_bulwark_level1 'Bulwark — Phase I' common
+    relics: dc_relic_hammer_bulwark_level2 'Bulwark — Phase II' common
+    relics: dc_relic_hammer_bulwark_level3 'Bulwark — Phase III' common
+    relics: dc_relic_hammer_concussive_level1 'Concussive Impact — Phase I' common
+    relics: dc_relic_hammer_concussive_level2 'Concussive Impact — Phase II' common
+    relics: dc_relic_hammer_concussive_level3 'Concussive Impact — Phase III' common
+    relics: dc_relic_hammer_crushing_odds_level1 'Crushing Odds' common
+    relics: dc_relic_hammer_earthshaker_level1 'Earthshaker' common
+    relics: dc_relic_hammer_frostbreaker_level1 'Frostbreaker — Phase I' common
+    relics: dc_relic_hammer_frostbreaker_level2 'Frostbreaker — Phase II' common
+    relics: dc_relic_hammer_juggernaut_level1 'Juggernaut' common
+    relics: dc_relic_hammer_momentum_level1 'Momentum' common
+    relics: dc_relic_hammer_overwhelming_presence_level1 'Overwhelming Presence' common
+    relics: dc_relic_hammer_reckless_impact_level1 'Reckless Impact' common
+    relics: dc_relic_hammer_relentless_swings_level1 'Relentless Swings' common
+    relics: dc_relic_hammer_shockfront_level1 'Shockfront' common
+    relics: dc_relic_hammer_stormbreaker_level1 'Stormbreaker — Phase I' common
+    relics: dc_relic_hammer_stormbreaker_level2 'Stormbreaker — Phase II' common
+    relics: dc_relic_hammer_titans_grip_level1 'Titan’s Grip' common
+    relics: dc_relic_hammer_tremors_level1 'Tremors — Phase I' common
+    relics: dc_relic_hammer_tremors_level2 'Tremors — Phase II' common
+    relics: dc_relic_hammer_tremors_level3 'Tremors — Phase III' common
+    relics: dc_relic_healing_mark_level1 'Healing Mark L1' common
+    relics: dc_relic_healing_mark_level2 'Healing Mark L2' common
+    relics: dc_relic_healing_mark_level3 'Healing Mark L3' common
+    relics: dc_relic_healing_mark_level4 'Healing Mark L4' common
+    relics: dc_relic_healing_mark_level5 'Healing Mark L5' uncommon
+    relics: dc_relic_healing_mark_level6 'Healing Mark L6' rare
+    relics: dc_relic_healing_mark_level7 'Healing Mark L7' epic
+    relics: dc_relic_healing_mark_level8 'Healing Mark L8' legendary
+    relics: dc_relic_healing_pulse_benediction_level1 'Benediction — Phase I' common
+    relics: dc_relic_healing_pulse_benediction_level2 'Benediction — Phase II' common
+    relics: dc_relic_healing_pulse_benediction_level3 'Benediction — Phase III' common
+    relics: dc_relic_healing_pulse_consecration_level1 'Consecration — Phase I' common
+    relics: dc_relic_healing_pulse_consecration_level2 'Consecration — Phase II' common
+    relics: dc_relic_healing_pulse_consecration_level3 'Consecration — Phase III' common
+    relics: dc_relic_healing_pulse_level1 'Mending — Phase I' common
+    relics: dc_relic_healing_pulse_level2 'Mending — Phase II' common
+    relics: dc_relic_healing_pulse_level3 'Mending — Phase III' common
+    relics: dc_relic_healing_pulse_level4 'Mending — Phase IV' common
+    relics: dc_relic_healing_pulse_level5 'Mending — Phase V' common
+    relics: dc_relic_healing_pulse_level6 'Mending — Phase VI' common
+    relics: dc_relic_healing_pulse_level7 'Mending — Phase VII' common
+    relics: dc_relic_healing_pulse_level8 'Mending — Phase VIII' common
+    relics: dc_relic_healing_pulse_resonance_level1 'Resonance — Phase I' common
+    relics: dc_relic_healing_pulse_resonance_level2 'Resonance — Phase II' common
+    relics: dc_relic_healing_pulse_resonance_level3 'Resonance — Phase III' common
+    relics: dc_relic_healing_pulse_sanctuary_level1 'Sanctuary — Phase I' common
+    relics: dc_relic_healing_pulse_sanctuary_level2 'Sanctuary — Phase II' common
+    relics: dc_relic_healing_pulse_sanctuary_level3 'Sanctuary — Phase III' common
+    relics: dc_relic_icecube_cold_snap_level1 'Cold Snap' common
+    relics: dc_relic_icecube_eternal_winter_level1 'Eternal Winter — Phase I' common
+    relics: dc_relic_icecube_eternal_winter_level2 'Eternal Winter — Phase II' common
+    relics: dc_relic_icecube_eternal_winter_level3 'Eternal Winter — Phase III' common
+    relics: dc_relic_icecube_frostfire_level1 'Frostfire — Phase I' common
+    relics: dc_relic_icecube_frostfire_level2 'Frostfire — Phase II' common
+    relics: dc_relic_icecube_frostfire_level3 'Frostfire — Phase III' common
+    relics: dc_relic_icecube_frozen_bastion_level1 'Frozen Bastion — Phase I' common
+    relics: dc_relic_icecube_frozen_bastion_level2 'Frozen Bastion — Phase II' common
+    relics: dc_relic_icecube_frozen_bastion_level3 'Frozen Bastion — Phase III' common
+    relics: dc_relic_icecube_frozen_tectonics_level1 'Frozen Tectonics' common
+    relics: dc_relic_icecube_level1 'Permafrost — Phase I' common
+    relics: dc_relic_icecube_level2 'Permafrost — Phase II' common
+    relics: dc_relic_icecube_level3 'Permafrost — Phase III' common
+    relics: dc_relic_icecube_level4 'Permafrost — Phase IV' common
+    relics: dc_relic_icecube_level5 'Permafrost — Phase V' common
+    relics: dc_relic_icecube_level6 'Permafrost — Phase VI' rare
+    relics: dc_relic_icecube_level7 'Permafrost — Phase VII' epic
+    relics: dc_relic_icecube_level8 'Permafrost — Phase VIII' legendary
+    relics: dc_relic_icecube_piercing_chill_level1 'Piercing Chill' common
+    relics: dc_relic_icecube_tundra_level1 'Tundra' common
+    relics: dc_relic_income_level1 'Magnetism L1' common
+    relics: dc_relic_income_level2 'Magnetism L2' common
+    relics: dc_relic_income_level3 'Magnetism L3' common
+    relics: dc_relic_income_level4 'Magnetism L3' common
+    relics: dc_relic_income_level5 'Magnetism L5' uncommon
+    relics: dc_relic_income_level6 'Magnetism L6' rare
+    relics: dc_relic_income_level7 'Magnetism L7' epic
+    relics: dc_relic_income_level8 'Magnetism L8' legendary
+    relics: dc_relic_kusarigama_cold_slow_level1 'Kusarigama: Frozen Chain L1' common
+    relics: dc_relic_kusarigama_controller_level1 'Kusarigama: Binding Chains L1' common
+    relics: dc_relic_kusarigama_controller_level2 'Kusarigama: Binding Chains L2' common
+    relics: dc_relic_kusarigama_controller_level3 'Kusarigama: Binding Chains L3' common
+    relics: dc_relic_kusarigama_level1 'Kusarigama L1' common
+    relics: dc_relic_kusarigama_level2 'Kusarigama L2' common
+    relics: dc_relic_kusarigama_level3 'Kusarigama L3' common
+    relics: dc_relic_kusarigama_level4 'Kusarigama L4' common
+    relics: dc_relic_kusarigama_level5 'Kusarigama L5' uncommon
+    relics: dc_relic_kusarigama_level6 'Kusarigama L6' rare
+    relics: dc_relic_kusarigama_level7 'Kusarigama L7' epic
+    relics: dc_relic_kusarigama_level8 'Kusarigama L8' legendary
+    relics: dc_relic_kusarigama_lightning_damage_cooldown_level1 'Kusarigama: Storm Tempo L1' common
+    relics: dc_relic_kusarigama_momentum_level1 'Kusarigama: Momentum Reaper L1' common
+    relics: dc_relic_kusarigama_momentum_level2 'Kusarigama: Momentum Reaper L2' common
+    relics: dc_relic_kusarigama_momentum_level3 'Kusarigama: Momentum Reaper L3' common
+    relics: dc_relic_kusarigama_path_scythe_count_level1 'Kusarigama: More more more' common
+    relics: dc_relic_kusarigama_physical_level1 'Kusarigama: Reaper's Edge L1' common
+    relics: dc_relic_kusarigama_physical_level2 'Kusarigama: Reaper's Edge L2' common
+    relics: dc_relic_kusarigama_physical_level3 'Kusarigama: Reaper's Edge L3' common
+    relics: dc_relic_machinegun_cold_bullets_level1 'Cold Bullets' common
+    relics: dc_relic_machinegun_crit_all_resist_level1 'Suppressive Resilience' common
+    relics: dc_relic_machinegun_crit_damage_level1 'Execution Belt' common
+    relics: dc_relic_machinegun_crit_level1 'Deadeye Feed' common
+    relics: dc_relic_machinegun_explosion_level1 'Shrapnel Core I' common
+    relics: dc_relic_machinegun_explosion_level2 'Shrapnel Core II' common
+    relics: dc_relic_machinegun_explosion_level3 'Shrapnel Core III' common
+    relics: dc_relic_machinegun_explosion_size_level1 'Blast Radius' common
+    relics: dc_relic_machinegun_fire_level1 'Incendiary Rounds I' common
+    relics: dc_relic_machinegun_fire_level2 'Incendiary Rounds II' common
+    relics: dc_relic_machinegun_fire_level3 'Incendiary Rounds III' common
+    relics: dc_relic_machinegun_fire_rate_level1 'Overcranked Feed' common
+    relics: dc_relic_machinegun_level1 'Suppression — Phase I' common
+    relics: dc_relic_machinegun_level2 'Suppression — Phase II' common
+    relics: dc_relic_machinegun_level3 'Suppression — Phase III' common
+    relics: dc_relic_machinegun_level4 'Suppression — Phase IV' common
+    relics: dc_relic_machinegun_level5 'Suppression — Phase V' common
+    relics: dc_relic_machinegun_level6 'Suppression — Phase VI' common
+    relics: dc_relic_machinegun_level7 'Suppression — Phase VII' common
+    relics: dc_relic_machinegun_level8 'Suppression — Phase VIII' common
+    relics: dc_relic_machinegun_rubber_bullets_level1 'Rubber Bullets' common
+    relics: dc_relic_machinegun_supporter_level1 'Field Medic I' common
+    relics: dc_relic_machinegun_supporter_level2 'Field Medic II' common
+    relics: dc_relic_machinegun_supporter_level3 'Field Medic III' common
+    relics: dc_relic_machinegun_void_bullets_level1 'Void Bullets' common
+    relics: dc_relic_minigun_accelerator_level1 'Accelerator — Phase I' common
+    relics: dc_relic_minigun_accelerator_level2 'Accelerator — Phase II' common
+    relics: dc_relic_minigun_accelerator_level3 'Accelerator — Phase III' common
+    relics: dc_relic_minigun_blaze_level1 'Blaze — Phase I' common
+    relics: dc_relic_minigun_blaze_level2 'Blaze — Phase II' common
+    relics: dc_relic_minigun_blaze_level3 'Blaze — Phase III' common
+    relics: dc_relic_minigun_explosive_level1 'Shatterbelt — Phase I' common
+    relics: dc_relic_minigun_explosive_level2 'Shatterbelt — Phase II' common
+    relics: dc_relic_minigun_explosive_level3 'Shatterbelt — Phase III' common
+    relics: dc_relic_minigun_extended_spin_level1 'Extended Spin' common
+    relics: dc_relic_minigun_glass_feed_level1 'Glass Feed' common
+    relics: dc_relic_minigun_heavy_spin_level1 'Heavy Spin' common
+    relics: dc_relic_minigun_level1 'Minigun — Phase I' common
+    relics: dc_relic_minigun_level2 'Minigun — Phase II' common
+    relics: dc_relic_minigun_level3 'Minigun — Phase III' common
+    relics: dc_relic_minigun_level4 'Minigun — Phase IV' common
+    relics: dc_relic_minigun_level5 'Minigun — Phase V' uncommon
+    relics: dc_relic_minigun_level6 'Minigun — Phase VI' rare
+    relics: dc_relic_minigun_level7 'Minigun — Phase VII' epic
+    relics: dc_relic_minigun_level8 'Minigun — Phase VIII' legendary
+    relics: dc_relic_minigun_overdrive_level1 'Overdrive — Phase I' common
+    relics: dc_relic_minigun_overdrive_level2 'Overdrive — Phase II' common
+    relics: dc_relic_minigun_overdrive_level3 'Overdrive — Phase III' common
+    relics: dc_relic_minigun_physical_level1 'Suppressive Fire — Phase I' common
+    relics: dc_relic_minigun_physical_level2 'Suppressive Fire — Phase II' common
+    relics: dc_relic_minigun_physical_level3 'Suppressive Fire — Phase III' common
+    relics: dc_relic_minigun_quickspin_level1 'Quickspin' common
+    relics: dc_relic_minigun_recoil_brace_level1 'Recoil Brace' common
+    relics: dc_relic_minigun_swarm_level1 'Swarm — Phase I' common
+    relics: dc_relic_minigun_swarm_level2 'Swarm — Phase II' common
+    relics: dc_relic_minigun_swarm_level3 'Swarm — Phase III' common
+    relics: dc_relic_pyrosphere_accelerant_core_level1 'Accelerant Core — Phase I' common
+    relics: dc_relic_pyrosphere_accelerant_core_level2 'Accelerant Core — Phase II' common
+    relics: dc_relic_pyrosphere_blazing_nova_level1 'Blazing Nova' common
+    relics: dc_relic_pyrosphere_eruption_level1 'Critical Eruption — Phase I' common
+    relics: dc_relic_pyrosphere_eruption_level2 'Critical Eruption — Phase II' rare
+    relics: dc_relic_pyrosphere_eruption_level3 'Critical Eruption — Phase III' legendary
+    relics: dc_relic_pyrosphere_flashfire_level1 'Flashfire' common
+    relics: dc_relic_pyrosphere_gravity_well_level1 'Gravity Well — Phase I' common
+    relics: dc_relic_pyrosphere_gravity_well_level2 'Gravity Well — Phase II' rare
+    relics: dc_relic_pyrosphere_kindled_focus_level1 'Kindled Focus' common
+    relics: dc_relic_pyrosphere_lingering_embers_level1 'Lingering Embers' common
+    relics: dc_relic_pyrosphere_multishot_level1 'Multishot' common
+    relics: dc_relic_pyrosphere_pinpoint_level1 'Pinpoint Detonation' common
+    relics: dc_relic_pyrosphere_pyroclasm_level1 'Pyroclasm — Phase I' common
+    relics: dc_relic_pyrosphere_pyroclasm_level2 'Pyroclasm — Phase II' common
+    relics: dc_relic_pyrosphere_pyroclasm_level3 'Pyroclasm — Phase III' common
+    relics: dc_relic_pyrosphere_pyromania_level1 'Pyromania — Phase I' common
+    relics: dc_relic_pyrosphere_pyromania_level2 'Pyromania — Phase II' rare
+    relics: dc_relic_pyrosphere_pyromania_level3 'Pyromania — Phase III' legendary
+    relics: dc_relic_pyrosphere_rapid_fire_level1 'Rapid Fire' common
+    relics: dc_relic_pyrosphere_scorched_level1 'Scorched Earth — Phase I' common
+    relics: dc_relic_pyrosphere_scorched_level2 'Scorched Earth — Phase II' rare
+    relics: dc_relic_pyrosphere_scorched_level3 'Scorched Earth — Phase III' legendary
+    relics: dc_relic_pyrosphere_searing_contact_level1 'Searing Contact' common
+    relics: dc_relic_pyrosphere_stormcaller_level1 'Stormcaller — Phase I' common
+    relics: dc_relic_pyrosphere_stormcaller_level2 'Stormcaller — Phase II' rare
+    relics: dc_relic_pyrosphere_supernova_level1 'Supernova' common
+    relics: dc_relic_pyrosphere_volatile_level1 'Volatile Core' common
+    relics: dc_relic_staff_cascading_level1 'Cascading Power' common
+    relics: dc_relic_staff_concentrated_level1 'Long Range' common
+    relics: dc_relic_staff_ethereal_level1 'Ethereal Duality — Phase I' common
+    relics: dc_relic_staff_ethereal_level2 'Ethereal Duality — Phase II' common
+    relics: dc_relic_staff_expanding_void_level1 'Expanding Void' common
+    relics: dc_relic_staff_heavy_level1 'Heavy Impact' common
+    relics: dc_relic_staff_kinetic_level1 'Kinetic Force — Phase I' common
+    relics: dc_relic_staff_kinetic_level2 'Kinetic Force — Phase II' common
+    relics: dc_relic_staff_phantom_level1 'Phantom Barrage — Phase I' common
+    relics: dc_relic_staff_phantom_level2 'Phantom Barrage — Phase II' common
+    relics: dc_relic_staff_phantom_level3 'Phantom Barrage — Phase III' common
+    relics: dc_relic_staff_rapid_invocation_level1 'Rapid Invocation' common
+    relics: dc_relic_staff_rapid_level1 'Rapid Fire' common
+    relics: dc_relic_staff_scattered_level1 'Scattered Spray' common
+    relics: dc_relic_staff_singular_focus_level1 'Singular Focus' common
+    relics: dc_relic_staff_void_acceleration_level1 'Void Acceleration' common
+    relics: dc_relic_staff_void_focus_level1 'Void Focus' common
+    relics: dc_relic_staff_void_power_level1 'Void Power' common
+    relics: dc_relic_staff_void_rift_level1 'Void Rift — Phase I' common
+    relics: dc_relic_staff_void_rift_level2 'Void Rift — Phase II' common
+    relics: dc_relic_staff_void_rift_level3 'Void Rift — Phase III' common
+    relics: dc_relic_staff_void_surge_level1 'Void Surge — Phase I' common
+    relics: dc_relic_staff_void_surge_level2 'Void Surge — Phase II' common
+    relics: dc_relic_staff_void_surge_level3 'Void Surge — Phase III' common
+    relics: dc_relic_support_level1 'Supporter L1' common
+    relics: dc_relic_support_level2 'Supporter L2' common
+    relics: dc_relic_support_level3 'Supporter L3' common
+    relics: dc_relic_support_level4 'Supporter L4' common
+    relics: dc_relic_support_level5 'Supporter L5' uncommon
+    relics: dc_relic_support_level6 'Supporter L6' rare
+    relics: dc_relic_support_level7 'Supporter L7' epic
+    relics: dc_relic_support_level8 'Supporter L8' legendary
+    relics: dc_relic_swift_chill_level1 'Swift Chill — Phase I' common
+    relics: dc_relic_swift_chill_level2 'Swift Chill — Phase II' common
+    relics: dc_relic_swift_chill_level3 'Swift Chill — Phase III' common
+    relics: dc_relic_swift_chill_level4 'Swift Chill — Phase IV' common
+    relics: dc_relic_swift_chill_level5 'Swift Chill — Phase V' common
+    relics: dc_relic_sword_cleave_level1 'Cleave — Phase I' common
+    relics: dc_relic_sword_cleave_level2 'Cleave — Phase II' common
+    relics: dc_relic_sword_devastating_crits_level1 'Devastating Crits' common
+    relics: dc_relic_sword_duelists_reach_level1 'Duelist's Reach' common
+    relics: dc_relic_sword_executioners_edge_level1 'Executioner's Edge' common
+    relics: dc_relic_sword_fire_level1 'Blazing Edge — Phase I' common
+    relics: dc_relic_sword_fire_level2 'Blazing Edge — Phase II' common
+    relics: dc_relic_sword_hamstring_level1 'Hamstring — Phase I' common
+    relics: dc_relic_sword_hamstring_level2 'Hamstring — Phase II' common
+    relics: dc_relic_sword_hamstring_level3 'Hamstring — Phase III' common
+    relics: dc_relic_sword_heavy_blade_level1 'Heavy Blade' common
+    relics: dc_relic_sword_immovable_force_level1 'Immovable Force' common
+    relics: dc_relic_sword_keen_edge_level1 'Keen Edge' common
+    relics: dc_relic_sword_lethal_strikes_level1 'Lethal Strikes' common
+    relics: dc_relic_sword_poison_level1 'Toxic Edge — Phase I' common
+    relics: dc_relic_sword_poison_level2 'Toxic Edge — Phase II' common
+    relics: dc_relic_sword_precise_level1 'Precise Strikes — Phase I' common
+    relics: dc_relic_sword_precise_level2 'Precise Strikes — Phase II' common
+    relics: dc_relic_sword_precise_level3 'Precise Strikes — Phase III' common
+    relics: dc_relic_sword_quickened_strikes_level1 'Quickened Strikes' common
+    relics: dc_relic_sword_rally_cry_level1 'Rally Cry — Phase I' common
+    relics: dc_relic_sword_rally_cry_level2 'Rally Cry — Phase II' common
+    relics: dc_relic_sword_rally_cry_level3 'Rally Cry — Phase III' common
+    relics: dc_relic_sword_reckless_precision_level1 'Reckless Precision' common
+    relics: dc_relic_sword_sweeping_form_level1 'Sweeping Form' common
+    relics: dc_relic_sword_tempered_steel_level1 'Tempered Steel' common
+    relics: dc_relic_tutorial_pyro_aoe_level1 'Shockwave — Phase I' common
+    relics: dc_relic_tutorial_pyro_aoe_level2 'Shockwave — Phase II' uncommon
+    relics: dc_relic_tutorial_pyro_damage_level1 'Scorch — Phase I' common
+    relics: dc_relic_tutorial_pyro_damage_level2 'Scorch — Phase II' uncommon
+    relics: dc_relic_tutorial_pyro_long_range_level1 'Solar Reach' common
+    relics: dc_relic_tutorial_pyro_multishot_level1 'Chain Reaction' rare
+    relics: dc_relic_tutorial_pyro_precision_level1 'Deadeye' common
+    relics: dc_relic_tutorial_pyro_stormshift_level1 'Thundersworn' rare
+    relics: dc_relic_tutorial_sword_atkspd_level1 'Quicksilver — Phase I' common
+    relics: dc_relic_tutorial_sword_atkspd_level2 'Quicksilver — Phase II' uncommon
+    relics: dc_relic_tutorial_sword_crit_level1 'Whetstone — Phase I' common
+    relics: dc_relic_tutorial_sword_crit_level2 'Whetstone — Phase II' uncommon
+    relics: dc_relic_tutorial_sword_damage_level1 'Bloodthirst — Phase I' common
+    relics: dc_relic_tutorial_sword_damage_level2 'Bloodthirst — Phase II' uncommon
+    relics: dc_relic_tutorial_sword_extra_swing_level1 'Precise Strikes' rare
+    relics: dc_relic_tutorial_sword_ignition_level1 'Emberbrand' rare
+    relics: dc_relic_tutorial_sword_wide_arc_level1 'Cleaving Arc' common
+    relics: dc_relic_unique_adrenaline_level1 'Last Breath' unique
+    relics: dc_relic_unique_cash_level1 'Cash Money' unique
+    relics: dc_relic_unique_daggersblessing_level1 'Dagger's Blessing' unique
+    relics: dc_relic_unique_giantsblessing_level1 'Giant's Blessing' unique
+    relics: dc_relic_unique_heal_level1 'Guardian’s Grace' unique
+    relics: dc_relic_unique_lavarain_level1 'Rain Of Lava' unique
+    relics: dc_relic_unique_mobfreeze_level1 'Ice Age' unique
+    relics: dc_relic_unique_nuke_level1 'Cataclysm' unique
+    relics: dc_relic_unique_rage_level1 'Rage' unique
+    relics: dc_relic_unique_reaper_level1 'Destined Death' unique
+    relics: dc_relic_unique_regen_level1 'Enduring Mend' unique
+    relics: dc_relic_unique_revive_level1 'Rebirth' unique
+    relics: dc_relic_unique_scaling_evasion_level1 'Scaling Evasion' unique
+    relics: dc_relic_unique_thorns_level1 'Crown of Thorns' unique
+    relics: dc_relic_unique_tornado_level1 'Tornado' unique
+    relics: dc_relic_unique_trample_level1 'Quake' unique
+    relics: dc_relic_unique_whirlpool_level1 'Whirlpool' unique
+    relics: dc_relic_vigor_level1 'Heartiness L1' common
+    relics: dc_relic_vigor_level2 'Heartiness L2' common
+    relics: dc_relic_vigor_level3 'Heartiness L3' common
+    relics: dc_relic_vigor_level4 'Heartiness L4' common
+    relics: dc_relic_vigor_level5 'Heartiness L5' uncommon
+    relics: dc_relic_vigor_level6 'Heartiness L6' rare
+    relics: dc_relic_vigor_level7 'Heartiness L7' epic
+    relics: dc_relic_vigor_level8 'Heartiness L8' legendary
+    relics: relic_blackholebomb_aoe_rare 'Supermassive' rare
+    relics: relic_blackholebomb_aoe_uncommon 'Supermassive' uncommon
+    relics: relic_blackholebomb_stun_epic 'Stunning Travel' epic
+    relics: relic_blackholebomb_stun_uncommon 'Stunning Travel' uncommon
+    relics: relic_bomb_aoe_modifier_common 'Blast Radius' common
+    relics: relic_bomb_aoe_modifier_epic 'Blast Radius' epic
+    relics: relic_bomb_aoe_modifier_legendary 'Blast Radius' legendary
+    relics: relic_bomb_aoe_modifier_rare 'Blast Radius' rare
+    relics: relic_bomb_aoe_modifier_uncommon 'Blast Radius' uncommon
+    relics: relic_bomb_critical_chance_modifier_common 'Flashover' common
+    relics: relic_bomb_critical_chance_modifier_epic 'Flashover' epic
+    relics: relic_bomb_critical_chance_modifier_legendary 'Flashover' legendary
+    relics: relic_bomb_critical_chance_modifier_rare 'Flashover' rare
+    relics: relic_bomb_critical_chance_modifier_uncommon 'Flashover' uncommon
+    relics: relic_bomb_critical_damage_modifier_common 'Blast Power' common
+    relics: relic_bomb_critical_damage_modifier_epic 'Blast Power' epic
+    relics: relic_bomb_critical_damage_modifier_legendary 'Blast Power' legendary
+    relics: relic_bomb_critical_damage_modifier_rare 'Blast Power' rare
+    relics: relic_bomb_critical_damage_modifier_uncommon 'Blast Power' uncommon
+    relics: relic_chainlightning_bounce_epic 'Chain Reaction' epic
+    relics: relic_chainlightning_bounce_legendary 'Chain Reaction' legendary
+    relics: relic_chainlightning_bounce_rare 'Chain Reaction' rare
+    relics: relic_chainlightning_bounce_uncommon 'Chain Reaction' uncommon
+    relics: relic_chainlightning_cdr_epic 'Electric Avenue' epic
+    relics: relic_chainlightning_cdr_legendary 'Electric Avenue' legendary
+    relics: relic_chainlightning_cdr_rare 'Electric Avenue' rare
+    relics: relic_chainlightning_cdr_uncommon 'Electric Avenue' uncommon
+    relics: relic_chainlightning_stun_epic 'Thunderstruck' epic
+    relics: relic_chainlightning_stun_legendary 'Thunderstruck' legendary
+    relics: relic_chainlightning_stun_rare 'Thunderstruck' rare
+    relics: relic_chainlightning_stun_uncommon 'Thunderstruck' uncommon
+    relics: relic_chakram_aoe_legendary 'Domain Expansion' legendary
+    relics: relic_chakram_aoe_rare 'Domain Expansion' rare
+    relics: relic_chakram_aoe_uncommon 'Domain Expansion' uncommon
+    relics: relic_chakram_range_epic 'Go the Distance' epic
+    relics: relic_chakram_range_legendary 'Go the Distance' legendary
+    relics: relic_chakram_range_rare 'Go the Distance' rare
+    relics: relic_chakram_range_uncommon 'Go the Distance' uncommon
+    relics: relic_dc_upgrade_basehealth_common 'Heartiness' common
+    relics: relic_dc_upgrade_basehealth_legendary 'Heartiness' legendary
+    relics: relic_dc_upgrade_basehealth_rare 'Heartiness' rare
+    relics: relic_dc_upgrade_basehealth_uncommon 'Heartiness' uncommon
+    relics: relic_dc_upgrade_damagereduction_epic 'Battle Hardened' epic
+    relics: relic_dc_upgrade_damagereduction_rare 'Battle Hardened' rare
+    relics: relic_dc_upgrade_dodge_chance_common 'Evasion' common
+    relics: relic_dc_upgrade_dodge_chance_epic 'Evasion' epic
+    relics: relic_dc_upgrade_dodge_chance_legendary 'Evasion' legendary
+    relics: relic_dc_upgrade_dodge_chance_rare 'Evasion' rare
+    relics: relic_dc_upgrade_dodge_chance_uncommon 'Evasion' uncommon
+    relics: relic_dc_upgrade_magnetism_common 'Magnetism' common
+    relics: relic_dc_upgrade_magnetism_epic 'Magnetism' epic
+    relics: relic_dc_upgrade_magnetism_legendary 'Magnetism' legendary
+    relics: relic_dc_upgrade_magnetism_rare 'Magnetism' rare
+    relics: relic_dc_upgrade_magnetism_uncommon 'Magnetism' uncommon
+    relics: relic_drone_extracount_epic 'Drone Swarm' epic
+    relics: relic_drone_extracount_legendary 'Drone Swarm' legendary
+    relics: relic_drone_extracount_rare 'Drone Swarm' rare
+    relics: relic_drone_knockback_common 'Kickback' common
+    relics: relic_drone_knockback_epic 'Kickback' epic
+    relics: relic_drone_knockback_rare 'Kickback' rare
+    relics: relic_drone_knockback_uncommon 'Kickback' uncommon
+    relics: relic_drone_radius_common 'Explosive Impact' common
+    relics: relic_drone_radius_epic 'Explosive Impact' epic
+    relics: relic_drone_radius_rare 'Explosive Impact' rare
+    relics: relic_drone_radius_uncommon 'Explosive Impact' uncommon
+    relics: relic_gleamtwins_cooldown_epic 'Sleight of Hand' epic
+    relics: relic_gleamtwins_cooldown_legendary 'Sleight of Hand' legendary
+    relics: relic_gleamtwins_cooldown_rare 'Sleight of Hand' rare
+    relics: relic_gleamtwins_cooldown_uncommon 'Sleight of Hand' uncommon
+    relics: relic_gleamtwins_firerate_epic 'Light Speed' epic
+    relics: relic_gleamtwins_firerate_legendary 'Light Speed' legendary
+    relics: relic_gleamtwins_firerate_rare 'Light Speed' rare
+    relics: relic_gleamtwins_firerate_uncommon 'Light Speed' uncommon
+    relics: relic_gleamtwins_range_common 'Laser Sights' common
+    relics: relic_gleamtwins_range_epic 'Laser Sights' epic
+    relics: relic_gleamtwins_range_rare 'Laser Sights' rare
+    relics: relic_gleamtwins_range_uncommon 'Laser Sights' uncommon
+    relics: relic_gleamtwins_width_epic 'Synthwave' epic
+    relics: relic_gleamtwins_width_legendary 'Synthwave' legendary
+    relics: relic_gleamtwins_width_rare 'Synthwave' rare
+    relics: relic_gleamtwins_width_uncommon 'Synthwave' uncommon
+    relics: relic_greatsword_cdr_epic 'Sonic Strikes' epic
+    relics: relic_greatsword_cdr_legendary 'Sonic Strikes' legendary
+    relics: relic_greatsword_cdr_rare 'Sonic Strikes' rare
+    relics: relic_greatsword_critical_chance_common 'Lethal Precision' common
+    relics: relic_greatsword_critical_chance_epic 'Lethal Precision' epic
+    relics: relic_greatsword_critical_chance_legendary 'Lethal Precision' legendary
+    relics: relic_greatsword_critical_chance_rare 'Lethal Precision' rare
+    relics: relic_greatsword_critical_chance_uncommon 'Lethal Precision' uncommon
+    relics: relic_greatsword_critical_damage_common 'Crushing Blows' common
+    relics: relic_greatsword_critical_damage_epic 'Crushing Blows' epic
+    relics: relic_greatsword_critical_damage_legendary 'Crushing Blows' legendary
+    relics: relic_greatsword_critical_damage_rare 'Crushing Blows' rare
+    relics: relic_greatsword_critical_damage_uncommon 'Crushing Blows' uncommon
+    relics: relic_greatsword_extracircles_epic 'Deadly Reach' epic
+    relics: relic_greatsword_extracircles_legendary 'Deadly Reach' legendary
+    relics: relic_greatsword_extracircles_rare 'Deadly Reach' rare
+    relics: relic_hammer_aoe_epic 'Earthquake' epic
+    relics: relic_hammer_aoe_legendary 'Earthquake' legendary
+    relics: relic_hammer_aoe_rare 'Earthquake' rare
+    relics: relic_hammer_aoe_uncommon 'Earthquake' uncommon
+    relics: relic_hammer_critical_chance_common 'Seismic Risk' common
+    relics: relic_hammer_critical_chance_epic 'Seismic Risk' epic
+    relics: relic_hammer_critical_chance_legendary 'Seismic Risk' legendary
+    relics: relic_hammer_critical_chance_rare 'Seismic Risk' rare
+    relics: relic_hammer_critical_chance_uncommon 'Seismic Risk' uncommon
+    relics: relic_hammer_critical_damage_common 'Magnitude' common
+    relics: relic_hammer_critical_damage_epic 'Magnitude' epic
+    relics: relic_hammer_critical_damage_legendary 'Magnitude' legendary
+    relics: relic_hammer_critical_damage_rare 'Magnitude' rare
+    relics: relic_hammer_critical_damage_uncommon 'Magnitude' uncommon
+    relics: relic_hammer_extrapulses_epic 'Aftershock' epic
+    relics: relic_hammer_extrapulses_legendary 'Aftershock' legendary
+    relics: relic_hammer_extrapulses_rare 'Aftershock' rare
+    relics: relic_hammer_stun_epic 'Tectonic Fault' epic
+    relics: relic_hammer_stun_legendary 'Tectonic Fault' legendary
+    relics: relic_hammer_stun_rare 'Tectonic Fault' rare
+    relics: relic_hammer_stun_uncommon 'Tectonic Fault' uncommon
+    relics: relic_icecube_aoe_common 'Arctic Circle' common
+    relics: relic_icecube_aoe_epic 'Arctic Circle' epic
+    relics: relic_icecube_aoe_legendary 'Arctic Circle' legendary
+    relics: relic_icecube_aoe_rare 'Arctic Circle' rare
+    relics: relic_icecube_aoe_uncommon 'Arctic Circle' uncommon
+    relics: relic_icecube_freeze_epic 'Deep Freeze' epic
+    relics: relic_icecube_freeze_legendary 'Deep Freeze' legendary
+    relics: relic_icecube_freeze_rare 'Deep Freeze' rare
+    relics: relic_icecube_freeze_uncommon 'Deep Freeze' uncommon
+    relics: relic_kusarigama_delayedpull_epic 'Heavy Chain' epic
+    relics: relic_kusarigama_delayedpull_uncommon 'Heavy Chain' uncommon
+    relics: relic_kusarigama_knockback_legendary 'Chain Reaction' legendary
+    relics: relic_kusarigama_knockback_rare 'Chain Reaction' rare
+    relics: relic_kusarigama_knockback_uncommon 'Chain Reaction' uncommon
+    relics: relic_kusarigama_range_epic 'Shadow Tether' epic
+    relics: relic_kusarigama_range_legendary 'Shadow Tether' legendary
+    relics: relic_kusarigama_range_rare 'Shadow Tether' rare
+    relics: relic_kusarigama_range_uncommon 'Shadow Tether' uncommon
+    relics: relic_machinegun_firerate_epic 'Belt Feeder' epic
+    relics: relic_machinegun_firerate_legendary 'Belt Feeder' legendary
+    relics: relic_machinegun_firerate_rare 'Belt Feeder' rare
+    relics: relic_machinegun_firerate_uncommon 'Belt Feeder' uncommon
+    relics: relic_machinegun_knockback_epic 'Hot Recoil' epic
+    relics: relic_machinegun_knockback_legendary 'Hot Recoil' legendary
+    relics: relic_machinegun_knockback_rare 'Hot Recoil' rare
+    relics: relic_machinegun_knockback_uncommon 'Hot Recoil' uncommon
+    relics: relic_minigun_cooldown_common 'Air Cooling' common
+    relics: relic_minigun_cooldown_rare 'Air Cooling' rare
+    relics: relic_minigun_cooldown_uncommon 'Air Cooling' uncommon
+    relics: relic_minigun_firerate_epic 'Spitfire' epic
+    relics: relic_minigun_firerate_legendary 'Spitfire' legendary
+    relics: relic_minigun_firerate_rare 'Spitfire' rare
+    relics: relic_minigun_firerate_uncommon 'Spitfire' uncommon
+    relics: relic_minigun_rotation_epic 'Big Mag' epic
+    relics: relic_minigun_rotation_legendary 'Big Mag' legendary
+    relics: relic_minigun_rotation_rare 'Big Mag' rare
+    relics: relic_minigun_rotation_uncommon 'Big Mag' uncommon
+    relics: relic_pyrosphere_aoe_epic 'Stoke the Flames' epic
+    relics: relic_pyrosphere_aoe_legendary 'Stoke the Flames' legendary
+    relics: relic_pyrosphere_aoe_rare 'Stoke the Flames' rare
+    relics: relic_pyrosphere_burning_common 'Some Like it Hot' common
+    relics: relic_pyrosphere_burning_epic 'Some Like it Hot' epic
+    relics: relic_pyrosphere_burning_legendary 'Some Like it Hot' legendary
+    relics: relic_pyrosphere_burning_rare 'Some Like it Hot' rare
+    relics: relic_pyrosphere_burning_uncommon 'Some Like it Hot' uncommon
+    relics: relic_pyrosphere_multiball_epic 'Firing Squad' epic
+    relics: relic_pyrosphere_multiball_legendary 'Firing Squad' legendary
+    relics: relic_pyrosphere_multiball_rare 'Firing Squad' rare
+    relics: relic_renew_radius_common 'Reverend Aura' common
+    relics: relic_renew_radius_epic 'Reverend Aura' epic
+    relics: relic_renew_radius_legendary 'Reverend Aura' legendary
+    relics: relic_renew_radius_rare 'Reverend Aura' rare
+    relics: relic_renew_radius_uncommon 'Reverend Aura' uncommon
+    relics: relic_renew_stacks_epic 'Reverend Stacks' epic
+    relics: relic_renew_stacks_legendary 'Reverend Stacks' legendary
+    relics: relic_renew_strength_epic 'Reverend Strength' epic
+    relics: relic_renew_strength_legendary 'Reverend Strength' legendary
+    relics: relic_renew_strength_rare 'Reverend Strength' rare
+    relics: relic_sword_arc_width_epic 'Sweeping Strike' epic
+    relics: relic_sword_arc_width_legendary 'Sweeping Strike' legendary
+    relics: relic_sword_arc_width_rare 'Sweeping Strike' rare
+    relics: relic_sword_arc_width_uncommon 'Sweeping Strike' uncommon
+    relics: relic_sword_cdr_epic 'Swift Swinger' epic
+    relics: relic_sword_cdr_legendary 'Swift Swinger' legendary
+    relics: relic_sword_cdr_rare 'Swift Swinger' rare
+    relics: relic_sword_critical_chance_common 'Razor's Edge' common
+    relics: relic_sword_critical_chance_epic 'Razor's Edge' epic
+    relics: relic_sword_critical_chance_legendary 'Razor's Edge' legendary
+    relics: relic_sword_critical_chance_rare 'Razor's Edge' rare
+    relics: relic_sword_critical_chance_uncommon 'Razor's Edge' uncommon
+    relics: relic_sword_critical_damage_epic 'Cut Throat' epic
+    relics: relic_sword_critical_damage_legendary 'Cut Throat' legendary
+    relics: relic_sword_critical_damage_rare 'Cut Throat' rare
+    relics: relic_sword_critical_damage_uncommon 'Cut Throat' uncommon
+    relics: relic_sword_range_epic 'Greater Blade' epic
+    relics: relic_sword_range_legendary 'Greater Blade' legendary
+    relics: relic_sword_range_rare 'Greater Blade' rare
+    relics: relic_sword_range_uncommon 'Greater Blade' uncommon

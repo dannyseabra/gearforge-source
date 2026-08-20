@@ -1,0 +1,373 @@
+{
+ "_dataset": "2026-08-07.1",
+ "count": 58,
+ "data": [
+  {
+   "key": "anim_speed",
+   "name": "Anim Speed",
+   "short": "Anim Speed",
+   "description": "Speed of the spawn animation (affects growth rate)."
+  },
+  {
+   "key": "aoe_radius",
+   "name": "Aoe Radius",
+   "short": "Aoe Radius",
+   "description": "radius of AOE"
+  },
+  {
+   "key": "applied_threat",
+   "name": "Applied Threat",
+   "short": "Applied Threat",
+   "description": "Threat modifier"
+  },
+  {
+   "key": "attack_speed",
+   "name": "Attack Speed",
+   "short": "Attack Speed",
+   "unit": "%"
+  },
+  {
+   "key": "base_cooldown",
+   "name": "Base Cooldown",
+   "short": "Base Cooldown",
+   "description": "Base cooldown of ability"
+  },
+  {
+   "key": "base_impact",
+   "name": "Base Impact",
+   "short": "Base Impact",
+   "description": "Base value of impact given ability has"
+  },
+  {
+   "key": "buff_power",
+   "name": "Buff Power",
+   "short": "BP",
+   "description": "Additional power given to suport or healing abilities and weapons"
+  },
+  {
+   "key": "catch_radius",
+   "name": "Catch Radius",
+   "short": "Catch Radius",
+   "description": "Catch radius in pixels"
+  },
+  {
+   "key": "cone_breadth",
+   "name": "Cone Breadth",
+   "short": "Cone Breadth",
+   "description": "How wide the slash is at its base."
+  },
+  {
+   "key": "cooldown",
+   "name": "Cooldown",
+   "short": "Cooldown",
+   "description": "Base cooldown of ability"
+  },
+  {
+   "key": "cooldown_reduction",
+   "name": "Cooldown Reduction",
+   "short": "CDR",
+   "unit": "%",
+   "description": "Cooldown reduction for abilities and weapons",
+   "cap": 40
+  },
+  {
+   "key": "critical_strike_chance",
+   "name": "Critical Strike Chance",
+   "short": "CSC",
+   "unit": "%",
+   "description": "Chance to deal a critical strike with abilities and weapons, damage dealt is calculated using your critical strike damage",
+   "cap": 100
+  },
+  {
+   "key": "critical_strike_damage",
+   "name": "Critical Strike Damage",
+   "short": "CSD",
+   "unit": "%",
+   "description": "The amount of damage your critical strikes will deal"
+  },
+  {
+   "key": "damage_reduction",
+   "name": "Defense Rating",
+   "short": "DEF",
+   "unit": "%",
+   "description": "Percentage of damage mitigated from incoming hits",
+   "cap": 90
+  },
+  {
+   "key": "dodge_chance",
+   "name": "Dodge Chance",
+   "short": "Dodge",
+   "unit": "%",
+   "description": "Chance to dodge an incoming hit",
+   "cap": 40
+  },
+  {
+   "key": "dot_interval",
+   "name": "Dot Interval",
+   "short": "Dot Interval",
+   "description": "Damage-over-time in milliseconds. (impact damage applied)"
+  },
+  {
+   "key": "dot_potency",
+   "name": "Dot Potency",
+   "short": "Dot Potency"
+  },
+  {
+   "key": "duration",
+   "name": "Duration",
+   "short": "Duration",
+   "description": "duration of status"
+  },
+  {
+   "key": "fade_out_timer",
+   "name": "Fade Out Timer",
+   "short": "Fade Out Timer",
+   "description": "Delay before fade-out begins after full growth (engine time units)."
+  },
+  {
+   "key": "ferocity",
+   "name": "Ferocity",
+   "short": "Ferocity",
+   "description": "Provides:\nBonus critical strike damage\nBonus heavy hit chance\nBonus DoT potency"
+  },
+  {
+   "key": "focus",
+   "name": "Focus",
+   "short": "Focus",
+   "description": "Provides:\nBonus AoE size\nBonus heavy hit chance\nBonus effect duration"
+  },
+  {
+   "key": "health",
+   "name": "Max Health",
+   "short": "Max HP",
+   "description": "Total hitpoints"
+  },
+  {
+   "key": "health_regen",
+   "name": "Health Regeneration",
+   "short": "Health Regeneration"
+  },
+  {
+   "key": "heavy_hit_chance",
+   "name": "Heavy Hit Chance",
+   "short": "HHC",
+   "unit": "%",
+   "description": "Chance to deal double damage with weapons and abilities"
+  },
+  {
+   "key": "heavy_hit_damage",
+   "name": "Heavy Hit Damage",
+   "short": "HHD",
+   "unit": "%",
+   "description": "Amount of doubled damage with weapons and abilities"
+  },
+  {
+   "key": "impact_alpha",
+   "name": "Impact Alpha",
+   "short": "Impact Alpha",
+   "unit": "%",
+   "description": "Global % damage modifier. Only for designs / backend use."
+  },
+  {
+   "key": "knockback",
+   "name": "Knockback",
+   "short": "Knockback"
+  },
+  {
+   "key": "link_count",
+   "name": "Link Count",
+   "short": "Link Count",
+   "description": "number of chains"
+  },
+  {
+   "key": "max_projectile_distance",
+   "name": "Max Projectile Distance",
+   "short": "Max Projectile Distance",
+   "description": "max distance of projectile"
+  },
+  {
+   "key": "movement_speed",
+   "name": "Movement Speed",
+   "short": "Speed",
+   "unit": "%",
+   "description": "Movement Speed"
+  },
+  {
+   "key": "power",
+   "name": "Power",
+   "short": "Power",
+   "description": "Provides:\nBonus physical resistance\nBonus melee penetration\nBonus knockback"
+  },
+  {
+   "key": "power_cold",
+   "name": "Cold Damage",
+   "short": "Cold DMG",
+   "unit": "%",
+   "description": "Increases damage dealt with cold attacks"
+  },
+  {
+   "key": "power_ethereal",
+   "name": "Ethereal Damage",
+   "short": "Ethereal DMG",
+   "unit": "%",
+   "description": "Increases damage dealt with ethereal attacks"
+  },
+  {
+   "key": "power_explosive",
+   "name": "Explosive Damage",
+   "short": "Explosive DMG",
+   "unit": "%",
+   "description": "Increases damage dealt with explosive attacks"
+  },
+  {
+   "key": "power_fire",
+   "name": "Fire Damage",
+   "short": "Fire DMG",
+   "unit": "%",
+   "description": "Increases damage dealt with fire attacks"
+  },
+  {
+   "key": "power_healing",
+   "name": "Healing Power",
+   "short": "Healing PWR",
+   "unit": "%",
+   "description": "Increases healing dealt with healing abilities"
+  },
+  {
+   "key": "power_lightning",
+   "name": "Lightning Damage",
+   "short": "Lightning DMG",
+   "unit": "%",
+   "description": "Increases damage dealt with lightning attacks"
+  },
+  {
+   "key": "power_physical",
+   "name": "Physical Damage",
+   "short": "Physical DMG",
+   "unit": "%",
+   "description": "Increases damage dealt with physical attacks"
+  },
+  {
+   "key": "power_shielding",
+   "name": "Shielding Power",
+   "short": "Shield PWR",
+   "unit": "%",
+   "description": "Increases shielding applied with shield abilities"
+  },
+  {
+   "key": "power_void",
+   "name": "Void Damage",
+   "short": "Void DMG",
+   "unit": "%",
+   "description": "Increases damage dealt with void attacks"
+  },
+  {
+   "key": "precision",
+   "name": "Precision",
+   "short": "Precision",
+   "description": "Provides:\nBonus critical strike chance\nBonus projectile speed\nBonus attack speed"
+  },
+  {
+   "key": "projectile_count",
+   "name": "Projectile Count",
+   "short": "Projectile Count",
+   "description": "number of projectiles"
+  },
+  {
+   "key": "projectile_distribution_width",
+   "name": "Projectile Distribution Width",
+   "short": "Projectile Distribution Width",
+   "description": "width of projectile distribution"
+  },
+  {
+   "key": "projectile_radius",
+   "name": "Projectile Radius",
+   "short": "Projectile Radius",
+   "description": "radius of projectile distribution"
+  },
+  {
+   "key": "projectile_speed",
+   "name": "Projectile Speed",
+   "short": "Projectile Speed",
+   "description": "speed of projectile"
+  },
+  {
+   "key": "range",
+   "name": "Range",
+   "short": "Range",
+   "description": "How far the slash will travel outwards from the origin."
+  },
+  {
+   "key": "resistance_cold",
+   "name": "Cold Resistance",
+   "short": "Cold Resistance",
+   "unit": "%"
+  },
+  {
+   "key": "resistance_ethereal",
+   "name": "Ethereal Resistance",
+   "short": "Ethereal Resistance",
+   "unit": "%"
+  },
+  {
+   "key": "resistance_fire",
+   "name": "Fire Resistance",
+   "short": "Fire Resistance",
+   "unit": "%"
+  },
+  {
+   "key": "resistance_lightning",
+   "name": "Lightning Resistance",
+   "short": "Lightning Resistance",
+   "unit": "%"
+  },
+  {
+   "key": "resistance_physical",
+   "name": "Physical Resistance",
+   "short": "Physical Resistance",
+   "unit": "%"
+  },
+  {
+   "key": "resistance_stun",
+   "name": "Stun Resistance",
+   "short": "Stun Resistance",
+   "unit": "%"
+  },
+  {
+   "key": "resistance_void",
+   "name": "Void Resistance",
+   "short": "Void Resistance",
+   "unit": "%"
+  },
+  {
+   "key": "scythe_count",
+   "name": "Scythe Count",
+   "short": "Scythe Count",
+   "description": "Number of scythes"
+  },
+  {
+   "key": "shots_per_tick",
+   "name": "Shots Per Tick",
+   "short": "Shots Per Tick",
+   "description": "Shots per tick. One second &#x3D;&#x3D; 10ticks"
+  },
+  {
+   "key": "threat",
+   "name": "Threat",
+   "short": "Threat",
+   "description": "Level of threat to the enemies given piece causes."
+  },
+  {
+   "key": "vitality",
+   "name": "Vitality",
+   "short": "Vitality",
+   "description": "Provides:\nBonus health\nBonus health regeneration\nBonus resistance to all damage types"
+  },
+  {
+   "key": "will",
+   "name": "Will",
+   "short": "Will",
+   "description": "Provides:\nBonus cooldown reduction\nBonus mana\nBonus stun resistance"
+  }
+ ]
+}

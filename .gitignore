@@ -1,0 +1,15 @@
+# Local trade-board dev store (serve.py's twin of the api/trade-*.js endpoints).
+# Created next to serve.py when you run it locally; never tracked.
+trade-dev.json
+
+# Python
+__pycache__/
+*.pyc
+
+# Node / Vercel
+node_modules/
+.vercel/
+
+# OS cruft
+.DS_Store
+Thumbs.db

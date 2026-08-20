@@ -1,0 +1,8489 @@
+{
+ "_meta": {
+  "source": "Arcadia (github.com/rages4calm/arcadia), MIT, Carl Prewitt",
+  "snapshot": "2026-08-02",
+  "stale_since": "2026-07-28",
+  "caveat": "server-derived values (drop chances, proc chances) are not verifiable from normal play; cite as \"Arcadia says\", never as measured",
+  "counts": {
+   "items": 171,
+   "abilities": 17,
+   "relic_pools": 17,
+   "procs": 42
+  }
+ },
+ "abilities": [
+  {
+   "id": "bomb_blackhole",
+   "name": "Blackhole Bomb",
+   "type": "VOID",
+   "by": [
+    "precision",
+    "will",
+    "focus"
+   ],
+   "tags": [
+    "throwable",
+    "explosion"
+   ]
+  },
+  {
+   "id": "bomb",
+   "name": "Bomb",
+   "type": "EXPLOSIVE",
+   "by": [
+    "precision",
+    "will",
+    "focus"
+   ],
+   "tags": [
+    "throwable",
+    "explosion"
+   ]
+  },
+  {
+   "id": "chain_lightning",
+   "name": "Chain Lightning",
+   "type": "LIGHTNING",
+   "by": [
+    "power",
+    "ferocity",
+    "focus"
+   ],
+   "tags": [
+    "elemental"
+   ]
+  },
+  {
+   "id": "chakram",
+   "name": "Chakram",
+   "type": "PHYSICAL",
+   "by": [
+    "precision",
+    "ferocity",
+    "focus"
+   ],
+   "tags": [
+    "throwable",
+    "physical"
+   ]
+  },
+  {
+   "id": "drone",
+   "name": "Drone",
+   "type": "EXPLOSIVE",
+   "by": [
+    "power",
+    "ferocity",
+    "focus"
+   ],
+   "tags": [
+    "explosion"
+   ]
+  },
+  {
+   "id": "fortify",
+   "name": "Fortify",
+   "type": "SHIELDING",
+   "by": [
+    "power",
+    "will",
+    "ferocity"
+   ],
+   "tags": [
+    "support",
+    "non_damaging"
+   ]
+  },
+  {
+   "id": "smg_gleamtwins",
+   "name": "Gleam Twins",
+   "type": "VOID",
+   "by": [
+    "precision",
+    "ferocity",
+    "focus"
+   ],
+   "tags": [
+    "gun"
+   ]
+  },
+  {
+   "id": "healing_pulse",
+   "name": "Healing Pulse",
+   "type": "HEALING",
+   "by": [
+    "power",
+    "focus",
+    "will"
+   ],
+   "tags": [
+    "heal",
+    "support_pulse",
+    "non_damaging"
+   ]
+  },
+  {
+   "id": "icecube",
+   "name": "Ice Cube",
+   "type": "COLD",
+   "by": [
+    "will",
+    "ferocity",
+    "focus"
+   ],
+   "tags": [
+    "elemental"
+   ]
+  },
+  {
+   "id": "kusarigama",
+   "name": "Kusarigama",
+   "type": "PHYSICAL",
+   "by": [
+    "power",
+    "precision",
+    "will"
+   ],
+   "tags": [
+    "throwable",
+    "physical"
+   ]
+  },
+  {
+   "id": "machinegun",
+   "name": "Machinegun",
+   "type": "EXPLOSIVE",
+   "by": [
+    "power",
+    "precision",
+    "ferocity"
+   ],
+   "tags": [
+    "gun"
+   ]
+  },
+  {
+   "id": "minigun",
+   "name": "Minigun",
+   "type": "PHYSICAL",
+   "by": [
+    "power",
+    "precision",
+    "ferocity"
+   ],
+   "tags": [
+    "gun"
+   ]
+  },
+  {
+   "id": "pyrosphere",
+   "name": "Pyrosphere",
+   "type": "FIRE",
+   "by": [
+    "will",
+    "ferocity",
+    "focus"
+   ],
+   "tags": [
+    "sphere",
+    "elemental"
+   ]
+  },
+  {
+   "id": "melee_weapon",
+   "name": "Melee weapon attack",
+   "type": "PHYSICAL",
+   "by": [
+    "power",
+    "precision",
+    "focus"
+   ],
+   "tags": [
+    "melee",
+    "weapon"
+   ]
+  },
+  {
+   "id": "staff_weapon",
+   "name": "Staff weapon attack",
+   "type": "VOID",
+   "by": [
+    "focus",
+    "will",
+    "ferocity"
+   ],
+   "tags": [
+    "sphere",
+    "weapon"
+   ]
+  },
+  {
+   "id": "hammer_weapon",
+   "name": "Axe / Hammer attack",
+   "type": "PHYSICAL",
+   "by": [
+    "power",
+    "precision",
+    "focus"
+   ],
+   "tags": [
+    "melee",
+    "weapon",
+    "physical"
+   ]
+  },
+  {
+   "id": "greatsword_weapon",
+   "name": "Greatsword attack",
+   "type": "PHYSICAL",
+   "by": [
+    "power",
+    "will",
+    "ferocity"
+   ],
+   "tags": [
+    "melee",
+    "slam",
+    "weapon",
+    "physical"
+   ]
+  }
+ ],
+ "ability_stats": {
+  "kusarigama": {
+   "d": 110,
+   "cd": 5.7
+  },
+  "bomb": {
+   "d": 90,
+   "cd": 6.1
+  },
+  "chain_lightning": {
+   "d": 120,
+   "cd": 3.7
+  },
+  "icecube": {
+   "d": 117,
+   "cd": 4.9
+  },
+  "fortify": {
+   "d": 160,
+   "cd": 13
+  },
+  "healing_pulse": {
+   "d": 31,
+   "cd": 19.5
+  },
+  "drone": {
+   "d": 117,
+   "cd": 3.3
+  },
+  "minigun": {
+   "d": 89,
+   "cd": 2.8
+  },
+  "hammer_weapon": {
+   "d": 122,
+   "cd": 1.8
+  },
+  "greatsword_weapon": {
+   "d": 177,
+   "cd": 1.4
+  },
+  "melee_weapon": {
+   "d": 122,
+   "cd": 1
+  },
+  "chakram": {
+   "d": 109,
+   "cd": 5.7
+  },
+  "bomb_blackhole": {
+   "d": 88,
+   "cd": 4.9
+  },
+  "machinegun": {
+   "d": 4,
+   "cd": 3.4
+  },
+  "pyrosphere": {
+   "d": 138,
+   "cd": 2.8
+  },
+  "smg_gleamtwins": {
+   "d": 45,
+   "cd": 4.9
+  },
+  "staff_weapon": {
+   "d": 148,
+   "cd": 1.2
+  }
+ },
+ "scope_alias": {
+  "blackholebomb": "bomb_blackhole",
+  "blackhole": "bomb_blackhole",
+  "chill": "icecube",
+  "sword": "melee_weapon",
+  "greatsword": "greatsword_weapon",
+  "gleamtwins": "smg_gleamtwins",
+  "hammer": "hammer_weapon",
+  "staff": "staff_weapon"
+ },
+ "attr_curves": {
+  "power": {
+   "name": "Power",
+   "role": "off",
+   "gives": [
+    {
+     "s": "Raw damage",
+     "d": "direct multiplier in the damage formula"
+    }
+   ]
+  },
+  "precision": {
+   "name": "Precision",
+   "role": "off",
+   "gives": [
+    {
+     "s": "Crit Chance",
+     "d": "saturating"
+    },
+    {
+     "s": "Attack Speed",
+     "a": 14.7,
+     "b": 1.9,
+     "unit": "%",
+     "fit": 1
+    },
+    {
+     "s": "Projectile Speed",
+     "a": 0.25,
+     "b": 17.6,
+     "fit": 1
+    }
+   ]
+  },
+  "will": {
+   "name": "Will",
+   "role": "hyb",
+   "gives": [
+    {
+     "s": "Cooldown Reduction",
+     "d": "saturating"
+    },
+    {
+     "s": "Stun Resistance",
+     "a": 30,
+     "b": 25,
+     "unit": "%",
+     "fit": 1
+    }
+   ]
+  },
+  "ferocity": {
+   "name": "Ferocity",
+   "role": "off",
+   "gives": [
+    {
+     "s": "Crit Damage",
+     "d": "saturating"
+    },
+    {
+     "s": "Heavy Hit Damage",
+     "d": "saturating"
+    },
+    {
+     "s": "Dot Potency",
+     "d": "saturating"
+    }
+   ]
+  },
+  "vitality": {
+   "name": "Vitality",
+   "role": "def",
+   "gives": [
+    {
+     "s": "Max Health",
+     "lin": 1,
+     "fit": 1
+    },
+    {
+     "s": "Health Regen",
+     "lin": 0.01,
+     "fit": 1
+    },
+    {
+     "s": "All 6 Resistances",
+     "a": 12,
+     "b": 18,
+     "unit": "%",
+     "fit": 1
+    }
+   ]
+  },
+  "focus": {
+   "name": "Focus",
+   "role": "off",
+   "gives": [
+    {
+     "s": "Heavy Hit Chance",
+     "d": "saturating"
+    },
+    {
+     "s": "AoE Radius",
+     "d": "saturating"
+    },
+    {
+     "s": "Status Duration",
+     "d": "saturating"
+    }
+   ]
+  }
+ },
+ "scale": {
+  "vit": 0.62,
+  "off": 0.19
+ },
+ "relics": {
+  "healing_pulse": {
+   "b": {
+    "Benediction": {
+     "t": [
+      "+3 heal amount",
+      "+3 heal amount",
+      "+4 heal amount"
+     ]
+    },
+    "Consecration": {
+     "t": [
+      "Also damages enemies for the same amount it heals. Becomes consecrated.",
+      "+50% Consecrated Pulse damage.",
+      "Also applies a burn to enemies for 5s."
+     ]
+    },
+    "Resonance": {
+     "t": [
+      "+25% pulse size.",
+      "-10% cooldown."
+     ]
+    }
+   },
+   "s": []
+  },
+  "bomb": {
+   "b": {
+    "Cluster Bomb": {
+     "t": [
+      "Splits into 3 cluster bombs on explosion."
+     ]
+    },
+    "Engineer": {
+     "t": [
+      "Creates a smoke cloud (6s) that stuns enemies. Allies gain +30% dodge.",
+      "Smoke cloud heals allies for 2 HP/sec.",
+      "Throwing grants +40% movement speed for 4s."
+     ]
+    },
+    "Fire Bomb": {
+     "t": [
+      "Converts to fire damage. Leaves a fire zone (48px, 5s). -10% fire damage, -10% fire resistance.",
+      "Fire zone ignites enemies for 3 burn ticks."
+     ],
+     "dot": 1,
+     "conv": "FIRE"
+    },
+    "Physical Charge": {
+     "t": [
+      "Converts to physical damage with massive knockback.",
+      "Blast leaves an impact crater (1s). Enemies take -30% physical resistance for 3s."
+     ],
+     "conv": "PHYSICAL"
+    },
+    "Proximity Mine": {
+     "t": [
+      "Explosions leave a proximity mine: danger zone (4s). Enemies entering trigger full detonation.",
+      "Untriggered zone arms: bigger area, stronger detonation (+60% damage, +30% radius).",
+      "Armed detonation deals +120% damage and applies Demolished (-30% all resistances, 5s)."
+     ]
+    }
+   },
+   "s": [
+    {
+     "t": "+100% blast radius."
+    },
+    {
+     "t": "+15% AoE radius."
+    },
+    {
+     "t": "Crits trigger a secondary explosion."
+    },
+    {
+     "t": "+20% knockback."
+    },
+    {
+     "t": "Hit 5+ enemies with one blast to reduce cooldown by 50% for 10s."
+    },
+    {
+     "t": "+15% crit chance."
+    },
+    {
+     "t": "-20% cooldown."
+    },
+    {
+     "t": "+10% damage."
+    },
+    {
+     "t": "+100% throw range."
+    },
+    {
+     "t": "+80% damage. +50% critical strike damage."
+    },
+    {
+     "t": "-50% fuse timer."
+    }
+   ]
+  },
+  "pyrosphere": {
+   "b": {
+    "Accelerant Core": {
+     "t": [
+      "-50% cooldown. -40% damage."
+     ]
+    },
+    "Critical Eruption": {
+     "t": [
+      "Critical strikes detonate a secondary explosion at impact.",
+      "Eruption crits trigger a third explosion.",
+      "Second blast deals +30% damage. Third deals +60% damage. Each blast grows larger."
+     ]
+    },
+    "Gravity Well": {
+     "t": [
+      "Converts to void damage. Explosions spawn black holes (2s) that pull and damage enemies. -20% damage.",
+      "Black holes last +50% longer (3s). Erupt in a void explosion on expiry."
+     ],
+     "conv": "VOID"
+    },
+    "Pyroclasm": {
+     "t": [
+      "-40% AoE radius. +30% damage. +20% critical strike chance.",
+      "Each crit grants +5% fire damage for 4s (max +20%, 4 stacks).",
+      "Landing a crit grants +1 projectile for 5s."
+     ]
+    },
+    "Pyromania": {
+     "t": [
+      "Ignites enemies with spreading burns that chain to nearby foes.",
+      "Critical hits release homing fireballs that ignite on contact.",
+      "Each impact erupts in a shockwave around you, igniting all nearby enemies."
+     ],
+     "dot": 1
+    },
+    "Scorch": {
+     "t": [
+      "+30% damage.",
+      "+60% damage."
+     ]
+    },
+    "Scorched Earth": {
+     "t": [
+      "Explosions leave scorched zones that burn enemies within.",
+      "Enemies entering scorched zones trigger new burning zones.",
+      "Scorched zones erupt on expiry, damaging and burning all enemies."
+     ],
+     "dot": 1
+    },
+    "Shockwave": {
+     "t": [
+      "+50% area of effect.",
+      "+100% area of effect."
+     ]
+    },
+    "Stormcaller": {
+     "t": [
+      "Converts to lightning damage. Chance to electrocute impacted enemies. -20% damage.",
+      "Lightning chains to 3 enemies. -40% lightning resistance for 3s."
+     ],
+     "conv": "LIGHTNING"
+    }
+   },
+   "s": [
+    {
+     "t": "+100% AoE radius. +50% cooldown."
+    },
+    {
+     "t": "+30 crit chance."
+    },
+    {
+     "t": "+10% cooldown reduction."
+    },
+    {
+     "t": "Burn effects last +25% longer.",
+     "dot": 1
+    },
+    {
+     "t": "+25% damage on direct contact."
+    },
+    {
+     "t": "+60% range."
+    },
+    {
+     "t": "Charges on hit (5 stacks). Next pyrosphere: +200% radius, +150% damage."
+    },
+    {
+     "t": "+30% damage. Burn/fire DoT effects last -50% shorter."
+    },
+    {
+     "t": "20% chance on crit to fire an extra projectile."
+    },
+    {
+     "t": "Converts to lightning damage.",
+     "conv": "LIGHTNING"
+    }
+   ]
+  },
+  "smg_gleamtwins": {
+   "b": {
+    "Ballistic Twins": {
+     "t": [
+      "Converts Gleam Twins damage to PHYSICAL.",
+      "Physical rounds have a 10% chance to stun enemies for 1s."
+     ],
+     "conv": "PHYSICAL"
+    },
+    "Cinder Twins": {
+     "t": [
+      "Converts Gleam Twins damage to FIRE.",
+      "Fire rounds have a 25% chance to burn enemies for 2s.",
+      "Increases all fire damage dealt by +10%."
+     ],
+     "dot": 1,
+     "conv": "FIRE"
+    },
+    "Crossfire": {
+     "t": [
+      "+20% range.",
+      "+50% arc width.",
+      "+25% duration."
+     ]
+    },
+    "Mirror Image": {
+     "t": [
+      "Spawns a phantom Gleam Twins that mirrors your assault.",
+      "+1s duration.",
+      "On use, gain +20% movement speed for 2s."
+     ]
+    },
+    "Needle Rounds": {
+     "t": [
+      "+20% critical strike chance.",
+      "Crits grant +1% damage for 5s. Stacks up to 30.",
+      "+50% critical strike damage."
+     ]
+    },
+    "Overclock": {
+     "t": [
+      "+20% fire rate.",
+      "-20% cooldown.",
+      "Damage increased by +25% and fire rate increased by +35%."
+     ]
+    }
+   },
+   "s": []
+  },
+  "staff_weapon": {
+   "b": {
+    "Ethereal Duality": {
+     "t": [
+      "Converts to explosive damage. Each cast fires a healing orb (5 HP) and a damage orb (60% damage). -40% explosive damage.",
+      "Healing orbs grant +15% attack speed (3s). Damage orbs slow enemies 40% (2s)."
+     ],
+     "conv": "EXPLOSIVE"
+    },
+    "Kinetic Force": {
+     "t": [
+      "Converts to physical damage. +50% knockback. 25% stun chance (1s). -15% physical damage. -10% void resistance.",
+      "Stunned enemies take +30% damage. +100% knockback."
+     ],
+     "conv": "PHYSICAL"
+    },
+    "Phantom Barrage": {
+     "t": [
+      "Each cast fires a phantom sphere that seeks the nearest enemy.",
+      "On hit, a second sphere spawns and seeks a nearby enemy (50% damage).",
+      "Fire 2 phantom spheres per cast (up to 4 enemies hit per cast)."
+     ]
+    },
+    "Void Rift": {
+     "t": [
+      "Every 5 casts, tear open a Void Rift (6s). Allies passing through gain +10% ability damage for 5s.",
+      "Enemies passing through the rift suffer -20% void resistance for 4s.",
+      "Void Rift implodes on expiry, pulling enemies in and dealing damage."
+     ]
+    },
+    "Void Surge": {
+     "t": [
+      "Each cast builds Void Energy (max 5, 8s). At 5 stacks, next cast fires a void burst for 200% damage.",
+      "Void burst applies -20% void resistance for 4s.",
+      "Void burst radius increased. +50% additional damage (total 250%)."
+     ]
+    }
+   },
+   "s": [
+    {
+     "t": "Each kill grants Cascading Power (4s, max 10 stacks). +5% damage per stack (max +50%)."
+    },
+    {
+     "t": "+15% AoE radius. -5% damage."
+    },
+    {
+     "t": "+100% damage. +100% cooldown."
+    },
+    {
+     "t": "+50% cast range. +50% AoE radius."
+    },
+    {
+     "t": "-50% cooldown. -50% damage."
+    },
+    {
+     "t": "+10% cooldown reduction."
+    },
+    {
+     "t": "+1 additional void sphere per cast. +30% cooldown."
+    },
+    {
+     "t": "+10% critical damage."
+    },
+    {
+     "t": "+15% projectile speed. +5% critical strike chance."
+    },
+    {
+     "t": "Each cast builds Void Focus (5s, max 5 stacks). +5% crit chance per stack (max +25%)."
+    },
+    {
+     "t": "+20% damage."
+    }
+   ]
+  },
+  "hammer_weapon": {
+   "b": {
+    "Bulwark": {
+     "t": [
+      "Each hit grants a Bulwark stack. At 3 stacks, next slam Fortifies, granting you and allies 5 shield for 5s.",
+      "Fortify also grants +30% weapon damage for 5s.",
+      "Shield increases to 15. Grants Unbreakable (5s): +30% hammer damage, +30% AoE radius."
+     ]
+    },
+    "Concussive Impact": {
+     "t": [
+      "Shockwaves have a 20% chance to stun enemies.",
+      "Stunned enemies take +60% damage from all sources."
+     ]
+    },
+    "Frostbreaker": {
+     "t": [
+      "Converts to cold damage. Slows enemies 50% for 3s. -10% cold damage. -10% fire resistance.",
+      "As chill fades, frozen enemies shatter, taking +50% bonus damage."
+     ],
+     "conv": "COLD"
+    },
+    "Stormbreaker": {
+     "t": [
+      "Converts to lightning damage, chaining to 1 enemy. -10% lightning damage. -10% physical resistance.",
+      "Lightning deals +30% damage, stuns, and chains to 3 enemies."
+     ],
+     "conv": "LIGHTNING"
+    },
+    "Tremors": {
+     "t": [
+      "+1 additional shockwave.",
+      "Shockwaves grow +50% larger.",
+      "+1 additional shockwave. All shockwaves generate +50% threat."
+     ]
+    }
+   },
+   "s": [
+    {
+     "t": "+20% AoE radius. -10% damage."
+    },
+    {
+     "t": "+50% damage. -25% all resistances."
+    },
+    {
+     "t": "Each hit grants Earthshaker (6s, max 20 stacks). +2% damage and +1% AoE per stack (max +40% damage, +20% AoE)."
+    },
+    {
+     "t": "+30% AoE radius. -25% damage."
+    },
+    {
+     "t": "Heavy hits grant Momentum (5s): +40% AoE radius. Devastating blows create massive shockwaves."
+    },
+    {
+     "t": "+50% threat generation. Enemies attacking you deal -20% damage."
+    },
+    {
+     "t": "+40% AoE radius. -15% physical, fire, and poison resistance."
+    },
+    {
+     "t": "+10% attack speed."
+    },
+    {
+     "t": "+40% heavy hit chance. +20% heavy hit damage. -15% movement speed."
+    }
+   ]
+  },
+  "melee_weapon": {
+   "b": {
+    "Precise Strikes": {
+     "t": [
+      "Critical strikes trigger a follow-up swing.",
+      "Follow-up swings always crit. -10% physical resistance for 2s.",
+      "Follow-up swings have a 50% chance to chain into another swing."
+     ]
+    },
+    "Quicksilver": {
+     "t": [
+      "+25% attack speed.",
+      "+40% attack speed."
+     ]
+    },
+    "Rally Cry": {
+     "t": [
+      "Critical strikes grant nearby allies +25% attack speed for 5s.",
+      "Rally also grants allies +20% weapon damage for 5s.",
+      "Landing 3 crits within 15s empowers next rally: +50% weapon damage."
+     ]
+    },
+    "Whetstone": {
+     "t": [
+      "+20 crit chance.",
+      "+40 crit chance."
+     ]
+    }
+   },
+   "s": [
+    {
+     "t": "+30% swing size."
+    },
+    {
+     "t": "+60% critical strike damage. -15% critical strike chance."
+    },
+    {
+     "t": "+25% range. and +10% cone breadth."
+    },
+    {
+     "t": "+10% critical strike chance."
+    },
+    {
+     "t": "Critical strikes grant +25% critical damage per stack (max +50%, 5s)."
+    },
+    {
+     "t": "+10% attack speed."
+    },
+    {
+     "t": "+40% attack speed. -40% critical strike damage."
+    },
+    {
+     "t": "+30% critical strike chance. -25% max HP."
+    },
+    {
+     "t": "+20% cone breadth and +20% range."
+    },
+    {
+     "t": "Converts damage to fire.",
+     "conv": "FIRE"
+    }
+   ]
+  },
+  "greatsword_weapon": {
+   "b": {
+    "Detonation": {
+     "t": [
+      "Shockwaves deal Explosive damage instead of Physical.",
+      "Explosive shockwaves grow larger and spread farther apart."
+     ],
+     "conv": "EXPLOSIVE"
+    },
+    "Event Horizon": {
+     "t": [
+      "Shockwaves deal Void damage instead of Physical.",
+      "Void shockwaves grow wider and overlap more densely."
+     ],
+     "conv": "VOID"
+    },
+    "Fury": {
+     "t": [
+      "Hits stack Relentless Strikes (max 3, 5s). Each stack reduces cooldown by 0.20s.",
+      "-20% cooldown.",
+      "Kills grant Rising Power: +10% damage per stack for 3s."
+     ]
+    },
+    "Guts": {
+     "t": [
+      "5% chance to Heal 1 HP on hit.",
+      "Hitting 5+ enemies grants +30% damage reduction for 3s.",
+      "Kills grant +100% damage for 3s."
+     ]
+    },
+    "Shockwave": {
+     "t": [
+      "Creates 1 additional shockwave.",
+      "Creates 1 additional shockwave.",
+      "Creates 1 additional shockwave."
+     ]
+    },
+    "Tremor": {
+     "t": [
+      "Creates 1 additional shockwave.",
+      "Shockwaves grow larger.",
+      "Creates fewer shockwaves, but they hit harder and cover a larger area."
+     ]
+    }
+   },
+   "s": []
+  },
+  "icecube": {
+   "b": {
+    "Frozen Bastion": {
+     "t": [
+      "Grants nearby allies a small fortify shield.",
+      "Allies in the area gain 30% reduced physical damage taken.",
+      "Fortify shields are 30% stronger, and Ice Cube fires freezing ice spheres on cast."
+     ]
+    },
+    "Eternal Winter": {
+     "t": [
+      "+1.5s freeze duration, but -30% damage.",
+      "+30% area of effect.",
+      "Creates a frozen domain with extended duration that freezes all enemies inside."
+     ]
+    },
+    "Frostfire": {
+     "t": [
+      "Converts to fire damage. Enemies are chilled and burned. Ice Cube radius is reduced by 30%.",
+      "Deals 100% more damage.",
+      "After 3 charges, unleash a delayed blastwave that damages and heavily knocks back nearby enemies."
+     ],
+     "dot": 1,
+     "conv": "FIRE"
+    }
+   },
+   "s": [
+    {
+     "t": "Reduces cooldown by 20%, but damage is reduced by 20%."
+    },
+    {
+     "t": "Hitting an enemy has a 10% chance to spawn a tremor."
+    },
+    {
+     "t": "Reduces enemy cold resistance by 30%, but increases their fire resistance by 30%."
+    },
+    {
+     "t": "Increases radius by 20%."
+    }
+   ]
+  },
+  "fortify": {
+   "b": {
+    "Aegis": {
+     "t": [
+      "Increases shield strength by +25%.",
+      "Increases shield strength by +25%.",
+      "Increases shield strength by +25%."
+     ]
+    },
+    "Bulwark": {
+     "t": [
+      "Increases pulse radius by +50%.",
+      "Reduces Fortify cooldown by 10%.",
+      "Increases pulse radius by +50% and reduces cooldown by 10%."
+     ]
+    },
+    "Frost Barrier": {
+     "t": [
+      "Also applies Chill to enemies for 3s.",
+      "Freezes enemies for 3s. Freeze replaces Chill on hits.",
+      "Grants +50% Cold damage for 8s."
+     ]
+    },
+    "Lifeward": {
+     "t": [
+      "Shielded players heal 5 HP over 5s.",
+      "Shielded players gain +20% healing received for 5s.",
+      "Shielded players receive a Healing Mark."
+     ]
+    }
+   },
+   "s": [
+    {
+     "t": "Shields can now stack."
+    }
+   ]
+  },
+  "bomb_blackhole": {
+   "b": {
+    "Implosion": {
+     "t": [
+      "On collapse, triggers a Void implosion.",
+      "+100% damage over time.",
+      "Implosion deals +100% damage and gains massive knockback."
+     ],
+     "dot": 1
+    },
+    "Storm Singularity": {
+     "t": [
+      "Shrinks into a storm-charged singularity and gains critical strike chance.",
+      "Has a 10% chance to trigger lightning.",
+      "Doubles stun time and empowers chain lightning to strike up to 3 enemies."
+     ]
+    },
+    "Wormhole Singularity": {
+     "t": [
+      "On collapse, has a 50% chance to reopen at caster's location.",
+      "Reappeared wormholes last longer and pull enemies harder.",
+      "Reappeared wormholes deal more damage and have a 50% chance to reopen one final time."
+     ]
+    }
+   },
+   "s": [
+    {
+     "t": "+200ms stun duration."
+    },
+    {
+     "t": "-90% fuse timer. Detonates almost immediately after landing."
+    },
+    {
+     "t": "+25% area of effect."
+    },
+    {
+     "t": "On collapse, enemies take cold damage, are frozen for 1s, and chilled for 3s."
+    }
+   ]
+  },
+  "drone": {
+   "b": {
+    "Heavy Payload": {
+     "t": [
+      "Drone explosions grant nearby allies +8% heavy hit chance for 4s.",
+      "Nearby allies gain +8% heavy hit chance per active drone.",
+      "Heavy Payload buffs last 50% longer and grant +50% more heavy hit chance."
+     ]
+    },
+    "Overclock Swarm": {
+     "t": [
+      "+1 drone in orbit.",
+      "Critical strikes grant 50% Drone cooldown reduction for 2s.",
+      "+1 drone and +10% critical strike chance."
+     ]
+    },
+    "Repulsor Cascade": {
+     "t": [
+      "Drone explosions gain +20% knockback.",
+      "Every 5th drone explosion unleashes a massive repulsor blast.",
+      "Massive repulsor blasts are larger, hit harder, and launch enemies farther."
+     ]
+    }
+   },
+   "s": [
+    {
+     "t": "Drone hits ignite enemies with a burning payload.",
+     "dot": 1
+    },
+    {
+     "t": "Converts Drone to COLD. Drone hits apply chill.",
+     "conv": "COLD"
+    },
+    {
+     "t": "+1 drone in orbit."
+    },
+    {
+     "t": "+1 drone in orbit. Drone -20% deploy time."
+    },
+    {
+     "t": "+1 drone in orbit."
+    },
+    {
+     "t": "Converts Drone damage to LIGHTNING.",
+     "conv": "LIGHTNING"
+    }
+   ]
+  },
+  "machinegun": {
+   "b": {
+    "Field Medic": {
+     "t": [
+      "Hits have a 2% chance to heal you for 3.",
+      "+50% fire rate.",
+      "+50% duration."
+     ]
+    },
+    "Incendiary Rounds": {
+     "t": [
+      "+20% projectile speed, +20% rotation speed, and +20% duration.",
+      "+50% fire rate.",
+      "Micro explosions ignite enemies for a short burn."
+     ],
+     "dot": 1
+    },
+    "Shrapnel Core": {
+     "t": [
+      "+1 micro explosion base impact and +20% AoE radius.",
+      "+10 crit chance. Crits grant +1% explosion radius for 3s.",
+      "Each hit grants micro explosions +0.1 crit chance for 2s."
+     ]
+    }
+   },
+   "s": [
+    {
+     "t": "+40% micro explosion AoE radius."
+    },
+    {
+     "t": "Bullets and micro explosions convert to COLD.",
+     "conv": "COLD"
+    },
+    {
+     "t": "+25% crit chance."
+    },
+    {
+     "t": "+100% crit damage."
+    },
+    {
+     "t": "+50% fire rate."
+    },
+    {
+     "t": "+50% fire rate. -80% damage for bullets and micro explosions."
+    },
+    {
+     "t": "Crits grant +0.5% all resistances for 5s."
+    },
+    {
+     "t": "Bullets and micro explosions convert to VOID.",
+     "conv": "VOID"
+    }
+   ]
+  },
+  "chakram": {
+   "b": {
+    "Charged Blades": {
+     "t": [
+      "Converts to lightning damage.",
+      "+20% lightning damage.",
+      "100% chance to trigger Chain Lightning on hit."
+     ],
+     "conv": "LIGHTNING"
+    },
+    "Curved Stalker": {
+     "t": [
+      "A curved chakram orbits from the left. +50% cooldown.",
+      "+30% speed. +25 crit strike chance.",
+      "A second curved chakram orbits from the right."
+     ]
+    },
+    "Phantom": {
+     "t": [
+      "Fires an additional chakram in the opposite direction.",
+      "Catching a chakram grants +30% ethereal damage for 5s.",
+      "Fire 2 additional phantom chakrams that auto-aim toward enemies."
+     ]
+    },
+    "Trap Master": {
+     "t": [
+      "Chakram transforms into a hovering trap (8s).",
+      "Trap applies DoT on hit.",
+      "-50% trap cooldown.",
+      "Trap explodes on impact, dealing AoE damage to nearby enemies.",
+      "A second trap is cast alongside the primary chakram."
+     ],
+     "dot": 1
+    },
+    "Void Chakram": {
+     "t": [
+      "Converts to void damage. -10% physical resistance.",
+      "+20% void damage."
+     ],
+     "conv": "VOID"
+    }
+   },
+   "s": [
+    {
+     "t": "+40% throw range, +50% critical strike damage."
+    },
+    {
+     "t": "-30% cooldown on catching a returning chakram."
+    }
+   ]
+  },
+  "chain_lightning": {
+   "b": {
+    "Conductor": {
+     "t": [
+      "+1 chain link and +25% range.",
+      "+25% chain-through damage.",
+      "+1 chain link and +25% chain-through damage."
+     ]
+    },
+    "Critical Surge": {
+     "t": [
+      "+10% critical strike chance and +15 critical strike damage.",
+      "Each enemy hit grants +1% critical strike chance and +2 critical strike damage for 2s.",
+      "Critical hits have a 35% chance to trigger an electric explosion."
+     ]
+    },
+    "Storm Relay": {
+     "t": [
+      "-20% cooldown, +25% range, +25% stun chance, and -20% damage.",
+      "Chain hits knock back enemies, +25% stun chance, and +0.5s stun duration.",
+      "If a cast hits 10 enemies, grant 20% elemental cooldown reduction for 3s. Also grants +25% stun chance and +1s stun duration."
+     ]
+    }
+   },
+   "s": [
+    {
+     "t": "+1 chain link."
+    },
+    {
+     "t": "Converts to fire damage with a blazing arc treatment.",
+     "conv": "FIRE"
+    },
+    {
+     "t": "Converts to void damage with a purple arc treatment.",
+     "conv": "VOID"
+    },
+    {
+     "t": "-20% cooldown."
+    },
+    {
+     "t": "Fire +1 additional initial lightning bolt."
+    }
+   ]
+  },
+  "kusarigama": {
+   "b": {
+    "Binding Chains": {
+     "t": [
+      "Throws +1 additional scythe.",
+      "+25% spread width.",
+      "Hits have a 25% chance to stun enemies for 1s."
+     ]
+    },
+    "Momentum Reaper": {
+     "t": [
+      "-20% chain length and -20% cooldown.",
+      "Killing 5 enemies with Kusarigama within 3s reduces its cooldown by 30% for 3s.",
+      "Enemy kills have a 10% chance to grant +8% critical strike chance for 5s, stacking up to 5 times. At max stacks, gain +100% critical strike chance for 3s."
+     ]
+    },
+    "Reaper's Edge": {
+     "t": [
+      "-30% chain reach and +20% critical strike chance.",
+      "Enemy kills trigger a +40% critical damage buff for 3s.",
+      "+20% spread width, +20% scythe size, and +15% heavy hit chance."
+     ]
+    }
+   },
+   "s": [
+    {
+     "t": "Converts to cold damage. Hits apply Chill to enemies.",
+     "conv": "COLD"
+    },
+    {
+     "t": "Throws +1 scythe."
+    },
+    {
+     "t": "Converts to lightning damage. -20% base damage, -20% cooldown, and hits have a 10% chance to release lightning.",
+     "conv": "LIGHTNING"
+    }
+   ]
+  },
+  "minigun": {
+   "b": {
+    "Accelerator": {
+     "t": [
+      "+50% fire rate.",
+      "+50% fire rate.",
+      "+50% fire rate."
+     ]
+    },
+    "Blaze": {
+     "t": [
+      "Converts to fire damage. Applies Burn for 5s.",
+      "Burned enemies spread fire to nearby foes.",
+      "Gain +20% movement speed for 2s when Minigun starts firing."
+     ],
+     "dot": 1,
+     "conv": "FIRE"
+    },
+    "Overdrive": {
+     "t": [
+      "+50% duration.",
+      "+40% rotation speed.",
+      "+50% duration."
+     ]
+    },
+    "Shatterbelt": {
+     "t": [
+      "Converts to explosive damage. Hits have a 35% chance to trigger unstable shell bursts.",
+      "Explosive shell bursts are larger and deal +20% damage.",
+      "Shell bursts have a 100% chance to trigger a heavier secondary detonation."
+     ],
+     "conv": "EXPLOSIVE"
+    },
+    "Suppressive Fire": {
+     "t": [
+      "Hits suppress enemies, reducing their physical resistance for 3s.",
+      "Suppressed enemies take more physical damage from all sources.",
+      "Hitting suppressed enemies can trigger a heavy physical burst."
+     ]
+    },
+    "Swarm": {
+     "t": [
+      "A second minigun fires from the opposite side.",
+      "+100% fire rate.",
+      "+32px knockback."
+     ]
+    }
+   },
+   "s": [
+    {
+     "t": "+50% duration."
+    },
+    {
+     "t": "+75% fire rate. -25% damage."
+    },
+    {
+     "t": "+50% knockback."
+    },
+    {
+     "t": "+60% rotation speed."
+    },
+    {
+     "t": "+50% knockback. -20% rotation speed."
+    }
+   ]
+  }
+ },
+ "hidden_why": {
+  "Trigger Ability Chance": "Raises how often triggered effects fire — it's what makes a low-rate proc worth carrying."
+ },
+ "no_proc": [
+  "t3 feet Foundation",
+  "t3 feet Lunar",
+  "t3 feet Virelda",
+  "t3 head Lunar",
+  "t3 head Neotilus",
+  "t3 head Virelda",
+  "t4 chest Lunar",
+  "t5 chest Necro",
+  "t5 feet Lunar",
+  "t5 feet Necro",
+  "t5 feet Neotilus",
+  "t5 head Necro",
+  "all rings",
+  "all belts"
+ ],
+ "ocr": {
+  "stat_aliases": {
+   "power": "power",
+   "precision": "precision",
+   "will": "will",
+   "ferocity": "ferocity",
+   "vitality": "vitality",
+   "focus": "focus",
+   "pow": "power",
+   "prec": "precision",
+   "fero": "ferocity",
+   "vit": "vitality",
+   "foc": "focus",
+   "physical power": "power_physical",
+   "fire power": "power_fire",
+   "cold power": "power_cold",
+   "void power": "power_void",
+   "explosive power": "power_explosive",
+   "healing power": "healing_power",
+   "shielding power": "shielding_power",
+   "lightning power": "power_lightning",
+   "ethereal power": "power_ethereal",
+   "stun resistance": "stun_resistance",
+   "physical resistance": "resistance_physical",
+   "freeze chance": "freeze_chance",
+   "trigger ability chance % hidden in game": "trigger_ability_chance",
+   "attack speed": "attack_speed",
+   "cooldown reduction": "cooldown_reduction",
+   "crit chance": "critical_strike_chance",
+   "crit damage": "critical_strike_damage",
+   "heavy hit chance": "heavy_hit_chance",
+   "heavy hit damage": "heavy_hit_damage",
+   "dot potency flat": "dot_potency",
+   "dot potency": "dot_potency",
+   "dot interval": "dot_interval",
+   "buff power": "buff_power",
+   "knockback": "knockback",
+   "aoe radius": "aoe_radius",
+   "duration": "status_duration",
+   "shots per tick": "shots_per_tick",
+   "extra projectiles": "projectile_count",
+   "catch radius": "catch_radius",
+   "link count flat": "link_count",
+   "link count": "link_count",
+   "physical dmg": "physical_damage",
+   "fire dmg": "fire_damage",
+   "cold dmg": "cold_damage",
+   "lightning dmg": "lightning_damage",
+   "void dmg": "void_damage",
+   "ethereal dmg": "ethereal_damage",
+   "explosive dmg": "explosive_damage",
+   "poison dmg": "poison_damage",
+   "max health": "max_health",
+   "health regen": "health_regen",
+   "max energy": "max_energy",
+   "speed": "movement_speed",
+   "dodge": "dodge_chance",
+   "defense": "damage_reduction",
+   "stun res": "stun_resistance",
+   "poison res": "poison_resistance",
+   "threat": "threat",
+   "crit dmg": "critical_strike_damage",
+   "csd": "critical_strike_damage",
+   "csc": "critical_strike_chance",
+   "critical strike damage": "critical_strike_damage",
+   "critical strike chance": "critical_strike_chance",
+   "hhc": "heavy_hit_chance",
+   "hhd": "heavy_hit_damage",
+   "pracision": "precision",
+   "pricision": "precision",
+   "ljill": "will",
+   "jill": "will",
+   "lil": "will",
+   "witality": "vitality",
+   "yitality": "vitality",
+   "qos radius": "aoe_radius",
+   "qos": "aoe_radius",
+   "our ation": "status_duration",
+   "ouration": "status_duration",
+   "atk speed": "attack_speed",
+   "as": "attack_speed",
+   "cdr": "cooldown_reduction",
+   "cooldown": "cooldown_reduction",
+   "cooldown raduction": "cooldown_reduction",
+   "raduction": "cooldown_reduction",
+   "healing pwr": "healing_power",
+   "haaling power": "healing_power",
+   "haaling": "healing_power",
+   "shield pwr": "shielding_power",
+   "health regeneration": "health_regen",
+   "hp regen": "health_regen",
+   "max hp": "max_health",
+   "hp": "max_health",
+   "aoe": "aoe_radius",
+   "oot potency": "dot_potency",
+   "oot": "dot_potency",
+   "physical damage": "physical_damage",
+   "void damage": "void_damage",
+   "fire damage": "fire_damage",
+   "cold damage": "cold_damage",
+   "lightning damage": "lightning_damage",
+   "poison damage": "poison_damage",
+   "explosive damage": "explosive_damage",
+   "ethereal damage": "ethereal_damage",
+   "dodge chance": "dodge_chance",
+   "defense rating": "damage_reduction",
+   "extra projectile": "projectile_count",
+   "additional projectile": "projectile_count",
+   "additional projectiles": "projectile_count",
+   "projectiles": "projectile_count",
+   "projectile": "projectile_count"
+  },
+  "roll_bounds": {
+   "will": {
+    "min": 2,
+    "max": 17,
+    "n": 16
+   },
+   "precision": {
+    "min": 7,
+    "max": 15,
+    "n": 9
+   },
+   "focus": {
+    "min": 2,
+    "max": 16,
+    "n": 12
+   },
+   "shielding_power": {
+    "min": 21,
+    "max": 28,
+    "n": 3
+   },
+   "ferocity": {
+    "min": 8,
+    "max": 16,
+    "n": 13
+   },
+   "dot_potency": {
+    "min": 22,
+    "max": 28,
+    "n": 2
+   },
+   "cooldown_reduction": {
+    "min": 1.25,
+    "max": 16,
+    "n": 6
+   },
+   "power": {
+    "min": 9,
+    "max": 17,
+    "n": 18
+   },
+   "max_health": {
+    "min": 27.5,
+    "max": 80,
+    "n": 4
+   },
+   "link_count_pct": {
+    "min": -100,
+    "max": -100,
+    "n": 1
+   },
+   "link_count": {
+    "min": 8,
+    "max": 8,
+    "n": 1
+   },
+   "attack_speed": {
+    "min": 2.65,
+    "max": 16,
+    "n": 11
+   },
+   "status_duration": {
+    "min": 16,
+    "max": 50,
+    "n": 4
+   },
+   "void_damage": {
+    "min": 20,
+    "max": 20,
+    "n": 1
+   },
+   "aoe_radius": {
+    "min": 3.5,
+    "max": 200,
+    "n": 3
+   },
+   "critical_strike_damage": {
+    "min": 12,
+    "max": 41,
+    "n": 7
+   },
+   "cold_damage": {
+    "min": 15,
+    "max": 15,
+    "n": 1
+   },
+   "vitality": {
+    "min": 14,
+    "max": 58,
+    "n": 21
+   },
+   "physical_damage": {
+    "min": 3,
+    "max": 24,
+    "n": 5
+   },
+   "heavy_hit_chance": {
+    "min": 3,
+    "max": 8,
+    "n": 3
+   },
+   "critical_strike_chance": {
+    "min": 2.65,
+    "max": 7.2,
+    "n": 4
+   },
+   "healing_power": {
+    "min": 10.5,
+    "max": 22,
+    "n": 2
+   },
+   "knockback": {
+    "min": 11,
+    "max": 22,
+    "n": 2
+   },
+   "shots_per_tick": {
+    "min": 100,
+    "max": 100,
+    "n": 1
+   },
+   "projectile_count": {
+    "min": 1,
+    "max": 1,
+    "n": 1
+   },
+   "dot_interval": {
+    "min": -50,
+    "max": -50,
+    "n": 1
+   },
+   "dodge_chance": {
+    "min": 10,
+    "max": 10,
+    "n": 1
+   },
+   "threat": {
+    "min": 1000,
+    "max": 1000,
+    "n": 1
+   },
+   "health_regen": {
+    "min": 6,
+    "max": 6,
+    "n": 1
+   }
+  },
+  "whitelist": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+%-.:'[] ",
+  "digit_whitelist": "0123456789+.%: "
+ },
+ "items": {
+  "accessory_t2_belt_001": {
+   "name": "Iron Brawler's Belt",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "max_health",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "power_physical": 10
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_beacon_001",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t2_belt_002": {
+   "name": "Frostweave Belt",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "status_duration",
+    "power_cold",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "power_cold": 10
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_beacon_001",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t2_belt_003": {
+   "name": "Sparkthread Belt",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "status_duration",
+    "power_lightning"
+   ],
+   "base_sec": {
+    "power_lightning": 10
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_beacon_001",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t2_belt_004": {
+   "name": "Cindercloth Belt",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "power_fire"
+   ],
+   "base_sec": {
+    "power_fire": 10
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_beacon_001",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t2_belt_005": {
+   "name": "Spiritweave Belt",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "status_duration",
+    "health_regen",
+    "power_ethereal",
+    "power_healing",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "power_ethereal": 10
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_beacon_001",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t2_belt_006": {
+   "name": "Voidtouched Belt",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "power_healing",
+    "power_void"
+   ],
+   "base_sec": {
+    "power_void": 10
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_beacon_001",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t2_neck_001": {
+   "name": "Smuggler's Locket",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 2,
+    "aoe_radius": 5
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "arenaT2MasterTable",
+    "chance": 0.000311
+   },
+   "src": "wiki"
+  },
+  "accessory_t3_belt_001": {
+   "name": "Warforged Girdle",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "max_health",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "power_physical": 15
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t3_belt_002": {
+   "name": "Glacial Girdle",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "status_duration",
+    "power_cold",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "power_cold": 15
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t3_belt_003": {
+   "name": "Stormforged Girdle",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "status_duration",
+    "power_lightning"
+   ],
+   "base_sec": {
+    "power_lightning": 15
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t3_belt_004": {
+   "name": "Embersteel Girdle",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "power_fire"
+   ],
+   "base_sec": {
+    "power_fire": 15
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t3_belt_005": {
+   "name": "Ethereal Girdle",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "status_duration",
+    "health_regen",
+    "power_ethereal",
+    "power_healing",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "power_ethereal": 15
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t3_belt_006": {
+   "name": "Abyssal Girdle",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "power_healing",
+    "power_void"
+   ],
+   "base_sec": {
+    "power_void": 15
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t3_ring_001": {
+   "name": "Ring of Avoidance",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dodge_chance",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 16,
+    "dodge_chance": 10,
+    "power_shielding": 24
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00125
+   },
+   "src": "wiki"
+  },
+  "accessory_t3_ring_002": {
+   "name": "Catalyst Ring",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 12,
+    "dot_potency": 24
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00125
+   },
+   "src": "wiki"
+  },
+  "accessory_t3_ring_003": {
+   "name": "Ring of Intimidation",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding",
+    "threat"
+   ],
+   "base_sec": {
+    "max_health": 44,
+    "health_regen": 6,
+    "threat": 1000
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00125
+   },
+   "src": "wiki"
+  },
+  "accessory_t3_ring_004": {
+   "name": "Double Tap Ring",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "attack_speed": 24,
+    "status_duration": 16
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00125
+   },
+   "src": "wiki"
+  },
+  "accessory_t3_ring_005": {
+   "name": "Pyrosphere Ring",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding",
+    "projectile_count"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 24,
+    "cooldown_reduction": 12,
+    "projectile_count": 1
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00125
+   },
+   "src": "wiki"
+  },
+  "accessory_t3_ring_006": {
+   "name": "Drone Base Count Ring",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding",
+    "projectile_count"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 16,
+    "status_duration": 16,
+    "projectile_count": 2
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00125
+   },
+   "src": "wiki"
+  },
+  "accessory_t3_ring_007": {
+   "name": "Kusarigama Ring",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "heavy_hit_chance": 8,
+    "power_physical": 24
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00125
+   },
+   "src": "wiki"
+  },
+  "accessory_t3_ring_008": {
+   "name": "Always Catch Ring",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_ethereal",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "attack_speed": 16,
+    "power_ethereal": 24
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00125
+   },
+   "src": "wiki"
+  },
+  "accessory_t4_belt_001": {
+   "name": "Titan's Cinch",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "max_health",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "power_physical": 20
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t4_belt_002": {
+   "name": "Permafrost Cinch",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "status_duration",
+    "power_cold",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "power_cold": 20
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t4_belt_003": {
+   "name": "Thunderlord's Cinch",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "status_duration",
+    "power_lightning"
+   ],
+   "base_sec": {
+    "power_lightning": 20
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t4_belt_004": {
+   "name": "Infernal Cinch",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "power_fire"
+   ],
+   "base_sec": {
+    "power_fire": 20
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t4_belt_005": {
+   "name": "Phantasmal Cinch",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "status_duration",
+    "health_regen",
+    "power_ethereal",
+    "power_healing",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "power_ethereal": 20
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t4_belt_006": {
+   "name": "Nihil Cinch",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "power_healing",
+    "power_void"
+   ],
+   "base_sec": {
+    "power_void": 20
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t5_belt_001": {
+   "name": "Emberline Belt",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration"
+   ],
+   "base_sec": {
+    "status_duration": 15,
+    "aoe_radius": 5.5,
+    "dot_potency": 15
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_enemy_kill",
+    "ability_id": "legendary_kill_fire_power_buff_4_ability",
+    "scope": "fire",
+    "chance": 100,
+    "desc": "Power buff to fire abilities",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT5ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t5_belt_002": {
+   "name": "Frostline Belt",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration"
+   ],
+   "base_sec": {
+    "status_duration": 15,
+    "aoe_radius": 5.5,
+    "dot_potency": 15
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_crit",
+    "ability_id": "legendary_cold_crit_power_buff_ability",
+    "scope": "cold",
+    "chance": 100,
+    "desc": "Power buff to cold abilities",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT5ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t5_belt_003": {
+   "name": "Stormline Belt",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration"
+   ],
+   "base_sec": {
+    "status_duration": 15,
+    "aoe_radius": 5.5,
+    "dot_potency": 15
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_crit",
+    "ability_id": "legendary_lightning_hit_power_buff_ability",
+    "scope": "lightning",
+    "chance": 100,
+    "desc": "+8% Lightning damage for 5s, stacking up to 10",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT5ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t5_belt_004": {
+   "name": "Ironline Belt",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "heavy_hit_chance": 5,
+    "knockback": 12,
+    "power_physical": 5
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_heavy_hit",
+    "ability_id": "legendary_heavy_hit_physical_power_buff_4_ability",
+    "scope": "physical",
+    "chance": 100,
+    "desc": "Power buff to physical abilities",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT5ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t5_belt_005": {
+   "name": "Blastline Belt",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration"
+   ],
+   "base_sec": {
+    "status_duration": 15,
+    "aoe_radius": 5.5,
+    "dot_potency": 15
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_heavy_hit",
+    "ability_id": "legendary_heavy_hit_explosive_power_buff_4_ability",
+    "scope": "explosive",
+    "chance": 100,
+    "desc": "Power buff to explosive abilities",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT5ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t5_belt_006": {
+   "name": "Voidline Belt",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "heavy_hit_chance",
+    "power_healing"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 2.25,
+    "aoe_radius": 6,
+    "dot_potency": 16.5
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_crit",
+    "ability_id": "legendary_void_crit_power_buff_ability",
+    "scope": "void",
+    "chance": 100,
+    "desc": "Power buff to void abilities",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT5ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t6_belt_001": {
+   "name": "Emberline Belt",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration"
+   ],
+   "base_sec": {
+    "status_duration": 16.5,
+    "aoe_radius": 6,
+    "dot_potency": 16.5
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_cast",
+    "ability_id": "legendary_elemental_cast_fire_buff_ability",
+    "scope": "elemental",
+    "chance": 100,
+    "desc": "Casting an Elemental ability buffs your fire power",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t6_belt_002": {
+   "name": "Frostline Belt",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration"
+   ],
+   "base_sec": {
+    "status_duration": 16.5,
+    "aoe_radius": 6,
+    "dot_potency": 16.5
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_enemy_hit",
+    "ability_id": "legendary_freeze_cold_buff_ability",
+    "scope": "chill",
+    "chance": 100,
+    "desc": "Chilling or freezing an enemy buffs your cold power",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t6_belt_003": {
+   "name": "Stormline Belt",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration"
+   ],
+   "base_sec": {
+    "status_duration": 16.5,
+    "aoe_radius": 6,
+    "dot_potency": 16.5
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_impact_end",
+    "ability_id": "legendary_lightning_hit_power_buff_ability",
+    "scope": "lightning",
+    "chance": 100,
+    "desc": "+8% Lightning damage for 5s, stacking up to 10",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t6_belt_004": {
+   "name": "Ironline Belt",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "heavy_hit_chance": 5.5,
+    "knockback": 13,
+    "power_physical": 5.5
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_crit",
+    "ability_id": "legendary_heavy_hit_physical_power_buff_ability",
+    "scope": "melee",
+    "chance": 100,
+    "desc": "Heavy hits and critical strikes boost your physical power for a short time",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t6_belt_005": {
+   "name": "Blastline Belt",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration"
+   ],
+   "base_sec": {
+    "status_duration": 16.5,
+    "aoe_radius": 6,
+    "dot_potency": 16.5
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_impact_end",
+    "ability_id": "legendary_explosion_5hit_explosive_buff_ability",
+    "scope": "explosion",
+    "chance": 100,
+    "desc": "Explosive power buff after 5 hits",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "accessory_t6_belt_006": {
+   "name": "Voidline Belt",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "heavy_hit_chance",
+    "power_healing"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 2.5,
+    "aoe_radius": 6.5,
+    "dot_potency": 18
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_cast",
+    "ability_id": "legendary_void_crit_power_buff_ability",
+    "scope": "blackholebomb",
+    "chance": 100,
+    "desc": "Power buff to void abilities",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.001667
+   },
+   "src": "wiki"
+  },
+  "armor_t1_chest_001": {
+   "name": "Desert Chest",
+   "level": 9,
+   "primaries": {
+    "power": 2,
+    "ferocity": 2,
+    "vitality": 5
+   },
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 14
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4
+   },
+   "rarities": [
+    1,
+    2
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_outskirts_001",
+    "chance": 0.00519
+   },
+   "src": "measured"
+  },
+  "armor_t1_chest_002": {
+   "name": null,
+   "level": 9,
+   "primaries": {
+    "will": 2,
+    "vitality": 5,
+    "focus": 2
+   },
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage"
+   ],
+   "base_sec": null,
+   "picks": null,
+   "rarities": [
+    1,
+    2
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_outskirts_001",
+    "chance": 0.00519
+   },
+   "src": "measured"
+  },
+  "armor_t1_chest_003": {
+   "name": "Vraldean San-Poncho",
+   "level": 9,
+   "primaries": {
+    "power": 2,
+    "vitality": 5,
+    "focus": 2
+   },
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "critical_strike_damage",
+    "heavy_hit_chance"
+   ],
+   "base_sec": null,
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4
+   },
+   "rarities": [
+    1,
+    2
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_beacon_001",
+    "chance": 0.003571
+   },
+   "src": "measured"
+  },
+  "armor_t1_feet_001": {
+   "name": "Soulsand Shoes",
+   "level": 9,
+   "primaries": {
+    "power": 2,
+    "ferocity": 2,
+    "vitality": 5
+   },
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 14
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4
+   },
+   "rarities": [
+    0,
+    1,
+    2
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_outskirts_001",
+    "chance": 0.00519
+   },
+   "src": "measured"
+  },
+  "armor_t1_feet_002": {
+   "name": null,
+   "level": 9,
+   "primaries": {
+    "will": 2,
+    "vitality": 5,
+    "focus": 2
+   },
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage"
+   ],
+   "base_sec": null,
+   "picks": null,
+   "rarities": [
+    0,
+    1,
+    2
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_outskirts_001",
+    "chance": 0.00519
+   },
+   "src": "measured"
+  },
+  "armor_t1_head_001": {
+   "name": "Desert Hood",
+   "level": 6,
+   "primaries": {
+    "power": 2,
+    "precision": 2,
+    "vitality": 2
+   },
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "critical_strike_damage"
+   ],
+   "base_sec": null,
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4
+   },
+   "rarities": [
+    0,
+    1,
+    2
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_outskirts_001",
+    "chance": 0.00519
+   },
+   "src": "measured"
+  },
+  "armor_t1_head_002": {
+   "name": "Desert Hair Wax",
+   "level": 6,
+   "primaries": {
+    "precision": 2,
+    "will": 2,
+    "vitality": 2
+   },
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "critical_strike_damage"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 14
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4
+   },
+   "rarities": [
+    0,
+    1,
+    2
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_outskirts_001",
+    "chance": 0.00519
+   },
+   "src": "measured"
+  },
+  "armor_t2_chest_001": {
+   "name": "Nanofibre Plated Jacket",
+   "level": 31,
+   "primaries": {
+    "power": 6,
+    "ferocity": 6,
+    "vitality": 19
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "heavy_hit_chance": 4,
+    "knockback": 16
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4,
+    "3": 5
+   },
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "arenaT2MasterTable",
+    "chance": 0.000311
+   },
+   "src": "wiki"
+  },
+  "armor_t2_chest_002": {
+   "name": "Nanofibre Sweater",
+   "level": 31,
+   "primaries": {
+    "focus": 6,
+    "vitality": 19,
+    "will": 6
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 4,
+    "critical_strike_damage": 16
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4,
+    "3": 5
+   },
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "arenaT2MasterTable",
+    "chance": 0.000311
+   },
+   "src": "wiki"
+  },
+  "armor_t2_chest_003": {
+   "name": "Nanofibre Gi",
+   "level": 31,
+   "primaries": {
+    "power": 6,
+    "ferocity": 6,
+    "vitality": 19
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "heavy_hit_chance": 4,
+    "knockback": 16
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4,
+    "3": 5
+   },
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "arenaT2MasterTable",
+    "chance": 0.000311
+   },
+   "src": "wiki"
+  },
+  "armor_t2_feet_001": {
+   "name": "Nanofibre Threaded Pants",
+   "level": 31,
+   "primaries": {
+    "power": 6,
+    "ferocity": 6,
+    "vitality": 19
+   },
+   "secondaries": [
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "heavy_hit_chance": 4,
+    "knockback": 16
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4,
+    "3": 5
+   },
+   "rarities": [
+    3
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "arenaT2MasterTable",
+    "chance": 0.000311
+   },
+   "src": "measured"
+  },
+  "armor_t2_feet_002": {
+   "name": "Nanofibre Cargos",
+   "level": 31,
+   "primaries": {
+    "focus": 8,
+    "vitality": 19,
+    "will": 4
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "power_healing",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "max_health": 45,
+    "health_regen": 0.9
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4,
+    "3": 5
+   },
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "arenaT2MasterTable",
+    "chance": 0.000311
+   },
+   "src": "wiki"
+  },
+  "armor_t2_feet_003": {
+   "name": "Nanofibre Treads",
+   "level": 31,
+   "primaries": {
+    "power": 3,
+    "precision": 9,
+    "vitality": 19
+   },
+   "secondaries": [
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "heavy_hit_chance": 4,
+    "power_physical": 4
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4,
+    "3": 5
+   },
+   "rarities": [
+    0,
+    1,
+    2
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "arenaT2MasterTable",
+    "chance": 0.000311
+   },
+   "src": "measured"
+  },
+  "armor_t2_head_001": {
+   "name": "Nanofibre Vizor",
+   "level": 20,
+   "primaries": {
+    "power": 4,
+    "precision": 6,
+    "vitality": 10
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_damage",
+    "max_health",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "attack_speed": 4,
+    "max_health": 45
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4,
+    "3": 5
+   },
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "arenaT2MasterTable",
+    "chance": 0.000311
+   },
+   "src": "wiki"
+  },
+  "armor_t2_head_002": {
+   "name": "Nanofibre Beanie",
+   "level": 20,
+   "primaries": {
+    "precision": 4,
+    "will": 6,
+    "vitality": 10
+   },
+   "secondaries": [
+    "aoe_radius",
+    "dot_potency"
+   ],
+   "base_sec": {
+    "dot_potency": 16,
+    "power_healing": 16
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4,
+    "3": 5
+   },
+   "rarities": [
+    2
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "arenaT2MasterTable",
+    "chance": 0.000311
+   },
+   "src": "measured"
+  },
+  "armor_t2_head_003": {
+   "name": "Nanofibre Lenses",
+   "level": 20,
+   "primaries": {
+    "power": 4,
+    "precision": 6,
+    "vitality": 10
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_damage",
+    "max_health",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "attack_speed": 4,
+    "max_health": 45
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4,
+    "3": 5
+   },
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "arenaT2MasterTable",
+    "chance": 0.000311
+   },
+   "src": "wiki"
+  },
+  "armor_t3_chest_foundation_001": {
+   "name": "Encoded Cuirass",
+   "level": 47,
+   "primaries": {
+    "will": 9,
+    "vitality": 29,
+    "focus": 9
+   },
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "power_healing",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "max_health": 55,
+    "power_healing": 22,
+    "power_shielding": 22
+   },
+   "picks": {
+    "2": 3,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "armor_t3_chest_lunar_001": {
+   "name": "ChronoTehc Padded Cloak",
+   "level": 47,
+   "primaries": {
+    "will": 9,
+    "vitality": 29,
+    "focus": 9
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "power_healing"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 22,
+    "dot_potency": 22,
+    "power_healing": 22
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3
+   },
+   "rarities": [
+    1,
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": "+10% Lightning Power",
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "armor_t3_chest_neotilus_001": {
+   "name": "Voltscale Chest",
+   "level": 47,
+   "primaries": {
+    "power": 9,
+    "ferocity": 9,
+    "vitality": 29
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_explosive",
+    "power_physical"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 5.5,
+    "critical_strike_damage": 22,
+    "knockback": 22
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3
+   },
+   "rarities": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": "+10% Explosive Power",
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "armor_t3_chest_virelda_001": {
+   "name": null,
+   "level": 47,
+   "primaries": {
+    "precision": 9,
+    "will": 9,
+    "vitality": 29
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": null,
+   "picks": null,
+   "rarities": [
+    1,
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "armor_t3_feet_foundation_001": {
+   "name": "Encoded Boots",
+   "level": 47,
+   "primaries": {
+    "will": 9,
+    "vitality": 29,
+    "focus": 9
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "status_duration",
+    "max_health",
+    "power_healing",
+    "power_shielding",
+    "resistance_physical"
+   ],
+   "base_sec": {
+    "max_health": 55,
+    "power_healing": 22,
+    "power_shielding": 22
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3
+   },
+   "rarities": [
+    1,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": "+10% Physical Resistance",
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "armor_t3_feet_lunar_001": {
+   "name": "ChronoTehc Boots",
+   "level": 47,
+   "primaries": {
+    "will": 9,
+    "vitality": 29,
+    "focus": 9
+   },
+   "secondaries": [
+    "cooldown_reduction",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "power_cold",
+    "power_healing"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 22,
+    "dot_potency": 22,
+    "power_healing": 22
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3
+   },
+   "rarities": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": "+10% Cold Power",
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "armor_t3_feet_neotilus_001": {
+   "name": "Voltscale Legguards",
+   "level": 47,
+   "primaries": {
+    "power": 9,
+    "ferocity": 9,
+    "vitality": 29
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "power_physical"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 5.5,
+    "critical_strike_damage": 22,
+    "knockback": 22
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "armor_t3_feet_virelda_001": {
+   "name": null,
+   "level": 47,
+   "primaries": {
+    "precision": 9,
+    "will": 9,
+    "vitality": 29
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": null,
+   "picks": null,
+   "rarities": [
+    1,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "armor_t3_head_foundation_001": {
+   "name": "Encoded Helm",
+   "level": 28,
+   "primaries": {
+    "precision": 7,
+    "will": 7,
+    "vitality": 14
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_damage",
+    "knockback",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "attack_speed": 5.5,
+    "knockback": 22,
+    "power_physical": 5.5
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3
+   },
+   "rarities": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": "+10% Shielding Power",
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "armor_t3_head_lunar_001": {
+   "name": "ChronoTehc Hood",
+   "level": 28,
+   "primaries": {
+    "power": 7,
+    "vitality": 14,
+    "focus": 7
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_damage",
+    "knockback",
+    "power_fire",
+    "power_physical"
+   ],
+   "base_sec": {
+    "attack_speed": 5.5,
+    "knockback": 22,
+    "power_physical": 5.5
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3
+   },
+   "rarities": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": "+10% Fire Power",
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "armor_t3_head_neotilus_001": {
+   "name": "Voltscale Visor",
+   "level": 28,
+   "primaries": {
+    "power": 7,
+    "precision": 7,
+    "vitality": 14
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_damage",
+    "status_duration",
+    "knockback",
+    "power_physical",
+    "power_void"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 22,
+    "attack_speed": 5.5,
+    "power_physical": 5.5
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3
+   },
+   "rarities": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": "+10% Void Power",
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "armor_t3_head_virelda_001": {
+   "name": null,
+   "level": 28,
+   "primaries": {
+    "power": 7,
+    "will": 7,
+    "vitality": 14
+   },
+   "secondaries": [
+    "attack_speed",
+    "max_health",
+    "health_regen",
+    "knockback",
+    "power_shielding"
+   ],
+   "base_sec": null,
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "armor_t4_chest_foundation_001": {
+   "name": "Obsidian Jacket",
+   "level": 64,
+   "primaries": {
+    "will": 12,
+    "vitality": 40,
+    "focus": 12
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "status_duration",
+    "max_health",
+    "power_healing",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 3.5,
+    "power_healing": 25,
+    "power_shielding": 25
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3
+   ],
+   "effect": {
+    "trigger": "on_enemy_hit",
+    "ability_id": "legendary_on_hit_1hp_heal",
+    "scope": null,
+    "chance": 1,
+    "desc": "Heal 1 HP",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Vital Spark",
+    "d": "Hits have a small chance to restore health."
+   },
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "armor_t4_chest_lunar_001": {
+   "name": "Dark Obsidian Chest",
+   "level": 64,
+   "primaries": {
+    "will": 12,
+    "vitality": 40,
+    "focus": 12
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "dot_potency",
+    "status_duration"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 3.5,
+    "dot_potency": 25,
+    "power_healing": 25
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "armor_t4_chest_neotilus_001": {
+   "name": "Obsidian Kimono",
+   "level": 64,
+   "primaries": {
+    "power": 12,
+    "ferocity": 12,
+    "vitality": 40
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 5.9,
+    "critical_strike_damage": 25,
+    "attack_speed": 5.9
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_crit",
+    "ability_id": "legendary_gun_crit_power_buff_ability",
+    "scope": "gun",
+    "chance": 100,
+    "desc": "Power buff to gun abilities",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Deadeye Momentum",
+    "d": "Critical strikes stack gun power for a short time."
+   },
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "armor_t4_chest_virelda_001": {
+   "name": "Midnight Kimono",
+   "level": 64,
+   "primaries": {
+    "precision": 12,
+    "will": 12,
+    "vitality": 40
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 5.9,
+    "critical_strike_damage": 25,
+    "attack_speed": 5.9
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_enemy_hit",
+    "ability_id": "sword_fire_burn_debuff",
+    "scope": "physical",
+    "chance": 100,
+    "desc": "Fire burn DEBUFF on the enemy",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Emberbrand",
+    "d": "Hits set enemies burning."
+   },
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "armor_t4_feet_foundation_001": {
+   "name": "Obsidian Cargos",
+   "level": 64,
+   "primaries": {
+    "will": 12,
+    "vitality": 40,
+    "focus": 12
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "status_duration",
+    "max_health",
+    "power_healing"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 3.5,
+    "power_healing": 25,
+    "power_shielding": 25
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3
+   ],
+   "effect": {
+    "trigger": "on_ally_hit",
+    "ability_id": "legendary_shield_power_buff_ability",
+    "scope": "fortify",
+    "chance": 100,
+    "desc": "Shielding an ally boosts your shielding power",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Guardian's Echo",
+    "d": "Shielding an ally boosts your shielding power."
+   },
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "armor_t4_feet_lunar_001": {
+   "name": "Dark Obsidian Legs",
+   "level": 64,
+   "primaries": {
+    "will": 12,
+    "vitality": 40,
+    "focus": 12
+   },
+   "secondaries": [
+    "aoe_radius",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "status_duration"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 3.5,
+    "dot_potency": 25,
+    "power_healing": 25
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3
+   },
+   "rarities": [
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": "+20% Burn Chance",
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "armor_t4_feet_neotilus_001": {
+   "name": "Obsidian Clogs",
+   "level": 64,
+   "primaries": {
+    "power": 12,
+    "ferocity": 12,
+    "vitality": 40
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 5.9,
+    "critical_strike_damage": 25,
+    "attack_speed": 5.9
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3
+   },
+   "rarities": [
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": "+100% Burn Chance",
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "armor_t4_feet_virelda_001": {
+   "name": "Midnight Legwraps",
+   "level": 64,
+   "primaries": {
+    "precision": 12,
+    "will": 12,
+    "vitality": 40
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 5.9,
+    "critical_strike_damage": 25,
+    "attack_speed": 5.9
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_enemy_hit",
+    "ability_id": "legendary_melee_chill_debuff",
+    "scope": "melee",
+    "chance": 100,
+    "desc": "Chill DEBUFF on the enemy",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Frostbite Edge",
+    "d": "Melee hits chill enemies, slowing them."
+   },
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "armor_t4_head_foundation_001": {
+   "name": "Obsidian Visor",
+   "level": 39,
+   "primaries": {
+    "power": 9,
+    "precision": 10,
+    "vitality": 20
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_damage",
+    "status_duration",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "attack_speed": 5.9,
+    "status_duration": 25,
+    "power_physical": 7.4
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_heavy_hit",
+    "ability_id": "legendary_heavy_hit_knockback_buff_ability",
+    "scope": null,
+    "chance": 100,
+    "desc": "Knockback buff",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Seismic Force",
+    "d": "Heavy hits boost your knockback for a short time."
+   },
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "armor_t4_head_lunar_001": {
+   "name": "Dark Obsidian Helm",
+   "level": 39,
+   "primaries": {
+    "power": 10,
+    "precision": 9,
+    "vitality": 20
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_damage",
+    "status_duration",
+    "freeze_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "attack_speed": 5.9,
+    "status_duration": 25,
+    "power_physical": 7.4
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": "can roll +20% Freeze Chance, which the tooltip never prints",
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "armor_t4_head_neotilus_001": {
+   "name": "Yokunized Eyepatch",
+   "level": 39,
+   "primaries": {
+    "power": 10,
+    "precision": 9,
+    "vitality": 20
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_damage",
+    "status_duration",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "attack_speed": 5.9,
+    "status_duration": 25,
+    "power_physical": 7.4
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    1,
+    2,
+    3
+   ],
+   "effect": {
+    "trigger": "on_impact_end",
+    "ability_id": "legendary_lightning_hit_power_buff_ability",
+    "scope": "lightning",
+    "chance": 100,
+    "desc": "+8% Lightning damage for 5s, stacking up to 10",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Conductor",
+    "d": "Hits boost your lightning power for a short time."
+   },
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "armor_t4_head_virelda_001": {
+   "name": "Midnight Hair",
+   "level": 39,
+   "primaries": {
+    "power": 10,
+    "precision": 9,
+    "vitality": 20
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_damage",
+    "status_duration",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "attack_speed": 5.9,
+    "status_duration": 25,
+    "power_physical": 7.4
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_crit",
+    "ability_id": "legendary_crit_explosion_radius_buff_ability",
+    "scope": null,
+    "chance": 100,
+    "desc": "Explosion radius buff",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Blast Bloom",
+    "d": "Critical strikes widen your explosion radius for a short time."
+   },
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "armor_t5_chest_foundation_001": {
+   "name": "Foundation Bulwark Chestguard",
+   "level": 83,
+   "primaries": {
+    "power": 15,
+    "will": 15,
+    "vitality": 53
+   },
+   "secondaries": [
+    "critical_strike_chance",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 7,
+    "attack_speed": 8,
+    "heavy_hit_chance": 10
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_enemy_kill",
+    "ability_id": "legendary_kill_cold_power_buff_ability",
+    "scope": "cold",
+    "chance": 100,
+    "desc": "Power buff to cold abilities",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Winter's Harvest",
+    "d": "Kills boost your cold power for a short time."
+   },
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.000694
+   },
+   "src": "measured"
+  },
+  "armor_t5_chest_lunar_001": {
+   "name": "Lunar Conduit Robe",
+   "level": 83,
+   "primaries": {
+    "will": 15,
+    "vitality": 53,
+    "focus": 15
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "power_healing"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 4.5,
+    "aoe_radius": 12,
+    "dot_potency": 33
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_enemy_hit",
+    "ability_id": "legendary_lightning_hit_power_buff_ability",
+    "scope": "chain_lightning",
+    "chance": 100,
+    "desc": "+8% Lightning damage for 5s, stacking up to 10",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Conductor",
+    "d": "Hits boost your lightning power for a short time."
+   },
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.000694
+   },
+   "src": "measured"
+  },
+  "armor_t5_chest_necro_001": {
+   "name": "Necrotic Warrior Plate",
+   "level": 91,
+   "primaries": {
+    "power": 17,
+    "ferocity": 16,
+    "vitality": 58
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_damage",
+    "status_duration",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": null,
+   "picks": null,
+   "rarities": [
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.002778
+   },
+   "src": "measured"
+  },
+  "armor_t5_chest_neotilus_001": {
+   "name": "Neotilus Trailseeker Coat",
+   "level": 83,
+   "primaries": {
+    "power": 15,
+    "precision": 15,
+    "vitality": 53
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "status_duration",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "attack_speed": 8,
+    "heavy_hit_chance": 10,
+    "status_duration": 30
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_crit",
+    "ability_id": "legendary_explosive_crit_drone_buff_ability",
+    "scope": "explosive",
+    "chance": 10,
+    "desc": "Drone buff",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Drone Overdrive",
+    "d": "Critical strikes have a chance to overcharge your drone with explosive power."
+   },
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.000694
+   },
+   "src": "measured"
+  },
+  "armor_t5_chest_virelda_001": {
+   "name": "Virelda Warcrest Cuirass",
+   "level": 83,
+   "primaries": {
+    "power": 15,
+    "ferocity": 15,
+    "vitality": 53
+   },
+   "secondaries": [
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "heavy_hit_chance": 10,
+    "knockback": 24,
+    "power_physical": 10
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_crit",
+    "ability_id": "legendary_heavy_hit_physical_power_buff_ability",
+    "scope": "melee",
+    "chance": 100,
+    "desc": "Heavy hits and critical strikes boost your physical power for a short time",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Crushing Momentum",
+    "d": "Heavy hits and critical strikes boost your physical power for a short time."
+   },
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.000694
+   },
+   "src": "wiki"
+  },
+  "armor_t5_feet_foundation_001": {
+   "name": "Foundation Bulwark Greaves",
+   "level": 83,
+   "primaries": {
+    "power": 15,
+    "will": 15,
+    "vitality": 53
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "heavy_hit_chance",
+    "knockback"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 7,
+    "attack_speed": 8,
+    "heavy_hit_chance": 10
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_enemy_hit",
+    "ability_id": "legendary_on_hit_1hp_heal",
+    "scope": null,
+    "chance": 1,
+    "desc": "Heal 1 HP",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Vital Spark",
+    "d": "Hits have a small chance to restore health."
+   },
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.000694
+   },
+   "src": "measured"
+  },
+  "armor_t5_feet_lunar_001": {
+   "name": "Lunar Conduit Treads",
+   "level": 83,
+   "primaries": {
+    "will": 15,
+    "vitality": 53,
+    "focus": 15
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 4.5,
+    "aoe_radius": 12,
+    "dot_potency": 33
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.000694
+   },
+   "src": "measured"
+  },
+  "armor_t5_feet_necro_001": {
+   "name": "Necrotic Warrior Boots",
+   "level": 91,
+   "primaries": {
+    "power": 17,
+    "ferocity": 16,
+    "vitality": 58
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_damage",
+    "status_duration",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": null,
+   "picks": null,
+   "rarities": [
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.002778
+   },
+   "src": "measured"
+  },
+  "armor_t5_feet_neotilus_001": {
+   "name": "Neotilus Trailseeker Boots",
+   "level": 83,
+   "primaries": {
+    "power": 15,
+    "precision": 15,
+    "vitality": 53
+   },
+   "secondaries": [
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical",
+    "projectile_count"
+   ],
+   "base_sec": {
+    "attack_speed": 8,
+    "heavy_hit_chance": 10,
+    "status_duration": 30
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": "+1 Extra Projectiles",
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.000694
+   },
+   "src": "measured"
+  },
+  "armor_t5_feet_virelda_001": {
+   "name": "Virelda Warcrest Greaves",
+   "level": 83,
+   "primaries": {
+    "power": 15,
+    "ferocity": 15,
+    "vitality": 53
+   },
+   "secondaries": [
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "heavy_hit_chance": 10,
+    "knockback": 24,
+    "power_physical": 10
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    4
+   ],
+   "effect": {
+    "trigger": "on_heavy_hit",
+    "ability_id": "legendary_heavy_hit_cdr_buff_ability",
+    "scope": null,
+    "chance": 100,
+    "desc": "Cooldown reduction buff",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Momentum Engine",
+    "d": "Heavy hits speed up your cooldowns for a short time."
+   },
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.000694
+   },
+   "src": "measured"
+  },
+  "armor_t5_head_foundation_001": {
+   "name": "Foundation Bulwark Helm",
+   "level": 50,
+   "primaries": {
+    "power": 12,
+    "will": 12,
+    "vitality": 26
+   },
+   "secondaries": [
+    "attack_speed",
+    "max_health",
+    "health_regen",
+    "knockback",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "max_health": 70,
+    "health_regen": 1.4,
+    "power_shielding": 24
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_heavy_hit",
+    "ability_id": "legendary_heavy_hit_knockback_buff_ability",
+    "scope": null,
+    "chance": 100,
+    "desc": "Knockback buff",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Seismic Force",
+    "d": "Heavy hits boost your knockback for a short time."
+   },
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.000694
+   },
+   "src": "measured"
+  },
+  "armor_t5_head_lunar_001": {
+   "name": "Lunar Conduit Crown",
+   "level": 50,
+   "primaries": {
+    "will": 12,
+    "vitality": 26,
+    "focus": 12
+   },
+   "secondaries": [
+    "aoe_radius",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "power_healing"
+   ],
+   "base_sec": {
+    "status_duration": 24,
+    "aoe_radius": 9,
+    "power_healing": 24
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_heavy_hit",
+    "ability_id": "firenova",
+    "scope": "pyrosphere",
+    "chance": 100,
+    "desc": "Fire nova",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Flame Nova",
+    "d": "Heavy hits erupt in a nova of fire around the target."
+   },
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.000694
+   },
+   "src": "measured"
+  },
+  "armor_t5_head_necro_001": {
+   "name": "Necrotic Warrior Crown",
+   "level": 54,
+   "primaries": {
+    "power": 13,
+    "ferocity": 13,
+    "vitality": 28
+   },
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "critical_strike_damage",
+    "status_duration",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": null,
+   "picks": null,
+   "rarities": [
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.002778
+   },
+   "src": "measured"
+  },
+  "armor_t5_head_neotilus_001": {
+   "name": "Neotilus Trailseeker Visor",
+   "level": 50,
+   "primaries": {
+    "power": 12,
+    "precision": 12,
+    "vitality": 26
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_damage",
+    "status_duration",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "knockback": 24,
+    "status_duration": 24,
+    "power_physical": 9
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_enemy_kill",
+    "ability_id": "legendary_mini_minigun",
+    "scope": "gun",
+    "chance": 5,
+    "desc": "Spawns a mini minigun",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Sentry Salvo",
+    "d": "Kills deploy a miniature minigun that fires at nearby enemies."
+   },
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.000694
+   },
+   "src": "measured"
+  },
+  "armor_t5_head_virelda_001": {
+   "name": "Virelda Warcrest Helm",
+   "level": 50,
+   "primaries": {
+    "power": 12,
+    "ferocity": 12,
+    "vitality": 26
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_damage",
+    "max_health",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 30,
+    "attack_speed": 8,
+    "knockback": 24
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_enemy_hit",
+    "ability_id": "sword_fire_burn_debuff",
+    "scope": "physical",
+    "chance": 100,
+    "desc": "Fire burn DEBUFF on the enemy",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Emberbrand",
+    "d": "Hits set enemies burning."
+   },
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.000694
+   },
+   "src": "measured"
+  },
+  "armor_t6_chest_foundation_001": {
+   "name": "Foundation Bulwark Chestguard",
+   "level": 91,
+   "primaries": {
+    "power": 17,
+    "vitality": 58,
+    "will": 16
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 7.7,
+    "attack_speed": 8.8,
+    "heavy_hit_chance": 11
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_cast",
+    "ability_id": "legendary_fortify_physical_threat_buff_ability",
+    "scope": "fortify",
+    "chance": 100,
+    "desc": "Fortifying grants physical power and draws enemy threat",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Challenger's Aegis",
+    "d": "Fortifying grants physical power and draws enemy threat."
+   },
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.000691
+   },
+   "src": "wiki"
+  },
+  "armor_t6_chest_lunar_001": {
+   "name": "Lunar Conduit Robe",
+   "level": 91,
+   "primaries": {
+    "focus": 16,
+    "vitality": 58,
+    "will": 17
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "heavy_hit_chance",
+    "power_healing"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 5,
+    "aoe_radius": 13,
+    "dot_potency": 36
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_heavy_hit",
+    "ability_id": "firenova",
+    "scope": "pyrosphere",
+    "chance": 100,
+    "desc": "Fire nova",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Flame Nova",
+    "d": "Heavy hits erupt in a nova of fire around the target."
+   },
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.000691
+   },
+   "src": "wiki"
+  },
+  "armor_t6_chest_neotilus_001": {
+   "name": "Neotilus Trailseeker Coat",
+   "level": 91,
+   "primaries": {
+    "power": 17,
+    "precision": 16,
+    "vitality": 58
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "status_duration",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "attack_speed": 8.8,
+    "heavy_hit_chance": 11,
+    "status_duration": 33
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_crit",
+    "ability_id": "legendary_explosive_crit_drone_buff_ability",
+    "scope": "explosive",
+    "chance": 10,
+    "desc": "Drone buff",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Drone Overdrive",
+    "d": "Critical strikes have a chance to overcharge your drone with explosive power."
+   },
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.000691
+   },
+   "src": "wiki"
+  },
+  "armor_t6_chest_virelda_001": {
+   "name": "Virelda Warcrest Cuirass",
+   "level": 91,
+   "primaries": {
+    "power": 17,
+    "ferocity": 16,
+    "vitality": 58
+   },
+   "secondaries": [
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "heavy_hit_chance": 11,
+    "knockback": 26,
+    "power_physical": 11
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_impact_end",
+    "ability_id": "legendary_kusarigama_10hit_spawn_chakram",
+    "scope": "kusarigama",
+    "chance": 100,
+    "desc": "Sustained hits launch a spinning chakram at your target",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Chakram Cascade",
+    "d": "Sustained hits launch a spinning chakram at your target."
+   },
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.000691
+   },
+   "src": "wiki"
+  },
+  "armor_t6_feet_foundation_001": {
+   "name": "Foundation Bulwark Greaves",
+   "level": 91,
+   "primaries": {
+    "power": 17,
+    "vitality": 58,
+    "will": 16
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 7.7,
+    "attack_speed": 8.8,
+    "heavy_hit_chance": 11
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_crit",
+    "ability_id": "legendary_melee_crit_threat_buff_ability",
+    "scope": "melee",
+    "chance": 100,
+    "desc": "Melee critical strikes generate extra threat",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Provoker's Edge",
+    "d": "Melee critical strikes generate extra threat."
+   },
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.000691
+   },
+   "src": "wiki"
+  },
+  "armor_t6_feet_lunar_001": {
+   "name": "Lunar Conduit Treads",
+   "level": 91,
+   "primaries": {
+    "focus": 16,
+    "vitality": 58,
+    "will": 17
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "heavy_hit_chance",
+    "power_healing"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 5,
+    "aoe_radius": 13,
+    "dot_potency": 36
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_impact_end",
+    "ability_id": "legendary_bomb_5hit_shockwave",
+    "scope": "bomb_explosion",
+    "chance": 100,
+    "desc": "Shockwave after 5 hits",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Aftershock",
+    "d": "Repeated impacts release a bomb shockwave around you."
+   },
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.000691
+   },
+   "src": "wiki"
+  },
+  "armor_t6_feet_neotilus_001": {
+   "name": "Neotilus Trailseeker Boots",
+   "level": 91,
+   "primaries": {
+    "power": 17,
+    "precision": 16,
+    "vitality": 58
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "status_duration",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "attack_speed": 8.8,
+    "heavy_hit_chance": 11,
+    "status_duration": 33
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_crit",
+    "ability_id": "legendary_crit_explosion_radius_buff_ability",
+    "scope": null,
+    "chance": 100,
+    "desc": "Explosion radius buff",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Blast Bloom",
+    "d": "Critical strikes widen your explosion radius for a short time."
+   },
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.000691
+   },
+   "src": "wiki"
+  },
+  "armor_t6_feet_virelda_001": {
+   "name": "Virelda Warcrest Greaves",
+   "level": 91,
+   "primaries": {
+    "power": 17,
+    "ferocity": 16,
+    "vitality": 58
+   },
+   "secondaries": [
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "heavy_hit_chance": 11,
+    "knockback": 26,
+    "power_physical": 11
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_heavy_hit",
+    "ability_id": "legendary_heavy_hit_physical_power_buff_ability",
+    "scope": "physical",
+    "chance": 100,
+    "desc": "Heavy hits and critical strikes boost your physical power for a short time",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Crushing Momentum",
+    "d": "Heavy hits and critical strikes boost your physical power for a short time."
+   },
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.000691
+   },
+   "src": "wiki"
+  },
+  "armor_t6_head_foundation_001": {
+   "name": "Foundation Bulwark Helm",
+   "level": 54,
+   "primaries": {
+    "power": 13,
+    "vitality": 28,
+    "will": 13
+   },
+   "secondaries": [
+    "attack_speed",
+    "max_health",
+    "health_regen",
+    "knockback",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "max_health": 75,
+    "health_regen": 1.5,
+    "power_shielding": 26
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_heavy_hit",
+    "ability_id": "legendary_heavy_hit_knockback_buff_ability",
+    "scope": null,
+    "chance": 100,
+    "desc": "Knockback buff",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Seismic Force",
+    "d": "Heavy hits boost your knockback for a short time."
+   },
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.000691
+   },
+   "src": "wiki"
+  },
+  "armor_t6_head_lunar_001": {
+   "name": "Lunar Conduit Crown",
+   "level": 54,
+   "primaries": {
+    "focus": 13,
+    "vitality": 28,
+    "will": 13
+   },
+   "secondaries": [
+    "aoe_radius",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "power_healing"
+   ],
+   "base_sec": {
+    "status_duration": 26,
+    "aoe_radius": 9,
+    "power_healing": 26
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.000691
+   },
+   "src": "wiki"
+  },
+  "armor_t6_head_neotilus_001": {
+   "name": "Neotilus Trailseeker Visor",
+   "level": 54,
+   "primaries": {
+    "power": 13,
+    "precision": 13,
+    "vitality": 28
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_damage",
+    "status_duration",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "knockback": 26,
+    "status_duration": 26,
+    "power_physical": 10
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_enemy_kill",
+    "ability_id": "legendary_mini_minigun",
+    "scope": "gun",
+    "chance": 5,
+    "desc": "Spawns a mini minigun",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Sentry Salvo",
+    "d": "Kills deploy a miniature minigun that fires at nearby enemies."
+   },
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.000691
+   },
+   "src": "wiki"
+  },
+  "armor_t6_head_virelda_001": {
+   "name": "Virelda Warcrest Helm",
+   "level": 54,
+   "primaries": {
+    "power": 13,
+    "ferocity": 13,
+    "vitality": 28
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_damage",
+    "max_health",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 33,
+    "attack_speed": 8.8,
+    "knockback": 26
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_enemy_hit",
+    "ability_id": "sword_fire_burn_debuff",
+    "scope": "physical",
+    "chance": 100,
+    "desc": "Fire burn DEBUFF on the enemy",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Emberbrand",
+    "d": "Hits set enemies burning."
+   },
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.000691
+   },
+   "src": "wiki"
+  },
+  "weapon_t1_greatsword_001": {
+   "name": "Desert Spine",
+   "level": 6,
+   "primaries": {
+    "power": 2,
+    "precision": 2,
+    "ferocity": 2
+   },
+   "secondaries": [
+    "critical_strike_chance",
+    "critical_strike_damage"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 13
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4
+   },
+   "rarities": [
+    2
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_outskirts_001",
+    "chance": 0.00519
+   },
+   "src": "measured"
+  },
+  "weapon_t1_greatsword_002": {
+   "name": "Basic Claymore",
+   "level": 6,
+   "primaries": {
+    "power": 2,
+    "will": 2,
+    "ferocity": 2
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_damage",
+    "heavy_hit_chance"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 13
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4
+   },
+   "rarities": [
+    2
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_outskirts_001",
+    "chance": 0.00519
+   },
+   "src": "measured"
+  },
+  "weapon_t1_heavy_001": {
+   "name": "Dune Hammer",
+   "level": 6,
+   "primaries": {
+    "power": 2,
+    "will": 2,
+    "focus": 2
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 13
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4
+   },
+   "rarities": [
+    2
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_outskirts_001",
+    "chance": 0.00519
+   },
+   "src": "measured"
+  },
+  "weapon_t1_heavy_002": {
+   "name": "Basic Hammer",
+   "level": 6,
+   "primaries": {
+    "power": 2,
+    "precision": 2,
+    "focus": 2
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 13
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4
+   },
+   "rarities": [
+    1,
+    2
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_outskirts_001",
+    "chance": 0.00519
+   },
+   "src": "measured"
+  },
+  "weapon_t1_staff_001": {
+   "name": "Sandstorm Staff",
+   "level": 6,
+   "primaries": {
+    "will": 2,
+    "ferocity": 2,
+    "focus": 2
+   },
+   "secondaries": [
+    "aoe_radius",
+    "critical_strike_damage"
+   ],
+   "base_sec": {
+    "aoe_radius": 3
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4
+   },
+   "rarities": [
+    1,
+    2
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_outskirts_001",
+    "chance": 0.00519
+   },
+   "src": "measured"
+  },
+  "weapon_t1_sword_001": {
+   "name": "Copper Katana",
+   "level": 6,
+   "primaries": {
+    "power": 2,
+    "precision": 2,
+    "will": 2
+   },
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "critical_strike_damage"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 5
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4
+   },
+   "rarities": [
+    1,
+    2
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_outskirts_001",
+    "chance": 0.00519
+   },
+   "src": "measured"
+  },
+  "weapon_t1_sword_002": {
+   "name": "Iron Cutlass",
+   "level": 6,
+   "primaries": {
+    "power": 2,
+    "ferocity": 2,
+    "focus": 2
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 5
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4
+   },
+   "rarities": [
+    2
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "table_dungeon_chest_virelda_t1_outskirts_001",
+    "chance": 0.00519
+   },
+   "src": "measured"
+  },
+  "weapon_t2_greatsword_001": {
+   "name": "Thorncore Greatsword",
+   "level": 14,
+   "primaries": {
+    "power": 10,
+    "ferocity": 4
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 20,
+    "power_physical": 8
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4,
+    "3": 5
+   },
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "arenaT2MasterTable",
+    "chance": 0.000311
+   },
+   "src": "wiki"
+  },
+  "weapon_t2_heavy_001": {
+   "name": "Thorncore Axe",
+   "level": 14,
+   "primaries": {
+    "power": 4,
+    "ferocity": 10
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_damage",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 20,
+    "power_physical": 8
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4,
+    "3": 5
+   },
+   "rarities": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "arenaT2MasterTable",
+    "chance": 0.000311
+   },
+   "src": "wiki"
+  },
+  "weapon_t2_staff_001": {
+   "name": "Thorncore Staff",
+   "level": 14,
+   "primaries": {
+    "precision": 4,
+    "will": 6,
+    "focus": 4
+   },
+   "secondaries": [
+    "aoe_radius"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 20,
+    "aoe_radius": 8
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4,
+    "3": 5
+   },
+   "rarities": [
+    1
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "arenaT2MasterTable",
+    "chance": 0.000311
+   },
+   "src": "measured"
+  },
+  "weapon_t2_sword_001": {
+   "name": "Thorncore Cleaver",
+   "level": 14,
+   "primaries": {
+    "power": 6,
+    "precision": 4,
+    "will": 4
+   },
+   "secondaries": [
+    "heavy_hit_chance",
+    "power_physical"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 8,
+    "attack_speed": 8
+   },
+   "picks": {
+    "0": 2,
+    "1": 3,
+    "2": 4,
+    "3": 5
+   },
+   "rarities": [
+    2
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "arenaT2MasterTable",
+    "chance": 0.000311
+   },
+   "src": "measured"
+  },
+  "weapon_t3_greatsword_neotilus_001": {
+   "name": "Voltscale Broadsword",
+   "level": 22,
+   "primaries": {
+    "power": 7,
+    "precision": 8,
+    "ferocity": 7
+   },
+   "secondaries": [
+    "critical_strike_chance",
+    "status_duration",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "heavy_hit_chance": 14,
+    "power_physical": 14
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3
+   ],
+   "effect": {
+    "trigger": "on_heavy_hit",
+    "ability_id": "legendary_heavy_hit_physical_power_buff_ability",
+    "scope": "physical",
+    "chance": 100,
+    "desc": "Heavy hits and critical strikes boost your physical power for a short time",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Crushing Momentum",
+    "d": "Heavy hits and critical strikes boost your physical power for a short time."
+   },
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "weapon_t3_greatsword_virelda_001": {
+   "name": "Voltspore Greatsword",
+   "level": 22,
+   "primaries": {
+    "power": 7,
+    "will": 8,
+    "ferocity": 7
+   },
+   "secondaries": [
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 24,
+    "heavy_hit_chance": 13
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    1,
+    2
+   ],
+   "effect": {
+    "trigger": "on_crit",
+    "ability_id": "legendary_heavy_hit_physical_power_buff_ability",
+    "scope": "melee",
+    "chance": 100,
+    "desc": "Heavy hits and critical strikes boost your physical power for a short time",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Crushing Momentum",
+    "d": "Heavy hits and critical strikes boost your physical power for a short time."
+   },
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "weapon_t3_heavy_lunar_001": {
+   "name": "Voltlite Axe",
+   "level": 22,
+   "primaries": {
+    "power": 7,
+    "will": 8,
+    "focus": 7
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 25,
+    "power_physical": 15
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_heavy_hit",
+    "ability_id": "legendary_heavy_hit_explosive_power_buff_ability",
+    "scope": "explosive",
+    "chance": 100,
+    "desc": "Power buff to explosive abilities",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Powder Keg",
+    "d": "Heavy hits boost your explosive power for a short time."
+   },
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "weapon_t3_heavy_neotilus_001": {
+   "name": "Voltscale Axe",
+   "level": 22,
+   "primaries": {
+    "power": 7,
+    "precision": 8,
+    "focus": 7
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_damage",
+    "power_physical"
+   ],
+   "base_sec": {
+    "heavy_hit_chance": 14,
+    "power_physical": 14
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3
+   ],
+   "effect": {
+    "trigger": "on_heavy_hit",
+    "ability_id": "legendary_heavy_hit_knockback_buff_ability",
+    "scope": null,
+    "chance": 100,
+    "desc": "Knockback buff",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Seismic Force",
+    "d": "Heavy hits boost your knockback for a short time."
+   },
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "weapon_t3_staff_foundation_001": {
+   "name": "Encoded Staff",
+   "level": 22,
+   "primaries": {
+    "precision": 8,
+    "will": 7,
+    "focus": 7
+   },
+   "secondaries": [
+    "aoe_radius",
+    "status_duration",
+    "max_health",
+    "power_healing",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "power_healing": 22,
+    "power_shielding": 22
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_crit",
+    "ability_id": "legendary_void_crit_power_buff_ability",
+    "scope": "void",
+    "chance": 100,
+    "desc": "Power buff to void abilities",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Void Resonance",
+    "d": "Critical strikes boost your void power for a short time."
+   },
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "weapon_t3_staff_lunar_001": {
+   "name": "Voltlite Staff",
+   "level": 22,
+   "primaries": {
+    "will": 7,
+    "ferocity": 8,
+    "focus": 7
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "power_healing"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 3,
+    "dot_potency": 22
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_enemy_kill",
+    "ability_id": "legendary_kill_fire_power_buff_ability",
+    "scope": "fire",
+    "chance": 100,
+    "desc": "Power buff to fire abilities",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Kindled Fury",
+    "d": "Kills boost your fire power for a short time."
+   },
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "weapon_t3_sword_foundation_001": {
+   "name": "Encoded Cleaver",
+   "level": 22,
+   "primaries": {
+    "power": 7,
+    "precision": 8,
+    "will": 7
+   },
+   "secondaries": [
+    "attack_speed",
+    "max_health",
+    "health_regen",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 10,
+    "attack_speed": 10
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3
+   ],
+   "effect": {
+    "trigger": "on_crit",
+    "ability_id": "legendary_lightning_hit_power_buff_ability",
+    "scope": "lightning",
+    "chance": 100,
+    "desc": "+8% Lightning damage for 5s, stacking up to 10",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Conductor",
+    "d": "Hits boost your lightning power for a short time."
+   },
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "weapon_t3_sword_virelda_001": {
+   "name": "Voltspore Cleaver",
+   "level": 22,
+   "primaries": {
+    "power": 7,
+    "ferocity": 8,
+    "focus": 7
+   },
+   "secondaries": [
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "knockback"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 25,
+    "attack_speed": 9
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_enemy_kill",
+    "ability_id": "legendary_kill_cold_power_buff_ability",
+    "scope": "cold",
+    "chance": 100,
+    "desc": "Power buff to cold abilities",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Winter's Harvest",
+    "d": "Kills boost your cold power for a short time."
+   },
+   "drop": {
+    "table": "everduneBeaconT3ChestMasterTable",
+    "chance": 0.00034
+   },
+   "src": "measured"
+  },
+  "weapon_t4_greatsword_neotilus_001": {
+   "name": "Tritanium Greatsword",
+   "level": 29,
+   "primaries": {
+    "power": 10,
+    "precision": 10,
+    "ferocity": 9
+   },
+   "secondaries": [
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "knockback"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 31,
+    "power_physical": 15
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    3
+   ],
+   "effect": {
+    "trigger": "on_crit",
+    "ability_id": "legendary_melee_crit_threat_buff_ability",
+    "scope": "melee",
+    "chance": 100,
+    "desc": "Melee critical strikes generate extra threat",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Provoker's Edge",
+    "d": "Melee critical strikes generate extra threat."
+   },
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "weapon_t4_greatsword_virelda_001": {
+   "name": "Redeemed Yoku Sword",
+   "level": 29,
+   "primaries": {
+    "power": 10,
+    "will": 10,
+    "ferocity": 9
+   },
+   "secondaries": [
+    "heavy_hit_chance"
+   ],
+   "base_sec": {
+    "heavy_hit_chance": 16,
+    "power_physical": 16
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    1
+   ],
+   "effect": {
+    "trigger": "on_heavy_hit",
+    "ability_id": "legendary_heavy_hit_physical_power_buff_ability",
+    "scope": "physical",
+    "chance": 100,
+    "desc": "Heavy hits and critical strikes boost your physical power for a short time",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Crushing Momentum",
+    "d": "Heavy hits and critical strikes boost your physical power for a short time."
+   },
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "weapon_t4_heavy_lunar_001": {
+   "name": "Dark Yoku Hammer",
+   "level": 29,
+   "primaries": {
+    "power": 10,
+    "will": 10,
+    "focus": 9
+   },
+   "secondaries": [
+    "attack_speed",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 31,
+    "power_physical": 15
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_impact_end",
+    "ability_id": "legendary_bomb_5hit_shockwave",
+    "scope": "bomb_explosion",
+    "chance": 100,
+    "desc": "Shockwave after 5 hits",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Aftershock",
+    "d": "Repeated impacts release a bomb shockwave around you."
+   },
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "weapon_t4_heavy_neotilus_001": {
+   "name": "Tritanium Hammer",
+   "level": 29,
+   "primaries": {
+    "power": 10,
+    "precision": 10,
+    "focus": 9
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "heavy_hit_chance": 16,
+    "power_physical": 16
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_heavy_hit",
+    "ability_id": "legendary_heavy_hit_cdr_buff_ability",
+    "scope": null,
+    "chance": 100,
+    "desc": "Cooldown reduction buff",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Momentum Engine",
+    "d": "Heavy hits speed up your cooldowns for a short time."
+   },
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "weapon_t4_staff_foundation_001": {
+   "name": "Tritanium Staff",
+   "level": 29,
+   "primaries": {
+    "precision": 10,
+    "will": 10,
+    "focus": 9
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "status_duration",
+    "max_health"
+   ],
+   "base_sec": {
+    "power_healing": 25,
+    "power_shielding": 25
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3
+   },
+   "rarities": [
+    2,
+    3
+   ],
+   "effect": null,
+   "hidden": "+10% Trigger Ability Chance",
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "weapon_t4_staff_lunar_001": {
+   "name": "Dark Yoku Staff",
+   "level": 29,
+   "primaries": {
+    "will": 10,
+    "ferocity": 10,
+    "focus": 9
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "dot_potency",
+    "power_healing"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 3.5,
+    "dot_potency": 25
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_crit",
+    "ability_id": "legendary_void_crit_power_buff_ability",
+    "scope": "void",
+    "chance": 100,
+    "desc": "Power buff to void abilities",
+    "buffs": true
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Void Resonance",
+    "d": "Critical strikes boost your void power for a short time."
+   },
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "weapon_t4_sword_foundation_001": {
+   "name": "Cursed Tritanium Sword",
+   "level": 29,
+   "primaries": {
+    "power": 10,
+    "precision": 10,
+    "will": 9
+   },
+   "secondaries": [
+    "max_health",
+    "health_regen",
+    "knockback",
+    "trigger_ability_chance"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 12,
+    "attack_speed": 14
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3
+   },
+   "rarities": [
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": "+10% Trigger Ability Chance",
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "measured"
+  },
+  "weapon_t4_sword_virelda_001": {
+   "name": "Erupted Yoku Katana",
+   "level": 30,
+   "primaries": {
+    "power": 10,
+    "precision": 10,
+    "will": 10
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical",
+    "trigger_ability_chance"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 31,
+    "attack_speed": 13
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3
+   },
+   "rarities": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": "+10% Trigger Ability Chance",
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT4ChestMasterTable",
+    "chance": 0.000312
+   },
+   "src": "wiki"
+  },
+  "weapon_t5_greatsword_neotilus_001": {
+   "name": "Viridium Greatsword",
+   "level": 36,
+   "primaries": {
+    "power": 12,
+    "will": 12,
+    "ferocity": 12
+   },
+   "secondaries": [
+    "max_health",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 36,
+    "power_physical": 16
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    4
+   ],
+   "effect": {
+    "trigger": "on_enemy_hit",
+    "ability_id": "legendary_melee_chill_debuff",
+    "scope": "melee",
+    "chance": 100,
+    "desc": "Chill DEBUFF on the enemy",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Frostbite Edge",
+    "d": "Melee hits chill enemies, slowing them."
+   },
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.000694
+   },
+   "src": "measured"
+  },
+  "weapon_t5_heavy_lunar_001": {
+   "name": "Viridium Yoku Hammer",
+   "level": 36,
+   "primaries": {
+    "power": 12,
+    "will": 12,
+    "focus": 12
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 42,
+    "attack_speed": 8.8
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    3
+   ],
+   "effect": {
+    "trigger": "on_crit",
+    "ability_id": "legendary_melee_crit_threat_buff_ability",
+    "scope": "melee",
+    "chance": 100,
+    "desc": "Melee critical strikes generate extra threat",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Provoker's Edge",
+    "d": "Melee critical strikes generate extra threat."
+   },
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.000694
+   },
+   "src": "measured"
+  },
+  "weapon_t5_staff_lunar_001": {
+   "name": "Viridium Yoku Staff",
+   "level": 36,
+   "primaries": {
+    "will": 12,
+    "ferocity": 12,
+    "focus": 12
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "dot_potency",
+    "status_duration",
+    "heavy_hit_chance",
+    "power_healing"
+   ],
+   "base_sec": {
+    "aoe_radius": 15,
+    "dot_potency": 41
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_impact_end",
+    "ability_id": "legendary_pyrosphere_5hit_shockwave",
+    "scope": "pyrosphere",
+    "chance": 100,
+    "desc": "Shockwave after 5 hits",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Eruption Cycle",
+    "d": "Sustained pyrosphere hits trigger an eruption shockwave."
+   },
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.000694
+   },
+   "src": "measured"
+  },
+  "weapon_t5_sword_virelda_001": {
+   "name": "Erupted Viridium Katana",
+   "level": 36,
+   "primaries": {
+    "power": 12,
+    "ferocity": 12,
+    "focus": 12
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical",
+    "trigger_ability_chance"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 42,
+    "attack_speed": 8.8
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": "+10% Trigger Ability Chance",
+   "wiki_fx": null,
+   "drop": {
+    "table": "farpointBeaconT5ChestMasterTable",
+    "chance": 0.000694
+   },
+   "src": "measured"
+  },
+  "weapon_t6_greatsword_neotilus_001": {
+   "name": "Celestial Greatsword",
+   "level": 49,
+   "primaries": {
+    "power": 17,
+    "focus": 16,
+    "ferocity": 16
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_damage",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 47,
+    "power_physical": 17
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_cast",
+    "ability_id": "legendary_greatsword_delayed_swing",
+    "scope": "greatsword",
+    "chance": 100,
+    "desc": "Greatsword swings are followed by a delayed phantom swing",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Echo Blade",
+    "d": "Greatsword swings are followed by a delayed phantom swing."
+   },
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.000691
+   },
+   "src": "wiki"
+  },
+  "weapon_t6_heavy_lunar_001": {
+   "name": "Celestial Yoku Hammer",
+   "level": 49,
+   "primaries": {
+    "power": 17,
+    "focus": 16,
+    "ferocity": 16
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_damage",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 41,
+    "power_physical": 20
+   },
+   "picks": {
+    "2": 2,
+    "3": 3
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.000691
+   },
+   "src": "wiki"
+  },
+  "weapon_t6_staff_lunar_001": {
+   "name": "Celestial Yoku Staff",
+   "level": 45,
+   "primaries": {
+    "precision": 12,
+    "focus": 16,
+    "will": 17
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "heavy_hit_chance",
+    "link_count",
+    "power_healing"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 5,
+    "dot_potency": 41
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 3
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": "+8 Link Count",
+   "wiki_fx": null,
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.000691
+   },
+   "src": "wiki"
+  },
+  "weapon_t6_sword_virelda_001": {
+   "name": "Redeemed Celestial Katana",
+   "level": 49,
+   "primaries": {
+    "power": 17,
+    "focus": 16,
+    "ferocity": 16
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "status_duration",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 8.8,
+    "critical_strike_damage": 42
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_cast",
+    "ability_id": "chain_lightning",
+    "scope": "sword",
+    "chance": 10,
+    "desc": "Casting has a 10% chance to unleash chain lightning at the nearest enemy",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Stormcall",
+    "d": "Casting has a 10% chance to unleash chain lightning at the nearest enemy."
+   },
+   "drop": {
+    "table": "desertBeaconT6ChestMasterTable",
+    "chance": 0.000691
+   },
+   "src": "wiki"
+  },
+  "accessory_t2_necklace_001": {
+   "name": "Necklace of Explosions",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 8,
+    "aoe_radius": 30
+   },
+   "picks": null,
+   "rarities": [],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t2_necklace_002": {
+   "name": "Gunner's Pendant",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "status_duration"
+   ],
+   "base_sec": {
+    "status_duration": 12
+   },
+   "picks": null,
+   "rarities": [],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t2_necklace_003": {
+   "name": "Elemental Pendant",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "critical_strike_chance",
+    "critical_strike_damage"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 15,
+    "critical_strike_damage": 16
+   },
+   "picks": null,
+   "rarities": [],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t2_necklace_004": {
+   "name": "Brawler's Pendant",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "power_physical",
+    "resistance_stun"
+   ],
+   "base_sec": {
+    "power_physical": 12,
+    "resistance_stun": 50
+   },
+   "picks": null,
+   "rarities": [],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t3_necklace_foundation_001": {
+   "name": "Encoded Marksman's Pendant",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "attack_speed": 12,
+    "status_duration": 24
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_cast",
+    "ability_id": "healing_pulse_additional_pulse",
+    "scope": "healing_pulse",
+    "chance": null,
+    "desc": "Healing Pulse fires an additional pulse",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t3_necklace_lunar_001": {
+   "name": "ChronoTehc Warden's Locket",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "link_count",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 1.75,
+    "dot_potency": 13,
+    "link_count": 2
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t3_necklace_neotilus_001": {
+   "name": "Voltscale Healer's Pendant",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding",
+    "projectile_count"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 10.5,
+    "attack_speed": 2.65,
+    "projectile_count": 1
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t3_necklace_virelda_001": {
+   "name": "Voltspore Striker's Chain",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "attack_speed": 2.65,
+    "cooldown_reduction": 1.25,
+    "status_duration": 50
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t4_necklace_foundation_001": {
+   "name": "Obsidian Blast Pendant",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "max_health": 32.5,
+    "health_regen": 0.65
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_cast",
+    "ability_id": "legendary_periodic_taunt",
+    "scope": "greatsword",
+    "chance": 100,
+    "desc": "Periodically taunts nearby enemies",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t4_necklace_lunar_001": {
+   "name": "Dark Yoku Gunner's Locket",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "status_duration": 12,
+    "aoe_radius": 3.5
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_cast",
+    "ability_id": "legendary_pyrosphere_5hit_shockwave",
+    "scope": "pyrosphere",
+    "chance": 50,
+    "desc": "Shockwave after 5 hits",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t4_necklace_neotilus_001": {
+   "name": "Tritanium Elemental Pendant",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding",
+    "projectile_count"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 12,
+    "attack_speed": 2.8,
+    "projectile_count": 1
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t4_necklace_virelda_001": {
+   "name": "Midnight Brawler's Chain",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 12,
+    "attack_speed": 2.8
+   },
+   "picks": null,
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_impact_end",
+    "ability_id": "legendary_kusarigama_10hit_spawn_chakram",
+    "scope": "kusarigama",
+    "chance": 100,
+    "desc": "Sustained hits launch a spinning chakram at your target",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t5_necklace_foundation_001": {
+   "name": "Viridium Blast Pendant",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 2.5,
+    "max_health": 40,
+    "power_healing": 15
+   },
+   "picks": null,
+   "rarities": [
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_ally_hit",
+    "ability_id": "legendary_shield_physical_resistance_buff_ability",
+    "scope": "fortify",
+    "chance": 100,
+    "desc": "Shielding an ally buffs your physical resistance",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t5_necklace_lunar_001": {
+   "name": "Viridium Yoku Gunner's Locket",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "link_count",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 2.5,
+    "max_health": 40,
+    "link_count": 8,
+    "power_healing": 15
+   },
+   "picks": null,
+   "rarities": [
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t5_necklace_neotilus_001": {
+   "name": "Viridium Elemental Pendant",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "attack_speed": 4,
+    "heavy_hit_chance": 5,
+    "status_duration": 15
+   },
+   "picks": null,
+   "rarities": [
+    3,
+    4
+   ],
+   "effect": {
+    "trigger": "on_expire",
+    "ability_id": "legendary_phantom_smg",
+    "scope": "gleamtwins",
+    "chance": 100,
+    "desc": "Spawns a phantom Gleam Twins when the buff expires",
+    "buffs": false
+   },
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t5_necklace_virelda_001": {
+   "name": "Sakura Brawler's Chain",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 4,
+    "cooldown_reduction": -25,
+    "aoe_radius": 7,
+    "power_physical": 5
+   },
+   "picks": null,
+   "rarities": [
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t6_necklace_foundation_001": {
+   "name": "Celestial Blast Pendant",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 2.5,
+    "max_health": 40,
+    "power_healing": 15
+   },
+   "picks": null,
+   "rarities": [
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t6_necklace_lunar_001": {
+   "name": "Celestial Yoku Gunner's Locket",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding",
+    "trigger_ability_chance"
+   ],
+   "base_sec": {
+    "cooldown_reduction": 2.5,
+    "max_health": 40,
+    "trigger_ability_chance": 10,
+    "power_healing": 15
+   },
+   "picks": null,
+   "rarities": [
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t6_necklace_neotilus_001": {
+   "name": "Celestial Elemental Pendant",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "attack_speed": 4,
+    "heavy_hit_chance": 5,
+    "status_duration": 15
+   },
+   "picks": null,
+   "rarities": [
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "accessory_t6_necklace_virelda_001": {
+   "name": "Starbloom Brawler's Chain",
+   "level": 0,
+   "primaries": null,
+   "secondaries": [
+    "aoe_radius",
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_healing",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "attack_speed": 12,
+    "heavy_hit_chance": 0.25,
+    "power_physical": 18
+   },
+   "picks": null,
+   "rarities": [
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "armor_t2_feet_004": {
+   "name": "Experimental Cargo Pants",
+   "level": 25,
+   "primaries": {
+    "focus": 6,
+    "vitality": 14,
+    "will": 5
+   },
+   "secondaries": [
+    "attack_speed",
+    "heavy_hit_chance"
+   ],
+   "base_sec": {
+    "attack_speed": 10,
+    "heavy_hit_chance": 5
+   },
+   "picks": null,
+   "rarities": [],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "armor_t2_head_004": {
+   "name": "Idealist's Cowl",
+   "level": 9,
+   "primaries": {
+    "power": 4,
+    "precision": 2,
+    "will": 3
+   },
+   "secondaries": [
+    "cooldown_reduction",
+    "critical_strike_chance"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 3,
+    "cooldown_reduction": 10
+   },
+   "picks": null,
+   "rarities": [],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "weapon_t5_greatsword_virelda_001": {
+   "name": "Erupted Viridium Greatsword",
+   "level": 91,
+   "primaries": {
+    "power": 17,
+    "ferocity": 16,
+    "vitality": 58
+   },
+   "secondaries": [
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "critical_strike_damage": 42,
+    "attack_speed": 8.8
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Chakram Cascade",
+    "d": "Sustained hits launch a spinning chakram at your target."
+   },
+   "drop": null,
+   "src": "wiki"
+  },
+  "weapon_t5_heavy_neotilus_001": {
+   "name": "Viridium Hammer",
+   "level": 91,
+   "primaries": {
+    "power": 17,
+    "ferocity": 16,
+    "vitality": 58
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "knockback": 39,
+    "power_physical": 11
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Aftershock",
+    "d": "Repeated impacts release a bomb shockwave around you."
+   },
+   "drop": null,
+   "src": "wiki"
+  },
+  "weapon_t5_staff_foundation_001": {
+   "name": "Viridium Staff",
+   "level": 42,
+   "primaries": {
+    "precision": 12,
+    "focus": 15,
+    "will": 15
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "status_duration",
+    "max_health",
+    "health_regen",
+    "power_healing",
+    "power_shielding",
+    "trigger_ability_chance"
+   ],
+   "base_sec": {
+    "max_health": 80,
+    "power_shielding": 28
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3
+   },
+   "rarities": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "weapon_t5_sword_foundation_001": {
+   "name": "Cursed Viridium Sword",
+   "level": 36,
+   "primaries": {
+    "power": 12,
+    "precision": 12,
+    "will": 12
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_shielding",
+    "trigger_ability_chance"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 7,
+    "attack_speed": 8,
+    "heavy_hit_chance": 10
+   },
+   "picks": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 3
+   },
+   "rarities": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "weapon_t6_greatsword_virelda_001": {
+   "name": "Redeemed Celestial Greatsword",
+   "level": 49,
+   "primaries": {
+    "power": 17,
+    "ferocity": 16,
+    "will": 16
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "status_duration",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "heavy_hit_chance": 18,
+    "power_physical": 18
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Frostbite Edge",
+    "d": "Melee hits chill enemies, slowing them."
+   },
+   "drop": null,
+   "src": "wiki"
+  },
+  "weapon_t6_heavy_neotilus_001": {
+   "name": "Celestial Hammer",
+   "level": 49,
+   "primaries": {
+    "power": 17,
+    "focus": 16,
+    "ferocity": 16
+   },
+   "secondaries": [
+    "attack_speed",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "heavy_hit_chance",
+    "knockback",
+    "power_physical"
+   ],
+   "base_sec": {
+    "heavy_hit_chance": 18,
+    "power_physical": 18
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Momentum Engine",
+    "d": "Heavy hits speed up your cooldowns for a short time."
+   },
+   "drop": null,
+   "src": "wiki"
+  },
+  "weapon_t6_staff_foundation_001": {
+   "name": "Celestial Staff",
+   "level": 45,
+   "primaries": {
+    "precision": 12,
+    "focus": 16,
+    "will": 17
+   },
+   "secondaries": [
+    "aoe_radius",
+    "cooldown_reduction",
+    "critical_strike_chance",
+    "critical_strike_damage",
+    "dot_potency",
+    "status_duration",
+    "heavy_hit_chance",
+    "power_healing",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "power_healing": 33,
+    "power_shielding": 33
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": null,
+   "drop": null,
+   "src": "wiki"
+  },
+  "weapon_t6_sword_foundation_001": {
+   "name": "Cursed Celestial Sword",
+   "level": 36,
+   "primaries": {
+    "power": 12,
+    "precision": 12,
+    "will": 12
+   },
+   "secondaries": [
+    "attack_speed",
+    "critical_strike_chance",
+    "max_health",
+    "health_regen",
+    "heavy_hit_chance",
+    "knockback",
+    "power_shielding"
+   ],
+   "base_sec": {
+    "critical_strike_chance": 8,
+    "attack_speed": 8.8,
+    "heavy_hit_chance": 11
+   },
+   "picks": {
+    "2": 2,
+    "3": 3,
+    "4": 2
+   },
+   "rarities": [
+    2,
+    3,
+    4
+   ],
+   "effect": null,
+   "hidden": null,
+   "wiki_fx": {
+    "n": "Bulwark Surge",
+    "d": "Casting has a 10% chance to fortify you, shielding incoming damage."
+   },
+   "drop": null,
+   "src": "wiki"
+  }
+ }
+}

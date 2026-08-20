@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gearforge trade board</title>
+<link rel="stylesheet" href="gf.css">
+<style>
+  /* Page-specific rules only; every token comes from gf.css. Flagged in the
+     build report per the design-system rule - no new colours or sizes here,
+     just layout on the shared tokens. */
+  body {
+    background: var(--bg); color: var(--text); font-family: var(--uifont);
+    padding: 1.5rem; max-width: var(--page-w); margin: 0 auto; font-size: var(--fs-m);
+  }
+  .board { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 1rem; align-items: start; }
+  @media (max-width: 900px) { .board { grid-template-columns: minmax(0, 1fr); } }
+  .side { display: flex; flex-direction: column; gap: 1rem; }
+  .panel { border: 1px solid var(--border); background: var(--panel); padding: .8rem; }
+  /* text metrics from .gf-label (2026-08-07 merge); layout stays local */
+  .panel h2 { margin-bottom: .6rem; }
+  .feed { display: flex; flex-direction: column; gap: .7rem; }
+  .tl-card { border: 1px solid var(--border); background: var(--panel); padding: .7rem .8rem; }
+  .tl-card.mine { border-left: 3px solid var(--gold); }
+  .tl-head {
+    display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline;
+    margin-bottom: .5rem; font-size: var(--fs-s);
+  }
+  .tl-user { color: var(--text); }
+  .tl-head .spacer { margin-left: auto; }
+  /* redesigned feed card (Danny, 2026-08-07): item card left, wants right */
+  .tl-cols { display: flex; gap: .8rem; align-items: flex-start; flex-wrap: wrap; }
+  .tl-have { flex: none; display: flex; flex-direction: column; gap: .3rem; }
+  .tl-have .tt { width: 277px; }
+  .tl-wants { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: .3rem; }
+  .wants-wrap { position: relative; }
+  .wants-strip {
+    display: flex; gap: .5rem; overflow-x: auto;
+    scroll-snap-type: x proximity; padding-bottom: .3rem;
+  }
+  .wants-strip .tt { width: 200px; flex: none; scroll-snap-align: start; }
+  .wants-strip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  /* Carousel controls sit in the Wants header rather than over the strip, so
+     they never cover an item card's own text (they did until 2026-08-07). */
+  .wants-head { display: flex; align-items: center; gap: .5rem; }
+  .wants-nav { display: flex; gap: .2rem; margin-left: auto; }
+  .wants-arrow { padding: 0 .4rem; }
+  .want-text {
+    margin: .3rem 0 0; padding: .35rem .6rem; border-left: 3px solid var(--border);
+    color: var(--dim); font-size: var(--fs-s); overflow-wrap: anywhere;
+  }
+  .tl-sec { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin: .25rem 0; }
+  /* text metrics from .gf-label (2026-08-07 merge); layout stays local */
+  .tl-lab { width: 3.2rem; flex: none; }
+  .tl-item {
+    display: inline-flex; align-items: center; gap: .35rem;
+    border: 1px solid var(--border); background: var(--panel2);
+    padding: .15rem .45rem; font-size: var(--fs-s);
+  }
+  .tl-item img { width: 20px; height: 20px; object-fit: contain; image-rendering: pixelated; }
+  .tl-qty { color: var(--dim); font-size: var(--fs-xs); }
+  .tl-text { color: var(--dim); font-size: var(--fs-s); margin: .25rem 0 0; overflow-wrap: anywhere; }
+  .tl-acts { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .55rem; }
+  /* Account actions are the only thing in their panel, so they take the full
+     width rather than the compacted listing-action size (Danny, 2026-08-07:
+     they read as too small at the panel's scale). Its own class, because
+     .tl-acts deliberately shrinks its buttons and these must not. */
+  .auth-acts { display: flex; gap: .4rem; margin-top: .55rem; }
+  .auth-acts .btn { flex: 1; justify-content: center; }
+  .tl-acts .btn, .picker-drop button, .qty .btn, .wants-arrow { height: 26px; font-size: var(--fs-xs); padding: 0 .5rem; }
+  /* the primary action keeps the canonical control size; only secondary
+     listing actions are compacted by the rule above */
+  .tl-acts .btn-primary { height: var(--ctl-h); font-size: var(--fs-s); padding: 0 .8rem; }
+  .picker { position: relative; }
+  .picker-drop {
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 40;
+    background: var(--panel2); border: 1px solid var(--border);
+    max-height: 260px; overflow-y: auto; display: flex; flex-direction: column;
+  }
+  .picker-drop button {
+    display: flex; align-items: center; gap: .4rem; text-align: left;
+    background: none; border: 0; border-bottom: 1px solid var(--border);
+    color: var(--text); cursor: pointer; padding: .35rem .5rem; height: auto;
+  }
+  .picker-drop button:hover { background: var(--bg); }
+  .picker-drop img { width: 20px; height: 20px; object-fit: contain; image-rendering: pixelated; }
+  .picker-drop .drop-h { cursor: default; color: var(--dim); }
+  .picker-drop .drop-h:hover { background: none; }
+  .picked { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .4rem; }
+  /* form chips span the row; the name pushes the actions to the far edge
+     (Danny, 2026-08-08: the half-width chip looked lost in the panel) */
+  .picked .tl-item { width: 100%; justify-content: space-between; }
+  .qty { display: inline-flex; align-items: center; gap: .15rem; }
+  .qty .btn { padding: 0 .35rem; }
+  .form-row { display: flex; flex-direction: column; gap: .25rem; margin-bottom: .6rem; }
+  .form-row .gf-input, .form-row select, .form-row textarea { width: 100%; }
+  .form-row textarea {
+    background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    font-family: var(--uifont); font-size: var(--fs-m); padding: .45rem .7rem;
+    min-height: 56px; resize: vertical; outline: none;
+  }
+  .form-row textarea:focus { border-color: var(--accent); }
+  /* .counter and .hint take their text from .gf-muted (2026-08-07 merge) */
+  .counter { text-align: right; }
+  .counter.over { color: var(--gold); }
+  /* screenshot zone, under the item picker like Arcadia had it */
+  .ocr-zone {
+    border: 1px dashed var(--border); padding: .7rem .6rem; text-align: center;
+    color: var(--dim); font-size: var(--fs-s); cursor: pointer; margin-top: .4rem;
+  }
+  .ocr-zone.over, .ocr-zone:hover { border-color: var(--accent); color: var(--text); }
+  /* the glyph carries the zone's colour, so hover lights both at once */
+  .ocr-glyph { display: block; margin: 0 auto .35rem; width: 28px; height: 28px; opacity: .75; }
+  .ocr-res {
+    border: 1px solid var(--border); background: var(--panel2);
+    padding: .45rem .6rem; margin-top: .4rem; font-size: var(--fs-s);
+  }
+  .shot-row { display: flex; gap: .5rem; align-items: flex-start; }
+  .shot-row > div { min-width: 0; }
+  /* the two actions stack at this panel width rather than squeezing the label */
+  .shot-acts { display: flex; flex-direction: column; gap: .25rem; margin-left: auto; flex: none; }
+  /* a thumbnail, not a preview: enough to confirm you attached the right shot */
+  .shot-thumb {
+    width: 56px; height: 56px; flex: none; object-fit: cover;
+    border: 1px solid var(--border); image-rendering: pixelated;
+  }
+  /* a listing whose offer IS the screenshot: sized to the item card beside it */
+  .tl-shot { width: 277px; max-width: 100%; }
+  .tl-shot img {
+    display: block; width: 100%; height: auto;
+    border: 1px solid var(--border); background: var(--bg);
+    image-rendering: pixelated;
+  }
+  .tl-shot figcaption { margin-top: .2rem; font-size: var(--fs-xs); }
+  .tl-shot.missing img { display: none; }
+  .tl-shot.missing figcaption::after { content: " The image did not upload."; color: var(--danger); }
+  .empty { padding: 2rem 1rem; text-align: center; color: var(--dim); border: 1px dashed var(--border); }
+  .offline {
+    border: 1px solid var(--border); border-left: 3px solid var(--accent);
+    background: var(--panel); padding: .6rem .8rem; color: var(--dim);
+    font-size: var(--fs-s); margin-bottom: 1rem;
+  }
+  /* The roll picker reuses the planner's .tt-plan block wholesale, but gf.css
+     hides .tt-plan unless body.planner is set (it belongs to the planner mode
+     on the items page). Here it is always part of the form. */
+  .copy-panel { display: block; margin-top: .5rem; }
+  .vpick { display: flex; flex-wrap: wrap; gap: .3rem; margin: .3rem 0 .4rem; }
+  /* the legendary effect is an independent roll, so its tick sits outside the
+     pick list with a rule between them rather than reading as another affix */
+  .fx-opt { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid var(--border); }
+  .fx-tick { display: flex; align-items: center; gap: .4rem; cursor: pointer; }
+  .status-tag {
+    border: 1px solid var(--border); color: var(--dim);
+    font-size: var(--fs-xs); padding: 0 .35rem;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Wordmark, not a logo: the Third-Party Extensions policy bans the
+       Soulbound name/logo/branding from a fan tool's name and icon. -->
+  <header class="gf-header">
+    <img class="logo" src="gearforge-logo.svg" alt="Gearforge">
+    <nav class="gf-nav" aria-label="Site">
+      <a href="index.html">Items</a>
+      <a href="relics.html">Abilities &amp; Relics<span class="wip">WIP</span></a>
+      <a href="trade.html" aria-current="page">Trade<span class="wip">WIP</span></a>
+    </nav>
+  </header>
+
+  <div id="offline" class="offline" hidden></div>
+
+  <div class="controls">
+    <div class="crow">
+      <span class="flabel">Server</span>
+      <select id="serverSel" aria-label="Filter by server"></select>
+      <input id="q" class="gf-input" type="search" placeholder="Filter by item name..."
+             aria-label="Filter listings by item" style="flex:1 1 160px; min-width:140px;">
+      <button id="fHave" class="chip" aria-pressed="false">They have it</button>
+      <button id="fWant" class="chip" aria-pressed="false">They want it</button>
+    </div>
+  </div>
+
+  <div class="board">
+    <div>
+      <div id="feed" class="feed" aria-live="polite"></div>
+    </div>
+    <div class="side">
+      <div class="panel" id="authPanel">
+        <h2 class="gf-label gold">Your account</h2>
+        <div id="authBody"></div>
+      </div>
+      <div class="panel" id="createPanel" hidden>
+        <h2 class="gf-label gold">New listing</h2>
+        <div id="createBody"></div>
+      </div>
+      <div class="panel" id="minePanel" hidden>
+        <h2 class="gf-label gold">My listings</h2>
+        <div id="mineBody" class="feed"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="authModal" class="gf-modal" hidden>
+    <div class="box">
+      <h3 id="authTitle">Log in</h3>
+      <div class="form-row">
+        <label class="gf-label" for="authUser">Username</label>
+        <input id="authUser" class="gf-input" maxlength="20" autocomplete="username"
+               placeholder="3-20 characters: a-z, 0-9, _">
+      </div>
+      <div class="form-row">
+        <label class="gf-label" for="authPin">PIN (4-8 digits)</label>
+        <input id="authPin" class="gf-input" type="password" inputmode="numeric"
+               pattern="\d{4,8}" maxlength="8" autocomplete="current-password" placeholder="digits only">
+      </div>
+      <p class="gf-muted">
+        This is a nickname lock, not a bank account - it only stops someone else
+        posting under your name. Do not reuse a PIN you use anywhere else.
+      </p>
+      <div class="row">
+        <button class="btn" id="authSwap" type="button"></button>
+        <button class="btn" id="authCancel" type="button">Cancel</button>
+        <button class="btn btn-primary" id="authGo" type="button">Log in</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status"></div>
+
+  <footer>
+    <p class="credit">
+      <strong>Soulbound</strong> is made by
+      <a href="https://spiderware.gg" target="_blank" rel="noopener noreferrer">Spiderware</a>
+      (Webb Technology Limited). Every item, name, icon and piece of art here is theirs,
+      and the game is worth your time:
+      <a href="https://soulbound.game" target="_blank" rel="noopener noreferrer">soulbound.game</a>.
+    </p>
+    <p class="credit">
+      Listings are posted by players and are their words, not ours. In-game
+      trades only; no real-money offers. Listings expire after 14 days unless
+      bumped.
+    </p>
+    <!-- Wording fixed by Spiderware's policies (Fan Content, and Third-Party
+         Extensions & Plugins). Both are quoted exactly as published; do not
+         paraphrase, shorten or restyle them away. -->
+    <p class="notice">
+      This project is an independent creation and is not affiliated with, endorsed,
+      or sponsored by Soulbound.
+    </p>
+    <p class="notice">
+      Created using Soulbound content under the terms of the Soulbound Fan Content
+      Policy. This content is not officially affiliated with or endorsed by Soulbound.
+    </p>
+    <p class="colophon">
+      <a href="https://soulbound.game/legal-portal/fan-content/" target="_blank" rel="noopener noreferrer">Fan Content Policy</a>
+      &middot;
+      <a href="https://soulbound.game/legal-portal/third-party-extensions/" target="_blank" rel="noopener noreferrer">Third-Party Extensions Policy</a>
+      &middot; Tooltip font: Bird Seed by ChevyRay
+    </p>
+  </footer>
+
+<script src="items.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  // ---------- shared data ----------
+  const RARITY_COLORS = (DB._meta && DB._meta.rarity_colors) || {};
+  // Card frame colours. Keep in sync with BORDER_COLORS in index.html's script
+  // (not in DB._meta, so it has to be duplicated here - flagged).
+  const BORDER_COLORS = { common: '#FFFFFF', uncommon: '#3AC445', rare: '#3A55C4',
+    epic: '#713AC4', legendary: '#C4783A' };
+  // Lean local copy of index.html's stat formatting (statLabel/isPercent);
+  // deliberately not imported - character.js owns the full model.
+  const PRIMARY_STATS = ['power', 'precision', 'focus', 'ferocity', 'vitality', 'will'];
+  const PERCENT_STATS = new Set(['critical_strike_chance', 'critical_strike_damage',
+    'attack_speed', 'heavy_hit_chance', 'dodge_chance', 'cooldown_reduction', 'power_healing',
+    'dot_interval', 'duration', 'aoe_radius']);
+  const LABEL_WORDS = { aoe: 'AoE', dot: 'DoT', hp: 'HP' };
+  const LABEL_OVERRIDES = {
+    power_physical: 'Physical Damage', power_fire: 'Fire Damage',
+    power_cold: 'Cold Damage', power_lightning: 'Lightning Damage',
+    power_void: 'Void Damage', power_ethereal: 'Ethereal Damage',
+    power_explosive: 'Explosive Damage', power_healing: 'Healing Power',
+    power_shielding: 'Shield Power',
+  };
+  const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+  // trims the float noise the roll ranges carry (33.0 -> 33), as the planner does
+  const fmtNum = n => (Math.round(n * 100) / 100).toString();
+  const statLabel = k => LABEL_OVERRIDES[k] ||
+    String(k).split('_').map(w => LABEL_WORDS[w] || cap(w)).join(' ');
+  const isPercent = k => PERCENT_STATS.has(k) || k.startsWith('resistance_') ||
+    k.startsWith('power_') || k === 'movement_speed' || k === 'defense_rate';
+
+  // Most wiki items carry no server id (583 of 1864 named do), so a listing
+  // stores the server id where one exists and a slug of the name otherwise.
+  // The API only shape-validates ids, and both forms resolve back through
+  // BY_ID at render time, so either side of a trade sees the same name.
+  // Apostrophes are dropped rather than turned into separators, which matches
+  // the game's own convention: Keeper's Goblet is keepers_goblet server-side,
+  // so 97 apostrophe names slug straight onto their real ids instead of
+  // inventing a second key (keeper_s_goblet) for the same item.
+  const slug = name => name.toLowerCase().replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 64);
+  const keyOf = it => it.id || slug(it.name);
+  const BY_ID = new Map();
+  for (const it of DB.items) {
+    if (it.id) BY_ID.set(it.id, it);
+    if (it.name && !BY_ID.has(slug(it.name))) BY_ID.set(slug(it.name), it);
+  }
+  // The game marks 251 items explicitly non-tradeable; keep those out of the
+  // picker. Unknown (null) stays in - the wiki has gaps (e.g. Ferrox Braids).
+  const PICKABLE = DB.items.filter(it => it.name && it.tradeable !== 'no');
+
+  // ---------- rarity variants ----------
+  // One server id covers every rarity of the same piece:
+  // armor_t5_chest_foundation_001 is the rare, epic AND legendary Foundation
+  // Bulwark Chestguard at T5. So neither an id nor a name can tell us which
+  // copy a player holds, and a scan's frame colour is only a guess. We group
+  // the variants and let the player say which one it is.
+  //
+  // Grouping rule: by server id where the entry has one (verified never to mix
+  // tiers, since each id is tier-specific), else by the base name with its
+  // trailing rarity and tier parentheticals stripped - "(Epic)", "(Legendary)",
+  // "(T5)", repeatedly, because names stack them: "Blastline Belt
+  // (Legendary) (T5)". The suffix vocabulary is closed and small; "(lvl 5)" is
+  // deliberately NOT stripped, being a different item rather than a variant.
+  const RARITY_ORDER = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
+  const VARIANT_SUFFIX = /\s*\((?:T\d+|common|uncommon|rare|epic|legendary)\)\s*$/i;
+  function baseName(name) {
+    let n = String(name || '').trim(), prev = null;
+    while (prev !== n) { prev = n; n = n.replace(VARIANT_SUFFIX, '').trim(); }
+    return n;
+  }
+  const variantKey = it => it.id || 'name:' + baseName(it.name).toLowerCase();
+  const VARIANTS = new Map();   // variantKey -> [entries], rarity order
+  for (const it of DB.items) {
+    if (!it.name) continue;
+    const k = variantKey(it);
+    if (!VARIANTS.has(k)) VARIANTS.set(k, []);
+    VARIANTS.get(k).push(it);
+  }
+  for (const list of VARIANTS.values()) {
+    list.sort((a, b) =>
+      RARITY_ORDER.indexOf(a.rarity) - RARITY_ORDER.indexOf(b.rarity));
+  }
+  const variantsOf = it => (it && VARIANTS.get(variantKey(it))) || (it ? [it] : []);
+
+  // The legendary effect lives in two places depending on the source: the wiki
+  // fills `buffs`, Arcadia fills `arcadia.effect` / `arcadia.wiki_fx`. Either
+  // way it belongs to the legendary variant only, and per Danny's in-game
+  // finding (2026-08-07) a legendary copy does NOT always have it, so it is
+  // never rendered unless the player says their copy has it.
+  function effectText(it) {
+    if (!it || it.rarity !== 'legendary') return null;
+    if (it.buffs && it.buffs.length) return it.buffs.join(' ');
+    const a = it.arcadia;
+    if (a && a.effect) return a.effect.desc || a.effect.ability_id || null;
+    if (a && a.wiki_fx) return a.wiki_fx.n + ': ' + a.wiki_fx.d;
+    // items that only exist via the official API carry their effect labels in
+    // the api namespace ("On Hit 1hp Heal") - terse but official
+    if (it.api && it.api.effects && it.api.effects.length)
+      return it.api.effects.map(f => f.label || f.trigger || '').filter(Boolean).join(', ');
+    return null;
+  }
+
+  // ---------- the player's own copy (local only) ----------
+  // The listing API's shape is frozen: cleanItems() maps every have/want entry
+  // down to {itemId, qty}, so a chosen rarity and picked rolls cannot travel
+  // with the listing. They are kept here, against the listing id, which means
+  // the OWNER sees their copy rendered accurately and other viewers see the
+  // base item. Making it public needs one added API field; see the report.
+  const COPY_KEY = 'sb_trade_copies';
+  const MY_SERVER_KEY = 'sb_trade_my_server';   // the server you play on
+  function allCopies() {
+    try { return JSON.parse(localStorage.getItem(COPY_KEY) || '{}') || {}; }
+    catch { return {}; }
+  }
+  function copyOf(listingId) { return allCopies()[listingId] || null; }
+  function saveCopy(listingId, meta) {
+    const all = allCopies();
+    if (meta) all[listingId] = meta; else delete all[listingId];
+    // keep the store small; listings expire after 14 days anyway
+    const keys = Object.keys(all);
+    if (keys.length > 60) for (const k of keys.slice(0, keys.length - 60)) delete all[k];
+    localStorage.setItem(COPY_KEY, JSON.stringify(all));
+  }
+
+  // every piece of user-supplied text passes through here at render time
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  const $ = id => document.getElementById(id);
+  const API = '/api/trade-listings';
+
+  function showToast(msg, ms) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => t.classList.remove('show'), ms || 2600);
+  }
+
+  // ---------- state ----------
+  let SERVERS = [];              // [{id,label}] straight from the API, never hardcoded
+  let LISTINGS = [];             // active feed as the API returned it
+  let session = null;            // {token, user, expires}
+  try { session = JSON.parse(localStorage.getItem('sb_trade_session') || 'null'); } catch {}
+  if (session && session.expires * 1000 < Date.now()) session = null;
+  // Reporting UI hidden by Danny 2026-08-07; the endpoint and this state stay
+  // dormant so it can come back without a rebuild.
+  const reported = new Set(JSON.parse(localStorage.getItem('sb_trade_reported') || '[]'));
+  let authAction = 'login';
+  let fHave = false, fWant = false;
+
+  const serverLabel = id => {
+    const s = SERVERS.find(s => s.id === id);
+    return s ? s.label : id;
+  };
+
+  // ---------- rendering ----------
+  function itemChip({ itemId, qty }) {
+    const it = BY_ID.get(itemId);
+    // datamined entries can carry an id but no wiki name, so guard the name too
+    const name = (it && it.name) || itemId;
+    const col = it && it.rarity && RARITY_COLORS[it.rarity] ? RARITY_COLORS[it.rarity] : '';
+    const local = it && it.icon_local ? it.icon_local.replace(/\\/g, '/') : '';
+    const iconSrc = local || (it && it.icon_url) || '';
+    const icon = iconSrc ? `<img src="${esc(iconSrc)}" alt="" loading="lazy">` : '';
+    const q = qty > 1 ? `<span class="tl-qty">x${+qty}</span>` : '';
+    return `<span class="tl-item">${icon}<span${col ? ` style="color:${esc(col)}"` : ''}>${esc(name)}</span>${q}</span>`;
+  }
+
+  // A DB-style item card built from OUR data (never from listing text), using
+  // the .tt classes that live in gf.css. Shows the item's base stat block;
+  // flavour, sell, recipe and source are deliberately left off the board.
+  // meta (optional): the owner's stated copy, {rarity, rolls:[{stat,value}],
+  // hasFx}. When given, the card renders that variant, adds the picked rolls as
+  // Secondary lines the way the planner's applied-rolls display does, and shows
+  // the legendary effect only if the player confirmed their copy has it.
+  function dbCard(ref, meta) {
+    let it = BY_ID.get(ref.itemId);
+    if (it && meta && meta.rarity) {
+      const v = variantsOf(it).find(x => x.rarity === meta.rarity);
+      if (v) it = v;
+    }
+    const qty = ref.qty > 1 ? `<div class="tt-level">Quantity: x${+ref.qty}</div>` : '';
+    if (!it || !it.name) {
+      return `<div class="tt" style="border-color:${BORDER_COLORS.common}">
+        <div class="tt-title">${esc(ref.itemId)}</div>
+        <div class="tt-body"><div class="tt-head"><div class="lines">
+          <div class="tt-sub">Item</div>${qty}
+        </div></div>
+        <div class="tt-hidden">${it
+          ? 'Known to the game, but the wiki has no page for it yet, so we have no stats to show.'
+          : 'Not in the database yet.'}</div></div></div>`;
+    }
+    const rc = (it.rarity && RARITY_COLORS[it.rarity]) || '';
+    const bc = (it.rarity && BORDER_COLORS[it.rarity]) || 'var(--tt-border)';
+    const primary = [], secondary = [];
+    for (const [k, v] of Object.entries(it.stats || {})) {
+      if (k.endsWith('_req') || k === 'skill_level') continue;
+      (PRIMARY_STATS.includes(k) ? primary : secondary).push([k, v]);
+    }
+    const statLine = ([k, v]) => `<div class="tt-stat">${v < 0 ? '' : '+'}${+v}${isPercent(k) ? '%' : ''} <b>${esc(statLabel(k))}</b></div>`;
+    const rolled = (meta && meta.rolls && meta.rolls.length)
+      ? meta.rolls.map(r => statLine([r.stat, r.value])).join('')
+      : '';
+    // orange signature line, only when the owner confirmed their copy has it
+    const fxText = meta && meta.hasFx ? effectText(it) : null;
+    const fx = fxText
+      ? `<div class="tt-sec"><div class="tt-fx-h">Legendary effect</div>
+         <div class="tt-sig">${esc(fxText)}</div></div>`
+      : '';
+    const icon = (it.icon_local || it.icon_url)
+      ? `<img loading="lazy" src="${esc((it.icon_local || it.icon_url).replace(/\\/g, '/'))}" alt="">`
+      : '<span class="noicon">?</span>';
+    const subBits = [];
+    if (it.rarity) subBits.push(cap(it.rarity));
+    subBits.push(cap(it.subtype || it.slot || it.type || 'item'));
+    return `<div class="tt" style="border-color:${esc(bc)}">
+      <div class="tt-title" style="${rc ? `color:${esc(rc)};` : ''}border-color:${esc(bc)}">${esc(it.name)}</div>
+      <div class="tt-body">
+        <div class="tt-head"><div class="lines">
+          <div class="tt-sub"${rc ? ` style="color:${esc(rc)}"` : ''}>${esc(subBits.join(' '))}</div>
+          ${it.level != null ? `<div class="tt-level">Level ${+it.level}</div>` : ''}
+          ${it.tier != null ? `<div class="tt-level">Tier ${+it.tier}</div>` : ''}
+          ${qty}
+        </div><div class="tt-icon">${icon}</div></div>
+        ${primary.length ? `<div class="tt-sec"><h4>Primary</h4>${primary.map(statLine).join('')}</div>` : ''}
+        ${secondary.length || rolled ? `<div class="tt-sec"${rolled ? ' data-tip="Includes the rolls the owner picked for their copy"' : ''}>${primary.length ? '<h4>Secondary</h4>' : ''}${secondary.map(statLine).join('')}${rolled}</div>` : ''}
+        ${fx}
+      </div></div>`;
+  }
+
+  // Relative "time since" label for a listing's posted date. Coarsens the
+  // further back it goes (just now / Nm / Nh / Nd), capped at ">30d" since a
+  // listing expires at 14 days anyway and an exact age past a month adds nothing.
+  function relAgo(ms) {
+    const s = Math.floor((Date.now() - ms) / 1000);
+    if (s < 60) return 'just now';
+    const m = Math.floor(s / 60); if (m < 60) return m + 'm ago';
+    const h = Math.floor(m / 60); if (h < 24) return h + 'h ago';
+    const d = Math.floor(h / 24); if (d <= 30) return d + 'd ago';
+    return '>30d';
+  }
+
+  function head(l) {
+    // Show when the listing was posted (l.created); the exact timestamp is on
+    // the hover tip. Older listings that predate the field fall back to bumped.
+    // A bumped listing notes its bump in the tip so its spot near the top still
+    // makes sense, without a second date crowding the row.
+    const created = l.created || l.bumped;
+    const wasBumped = l.bumped && l.bumped - created > 60000;
+    const tip = 'Posted ' + new Date(created).toLocaleString() +
+      (wasBumped ? '\nBumped ' + new Date(l.bumped).toLocaleString() : '');
+    return `<div class="tl-head">
+      <span class="tl-user">${esc(l.user)}</span>
+      <span class="status-tag">${esc(serverLabel(l.server))}</span>
+      <span class="spacer"></span>
+      <span class="gf-muted" data-tip="${esc(tip)}">Posted ${relAgo(created)}</span>
+    </div>`;
+  }
+
+  // Four actions collapsed to two (Danny, 2026-08-07). Complete, cancel and
+  // delete all ended in the same place from the player's side - the listing
+  // leaves the board - so offering three words for one outcome was just a
+  // decision to make. Bump is the only one that does something different.
+  // The API still accepts complete and cancel, so distinguishing a finished
+  // trade from an abandoned one later costs one button, not a migration.
+  function actsHtml(l) {
+    return `<div class="tl-acts">
+      <button class="btn" data-act="bump" data-id="${esc(l.id)}">Bump</button>
+      <button class="btn" data-act="delete" data-id="${esc(l.id)}">Delete listing</button>
+    </div>`;
+  }
+
+  // Feed card: the HAS item as a full DB-style card on the left, wants on the
+  // right; multiple wants scroll horizontally with arrows when they overflow.
+  // A listing whose offer IS a screenshot. The image is fetched per card from
+  // api/trade-image.js rather than carried in the feed, because the feed returns
+  // every active listing at once. `loading="lazy"` means an image only leaves
+  // Redis when a card actually scrolls into view. onerror covers the honest
+  // case where the listing declared a shot but the upload never landed.
+  function shotHtml(l) {
+    return `<figure class="tl-shot">
+      <img src="/api/trade-image?id=${esc(l.id)}" loading="lazy" decoding="async"
+           alt="Screenshot of the item ${esc(l.user)} is offering"
+           onerror="this.closest('.tl-shot').classList.add('missing')">
+      <figcaption class="gf-muted">Screenshot from the player, not our data.</figcaption>
+    </figure>`;
+  }
+
+  function card(l, mine) {
+    // the owner's stated copy lives in this browser only, so only they see it
+    // the copy travels on the listing (2026-08-08); the localStorage read is
+    // only for the owner's own listings posted before the field existed
+    const copy = l.copy || (mine ? copyOf(l.id) : null);
+    const wantCards = (l.want.items || []).map(w => dbCard(w)).join('');
+    const wantText = l.want.text
+      ? `<blockquote class="want-text">${esc(l.want.text)}</blockquote>` : '';
+    // legacy listings from before the 1-item rule: extras shown as chips
+    const extraHave = l.have.slice(1).map(itemChip).join('');
+    return `<article class="tl-card${mine ? ' mine' : ''}">
+      ${head(l)}
+      <div class="tl-cols">
+        <div class="tl-have"><span class="gf-label">Has</span>
+          ${l.have[0] ? dbCard(l.have[0], copy) : ''}
+          ${l.shot ? shotHtml(l) : ''}
+          ${!l.have[0] && !l.shot ? dbCard({ itemId: '?' }, null) : ''}
+          ${copy ? `<p class="gf-muted">${mine ? 'Your copy, as you described it.' : 'As described by the owner.'}</p>` : ''}
+          ${extraHave ? `<div class="tl-sec">${extraHave}</div>` : ''}
+        </div>
+        <div class="tl-wants">
+          <div class="wants-head">
+            <span class="gf-label">Wants</span>
+            ${wantCards ? `<span class="wants-nav">
+              <button class="btn wants-arrow prev" type="button" hidden aria-label="Scroll wants left">&#9664;</button>
+              <button class="btn wants-arrow next" type="button" hidden aria-label="Scroll wants right">&#9654;</button>
+            </span>` : ''}
+          </div>
+          ${wantCards ? `<div class="wants-wrap">
+              <div class="wants-strip" tabindex="0" aria-label="Wanted items">${wantCards}</div>
+            </div>` : ''}
+          ${wantText}
+          ${!wantCards && !wantText ? '<p class="gf-muted">Open to offers.</p>' : ''}
+        </div>
+      </div>
+      ${l.note ? `<p class="tl-text">${esc(l.note)}</p>` : ''}
+      ${mine ? actsHtml(l) : ''}
+    </article>`;
+  }
+
+  // My-listings panel keeps the compact chip layout; the redesign is the feed's.
+  function compactCard(l) {
+    const wantBits = (l.want.items || []).map(itemChip).join('');
+    const wantText = l.want.text ? `<span>${esc(l.want.text)}</span>` : '';
+    return `<article class="tl-card mine">
+      ${head(l)}
+      <div class="tl-sec"><span class="tl-lab gf-label">Has</span>${l.have.map(itemChip).join('')}${
+        // a screenshot-only listing has no item chip, so say what it does have
+        // rather than leaving the row looking empty
+        l.shot ? '<span class="tl-item">Screenshot</span>' : ''}</div>
+      ${(wantBits || wantText) ? `<div class="tl-sec"><span class="tl-lab gf-label">Wants</span>${wantBits}${wantText}</div>` : ''}
+      ${l.note ? `<p class="tl-text">${esc(l.note)}</p>` : ''}
+      ${actsHtml(l)}
+    </article>`;
+  }
+
+  function matchesQuery(l, q) {
+    const hit = list => (list || []).some(({ itemId }) => {
+      const it = BY_ID.get(itemId);
+      const name = (it && it.name || itemId).toLowerCase();
+      return name.includes(q) || itemId.toLowerCase().includes(q);
+    });
+    const inHave = hit(l.have), inWant = hit(l.want.items) ||
+      (l.want.text || '').toLowerCase().includes(q);
+    if (fHave && !fWant) return inHave;
+    if (fWant && !fHave) return inWant;
+    return inHave || inWant;
+  }
+
+  function updateArrows() {
+    // the arrows live in .wants-head, the strip in .wants-wrap, so scope to
+    // their shared .tl-wants parent rather than to either one
+    for (const col of document.querySelectorAll('.tl-wants')) {
+      const strip = col.querySelector('.wants-strip');
+      const prev = col.querySelector('.wants-arrow.prev');
+      const next = col.querySelector('.wants-arrow.next');
+      if (!strip || !prev || !next) continue;
+      const over = strip.scrollWidth > strip.clientWidth + 4;
+      prev.hidden = !over;
+      next.hidden = !over;
+    }
+  }
+
+  function render() {
+    const server = $('serverSel').value;
+    const q = $('q').value.trim().toLowerCase();
+    const me = session && session.user;
+    const rows = LISTINGS.filter(l =>
+      (!server || l.server === server) && (!q || matchesQuery(l, q)));
+    $('feed').innerHTML = rows.length
+      ? rows.map(l => card(l, me && l.user === me)).join('')
+      : `<div class="empty">No listings${server ? ' on ' + esc(serverLabel(server)) : ''} yet.
+         ${me ? 'Yours could be the first.' : 'Log in and yours could be the first.'}</div>`;
+    updateArrows();
+    renderMine();
+  }
+
+  function renderMine() {
+    const me = session && session.user;
+    const mine = me ? LISTINGS.filter(l => l.user === me) : [];
+    $('minePanel').hidden = !me;
+    if (me) $('mineBody').innerHTML = mine.length
+      ? mine.map(compactCard).join('')
+      : '<p class="gf-muted">Nothing active. Completed, cancelled and expired listings leave the board.</p>';
+  }
+
+  // ---------- server picker ----------
+  function fillServers() {
+    const saved = localStorage.getItem('sb_trade_server') || '';
+    $('serverSel').innerHTML = '<option value="">All servers</option>' +
+      SERVERS.map(s => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join('');
+    if (SERVERS.some(s => s.id === saved)) $('serverSel').value = saved;
+    const csel = $('cServer');
+    if (csel) {
+      // your own server, falling back to whatever the feed is filtered to so
+      // this is no worse than before for anyone who only ever set the filter
+      const mine = localStorage.getItem(MY_SERVER_KEY) || saved;
+      csel.innerHTML = '<option value="">choose...</option>' +
+        SERVERS.map(s => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join('');
+      if (SERVERS.some(s => s.id === mine)) csel.value = mine;
+    }
+  }
+
+  // ---------- auth ----------
+  function renderAuth() {
+    const el = $('authBody');
+    if (session) {
+      el.innerHTML = `<p>Logged in as <strong>${esc(session.user)}</strong></p>
+        <div class="auth-acts"><button class="btn" id="logout">Log out</button></div>`;
+      $('logout').addEventListener('click', () => {
+        session = null;
+        localStorage.removeItem('sb_trade_session');
+        renderAuth(); render();
+      });
+      $('createPanel').hidden = false;
+    } else {
+      el.innerHTML = `<p class="gf-muted">Log in to post and manage listings.
+        Accounts are a username and a short PIN, nothing more.</p>
+        <div class="auth-acts">
+          <button class="btn btn-primary" id="openLogin">Log in</button>
+          <button class="btn btn-primary" id="openRegister">Create account</button>
+        </div>`;
+      $('openLogin').addEventListener('click', () => openAuth('login'));
+      $('openRegister').addEventListener('click', () => openAuth('register'));
+      $('createPanel').hidden = true;
+    }
+    renderMine();
+  }
+
+  function openAuth(action) {
+    authAction = action;
+    $('authTitle').textContent = action === 'login' ? 'Log in' : 'Create account';
+    $('authGo').textContent = action === 'login' ? 'Log in' : 'Create';
+    $('authSwap').textContent = action === 'login' ? 'Need an account?' : 'Have one already?';
+    $('authModal').hidden = false;
+    $('authUser').focus();
+  }
+
+  $('authSwap').addEventListener('click', () =>
+    openAuth(authAction === 'login' ? 'register' : 'login'));
+  $('authCancel').addEventListener('click', () => { $('authModal').hidden = true; });
+  $('authModal').addEventListener('click', e => {
+    if (e.target === $('authModal')) $('authModal').hidden = true;
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !$('authModal').hidden) $('authModal').hidden = true;
+  });
+
+  $('authGo').addEventListener('click', async () => {
+    const username = $('authUser').value.trim();
+    const pin = $('authPin').value;
+    try {
+      const r = await post('/api/trade-auth', { action: authAction, username, pin });
+      session = { token: r.token, user: r.user, expires: r.expires };
+      localStorage.setItem('sb_trade_session', JSON.stringify(session));
+      $('authModal').hidden = true;
+      $('authPin').value = '';
+      showToast(authAction === 'login' ? `Welcome back, ${r.user}` : `Account created: ${r.user}`);
+      renderAuth(); render();
+    } catch (err) { showToast(err.message, 4000); }
+  });
+
+  // ---------- create form ----------
+  const picked = { have: [], want: [] };
+  const WANT_CAP = 4;
+  // the copy being described in the form: which variant, which rolls, whether
+  // the legendary effect is on it. scanRarity is what OCR guessed, kept so the
+  // scan-vs-database disagreement can be shown rather than silently resolved.
+  let haveCopy = { rarity: null, rolls: [], hasFx: false, scanRarity: null, scanSource: null };
+  function resetHaveCopy(scanRarity, scanSource) {
+    haveCopy = { rarity: null, rolls: [], hasFx: false,
+                 scanRarity: scanRarity || null, scanSource: scanSource || null };
+  }
+
+  // The chosen variant entry for whatever is in the have slot, or null.
+  function haveVariant() {
+    const ref = picked.have[0];
+    if (!ref) return null;
+    const it = BY_ID.get(ref.itemId);
+    if (!it) return null;
+    const vs = variantsOf(it);
+    return vs.find(v => v.rarity === haveCopy.rarity) ||
+      (vs.length === 1 ? vs[0] : null);
+  }
+
+  // Rarity chooser + roll picker + legendary tick for the picked item. The roll
+  // picker deliberately reuses the planner's own markup and classes (.tt-plan
+  // .hdr/.cnt/.prow/.nm/.rg, checkbox plus number input as SIBLINGS of the
+  // label, value defaulting to the best roll, untaken affixes locking at the
+  // pick limit) so the interaction and look are the planner's, not a second
+  // dialect of it. gf.css already owns those rules.
+  function copyPanelHtml() {
+    const ref = picked.have[0];
+    if (!ref) return '';
+    const it = BY_ID.get(ref.itemId);
+    if (!it || !it.name) return '';
+    const vs = variantsOf(it);
+    let h = '';
+
+    if (vs.length > 1) {
+      const scan = haveCopy.scanRarity;
+      const scanKnown = scan && vs.some(v => v.rarity === scan);
+      const src = haveCopy.scanSource === 'frame_pixels' ? 'card frame'
+        : haveCopy.scanSource === 'ocr' ? 'text' : null;
+      h += `<div class="hdr"><span>Which one is yours?</span>` +
+        (scan ? `<span class="cnt">scan read ${esc(scan)}${src ? ' from the ' + src : ''}` +
+          `${scanKnown ? '' : ' (no such variant)'}</span>` : '') +
+        `</div>`;
+      h += '<div class="vpick">' + vs.map(v => {
+        const on = v.rarity === haveCopy.rarity;
+        const col = RARITY_COLORS[v.rarity] || '';
+        return `<button type="button" class="chip${on ? ' active' : ''}" data-variant="${esc(v.rarity)}"
+          ${col ? `style="color:${esc(col)}"` : ''} aria-pressed="${on}">${esc(cap(v.rarity))}</button>`;
+      }).join('') + '</div>';
+      if (!haveCopy.rarity) {
+        h += '<p class="gf-muted">This piece drops at several rarities and they share one id, so pick the one you have.</p>';
+      } else if (scan && scanKnown && scan !== haveCopy.rarity) {
+        h += `<p class="gf-muted">The scan read <b>${esc(scan)}</b>; you have said <b>${esc(haveCopy.rarity)}</b>. Yours wins.</p>`;
+      }
+    }
+
+    const chosen = haveVariant();
+    if (chosen && chosen.roll && chosen.roll.affixes) {
+      const picks = haveCopy.rolls;
+      // picks == null is an official-API envelope roll: the pool is known but
+      // the per-copy line count is not. The player is DESCRIBING a copy they
+      // hold, so the only cap is the API's transport limit of 8 (cleanCopy in
+      // api/trade-listings.js; no real copy has that many lines).
+      const capKnown = chosen.roll.picks != null;
+      const full = capKnown ? picks.length >= chosen.roll.picks : picks.length >= 8;
+      h += `<div class="hdr"><span>Your rolls</span><span class="cnt${full ? ' full' : ''}">` +
+        `${picks.length}${capKnown ? ' / ' + chosen.roll.picks : ' picked'}</span></div>`;
+      for (const a of chosen.roll.affixes) {
+        const cur = picks.find(r => r.stat === a.stat);
+        const unit = isPercent(a.stat) ? '%' : '';
+        const range = a.min === a.max
+          ? '+' + fmtNum(a.min) + unit
+          : '+(' + fmtNum(a.min) + '–' + fmtNum(a.max) + ')' + unit;
+        const locked = !cur && full;
+        h += `<div class="prow${locked ? ' off' : ''}">` +
+          `<label><input type="checkbox" data-affix="${esc(a.stat)}"${cur ? ' checked' : ''}` +
+          `${locked ? ' disabled' : ''}><span class="nm">${esc(statLabel(a.stat))}</span></label>` +
+          (cur
+            ? `<input type="number" data-affix-val="${esc(a.stat)}" min="${a.min}" max="${a.max}"` +
+              ` step="any" value="${fmtNum(cur.value)}" title="Defaults to the best possible roll">` +
+              `<span class="rg">${range}</span>`
+            : `<span class="rg">${range}</span>`) +
+          '</div>';
+      }
+    }
+
+    // A legendary copy does not always come with its effect (Danny, in game,
+    // 2026-08-07), so this is an explicit opt-in and starts unticked. Danny's
+    // model, same day: the effect is an INDEPENDENT chance, so it never
+    // consumes one of the item's roll picks and never locks an affix. It sits
+    // below the roll list, outside it, so the separation is visible.
+    const fxText = chosen && chosen.rarity === 'legendary' ? effectText(chosen) : null;
+    if (fxText) {
+      h += `<div class="fx-opt">` +
+        `<label class="fx-tick"><input type="checkbox" id="cHasFx"${haveCopy.hasFx ? ' checked' : ''}>` +
+        `<span class="nm">My copy has the legendary effect</span></label>` +
+        `<p class="gf-muted">${esc(fxText)}</p>` +
+        `<p class="gf-muted">Legendary effects are their own roll, so this does not use a pick. Not every legendary drops with one, so it stays off unless you say otherwise.</p>` +
+        `</div>`;
+    }
+    return h ? `<div class="tt-plan copy-panel">${h}</div>` : '';
+  }
+
+  function renderCopyPanel() {
+    const box = $('copyPanel');
+    if (box) box.innerHTML = copyPanelHtml();
+  }
+
+  // "Previously wanted": remembered locally so repeat listings need no rebuild
+  const PREV_KEY = 'sb_trade_prev_wants';
+  function prevWants() {
+    try {
+      return JSON.parse(localStorage.getItem(PREV_KEY) || '[]')
+        .filter(id => typeof id === 'string');
+    } catch { return []; }
+  }
+  function rememberWants(ids) {
+    if (!ids.length) return;
+    const next = [...ids, ...prevWants().filter(i => !ids.includes(i))].slice(0, 12);
+    localStorage.setItem(PREV_KEY, JSON.stringify(next));
+  }
+
+  function pickerHtml(kind) {
+    return `<div class="picker">
+        <input id="${kind}Q" class="gf-input" type="search" autocomplete="off"
+               placeholder="Search an item to add..." aria-label="Add ${kind} item"
+               style="width:100%;">
+        <div id="${kind}Drop" class="picker-drop" hidden></div>
+      </div>
+      <div id="${kind}Picked" class="picked"></div>`;
+  }
+
+  function renderCreate() {
+    $('createBody').innerHTML = `
+      <div class="form-row"><label class="gf-label" for="cServer">Server</label>
+        <select id="cServer"></select></div>
+      <div class="form-row"><label class="gf-label">Item you have</label>${pickerHtml('have')}
+        <div class="gf-or gf-label">or</div>
+        <div id="ocrZone" class="ocr-zone" tabindex="0" role="button"
+             aria-label="Attach a screenshot of the item">
+          <!-- Inline so it needs no request and inherits currentColor, which is
+               how it picks up the zone's hover state for free. -->
+          <svg class="ocr-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M3 16l5-5 4 4 3-3 6 6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/>
+          </svg>
+          click, paste or drop a screenshot of the item
+        </div>
+        <input id="ocrFile" type="file" accept="image/*" hidden>
+        <div id="ocrRes" class="ocr-res" hidden></div>
+        <div id="copyPanel"></div></div>
+      <div class="form-row"><label class="gf-label">Items you want (up to ${WANT_CAP}, optional)</label>${pickerHtml('want')}</div>
+      <div class="form-row"><label class="gf-label" for="cWantText">Or describe what you want</label>
+        <textarea id="cWantText" maxlength="200" placeholder="open to offers, gold amounts, ..."></textarea>
+        <span class="counter gf-muted" id="cWantCount">0 / 200</span></div>
+      <div class="form-row"><label class="gf-label" for="cNote">Note</label>
+        <textarea id="cNote" maxlength="200" placeholder="when you play, IGN if it differs, ..."></textarea>
+        <span class="counter gf-muted" id="cNoteCount">0 / 200</span></div>
+      <div class="tl-acts"><button class="btn btn-primary" id="cGo">Post listing</button></div>`;
+    wirePicker('have'); wirePicker('want');
+    wireOcrZone();
+    for (const [ta, ctr] of [['cWantText', 'cWantCount'], ['cNote', 'cNoteCount']]) {
+      $(ta).addEventListener('input', () => {
+        const n = $(ta).value.length;
+        $(ctr).textContent = `${n} / 200`;
+        $(ctr).classList.toggle('over', n >= 200);
+      });
+    }
+    // Your server persists once chosen (Danny, 2026-08-07: nobody plays across
+    // servers, so asking every time is pure friction). Kept in its own key
+    // rather than reusing the feed filter's, so posting to your server does not
+    // silently narrow the board you are browsing.
+    $('cServer').addEventListener('change', () => {
+      const v = $('cServer').value;
+      if (v) localStorage.setItem(MY_SERVER_KEY, v);
+      else localStorage.removeItem(MY_SERVER_KEY);
+    });
+    $('cGo').addEventListener('click', createListing);
+  }
+
+  function dropRow(it) {
+    const local = it.icon_local ? it.icon_local.replace(/\\/g, '/') : '';
+    const src = local || it.icon_url || '';
+    const col = it.rarity && RARITY_COLORS[it.rarity] ? RARITY_COLORS[it.rarity] : '';
+    // the row's own rarity travels with the pick: choosing "Abyssal Girdle
+    // (Rare)" from the list IS answering "which one is yours" (2026-08-08 -
+    // the three variant rows shared one id, so the answer was thrown away and
+    // the form asked again, hiding the roll picker behind a second click)
+    return `<button type="button" data-id="${esc(keyOf(it))}"${it.rarity ? ` data-rarity="${esc(it.rarity)}"` : ''}>
+      ${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : ''}
+      <span${col ? ` style="color:${esc(col)}"` : ''}>${esc(it.name)}</span></button>`;
+  }
+
+  function wirePicker(kind) {
+    const inp = $(kind + 'Q'), drop = $(kind + 'Drop');
+    inp.addEventListener('input', () => {
+      const q = inp.value.trim().toLowerCase();
+      if (!q) { drop.hidden = true; return; }
+      const hits = [];
+      for (const it of PICKABLE) {
+        if (it.name.toLowerCase().includes(q)) {
+          hits.push(it);
+          if (hits.length === 20) break;
+        }
+      }
+      drop.innerHTML = hits.length
+        ? hits.map(dropRow).join('')
+        : '<button type="button" disabled>No item by that name</button>';
+      drop.hidden = false;
+    });
+    // wants only: an empty focused input offers the remembered items
+    if (kind === 'want') inp.addEventListener('focus', () => {
+      if (inp.value.trim()) return;
+      const prev = prevWants().map(id => BY_ID.get(id) && { ...BY_ID.get(id), _pid: id })
+        .filter(Boolean);
+      if (!prev.length) return;
+      drop.innerHTML = '<button type="button" class="drop-h gf-label" disabled>Previously wanted</button>' +
+        prev.map(it => dropRow(it)).join('');
+      drop.hidden = false;
+    });
+    inp.addEventListener('keydown', e => { if (e.key === 'Escape') drop.hidden = true; });
+    inp.addEventListener('blur', () => setTimeout(() => { drop.hidden = true; }, 150));
+    drop.addEventListener('mousedown', e => {
+      const b = e.target.closest('button[data-id]');
+      if (!b) return;
+      e.preventDefault();
+      if (kind === 'have') {
+        // exactly one item per listing (Danny, 2026-08-07): a new pick replaces
+        picked.have = [{ itemId: b.dataset.id, qty: 1 }];
+        // a different item means a different copy: variant, rolls and effect
+        // all start again, and a hand pick carries no scan guess
+        resetHaveCopy(null);
+        // the chosen row's rarity answers the variant question up front;
+        // the chips stay rendered for switching
+        const it = BY_ID.get(b.dataset.id);
+        if (b.dataset.rarity && variantsOf(it).some(v => v.rarity === b.dataset.rarity))
+          haveCopy.rarity = b.dataset.rarity;
+        else autoPickSoleVariant();
+      } else {
+        if (picked.want.length >= WANT_CAP) { showToast(`Up to ${WANT_CAP} wanted items`); return; }
+        if (!picked.want.some(p => p.itemId === b.dataset.id))
+          picked.want.push({ itemId: b.dataset.id, qty: 1 });
+      }
+      inp.value = ''; drop.hidden = true;
+      renderPicked(kind);
+      if (kind === 'have') renderCopyPanel();
+    });
+  }
+
+  // Nothing to choose when the piece has a single variant, so take it and go
+  // straight to the rolls. With several, the player must say which.
+  function autoPickSoleVariant() {
+    const it = picked.have[0] && BY_ID.get(picked.have[0].itemId);
+    const vs = variantsOf(it);
+    if (vs.length === 1) haveCopy.rarity = vs[0].rarity;
+    else if (haveCopy.scanRarity && vs.some(v => v.rarity === haveCopy.scanRarity))
+      haveCopy.rarity = haveCopy.scanRarity;   // the scan's guess, shown as such
+  }
+
+  // dropdowns close on any click outside their picker (plus Esc and blur above)
+  document.addEventListener('mousedown', e => {
+    for (const d of document.querySelectorAll('.picker-drop:not([hidden])')) {
+      const p = d.closest('.picker');
+      if (!p || !p.contains(e.target)) d.hidden = true;
+    }
+  });
+
+  function renderPicked(kind) {
+    // the have side is one item, one copy - a quantity stepper made no sense
+    // there (Danny, 2026-08-08); wants keep it for material quantities
+    $(kind + 'Picked').innerHTML = picked[kind].map((p, i) => {
+      const it = BY_ID.get(p.itemId);
+      const stepper = kind === 'want'
+        ? `<button class="btn" type="button" data-k="${kind}" data-i="${i}" data-d="-1">-</button>
+          <span class="tl-qty">x${p.qty}</span>
+          <button class="btn" type="button" data-k="${kind}" data-i="${i}" data-d="1">+</button>`
+        : '';
+      return `<span class="tl-item"><span>${esc((it && it.name) || p.itemId)}</span>
+        <span class="qty">${stepper}
+          <button class="btn" type="button" data-k="${kind}" data-i="${i}" data-d="x">&times;</button>
+        </span></span>`;
+    }).join('');
+  }
+
+  $('createBody').addEventListener('click', e => {
+    const v = e.target.closest('button[data-variant]');
+    if (v) {
+      // a different rarity is a different roll pool, so drop picks that the
+      // chosen variant cannot actually roll rather than carrying them over
+      haveCopy.rarity = v.dataset.variant;
+      const chosen = haveVariant();
+      const pool = (chosen && chosen.roll && chosen.roll.affixes) || [];
+      // envelope rolls (picks == null) clamp only to the transport cap of 8
+      const limit = chosen && chosen.roll
+        ? (chosen.roll.picks == null ? Math.min(pool.length, 8) : chosen.roll.picks) : 0;
+      haveCopy.rolls = haveCopy.rolls
+        .filter(r => pool.some(a => a.stat === r.stat))
+        .slice(0, limit)
+        .map(r => {
+          const a = pool.find(x => x.stat === r.stat);
+          return { stat: r.stat, value: Math.min(a.max, Math.max(a.min, r.value)) };
+        });
+      if (chosen && chosen.rarity !== 'legendary') haveCopy.hasFx = false;
+      renderCopyPanel();
+      return;
+    }
+    const b = e.target.closest('button[data-k]');
+    if (!b) return;
+    const { k, i, d } = b.dataset;
+    if (d === 'x') {
+      picked[k].splice(+i, 1);
+      if (k === 'have') { resetHaveCopy(null); renderCopyPanel(); }
+    } else {
+      picked[k][+i].qty = Math.min(9999, Math.max(1, picked[k][+i].qty + (+d)));
+    }
+    renderPicked(k);
+  });
+
+  // roll ticks, roll values and the legendary tick, same rules as the planner
+  $('createBody').addEventListener('change', e => {
+    const t = e.target;
+    if (t.id === 'cHasFx') { haveCopy.hasFx = t.checked; return; }
+    const chosen = haveVariant();
+    if (!chosen || !chosen.roll) return;
+    const affixes = chosen.roll.affixes || [];
+    if (t.dataset.affix !== undefined) {
+      const a = affixes.find(x => x.stat === t.dataset.affix);
+      if (!a) return;
+      const i = haveCopy.rolls.findIndex(r => r.stat === a.stat);
+      if (t.checked) {
+        // default to the best possible roll, and never exceed the pick limit
+        // (an envelope roll has picks == null: only the transport cap of 8)
+        const cap = chosen.roll.picks == null ? 8 : chosen.roll.picks;
+        if (i < 0 && haveCopy.rolls.length < cap)
+          haveCopy.rolls.push({ stat: a.stat, value: a.max });
+      } else if (i >= 0) {
+        haveCopy.rolls.splice(i, 1);
+      }
+      renderCopyPanel();
+    } else if (t.dataset.affixVal !== undefined) {
+      const a = affixes.find(x => x.stat === t.dataset.affixVal);
+      const cur = a && haveCopy.rolls.find(r => r.stat === a.stat);
+      if (!cur) return;
+      const typed = parseFloat(t.value);
+      cur.value = Math.min(a.max, Math.max(a.min, typed || a.min));
+      // an out-of-range entry snaps back; show that it did
+      if (typed && typed !== cur.value) { t.value = fmtNum(cur.value); t.classList.add('clamped'); }
+    }
+  });
+
+  // ---------- screenshot attachment ----------
+  // The scanner is PAUSED, not deleted (Danny, 2026-08-07). It read every item
+  // name correctly but only 80% of values exactly, and a wrong number on a
+  // trade listing is worse than no number: the player has to notice it and undo
+  // it. So a screenshot is purely a listing attachment now: the player picks
+  // the item by name and the shot rides the listing onto the board via
+  // api/trade-image.js.
+  //
+  // ocr/gf_ocr.js and its engine stay in the repo and still run from
+  // ocr/ocr_test.html and ocr/benchmark.mjs. Re-enabling is a change here plus
+  // putting ocr/ back on the deploy surface in .vercelignore.
+  const SHOT_CAP = 3 * 1024 * 1024;     // reject oversized attachments before the board upload
+  let shotPending = null;               // {dataUrl, size}
+
+  function wireOcrZone() {
+    const zone = $('ocrZone'), file = $('ocrFile');
+    zone.addEventListener('click', () => file.click());
+    zone.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); }
+    });
+    file.addEventListener('change', () => shotHandle(file.files[0]));
+    ['dragover', 'dragleave', 'drop'].forEach(ev => zone.addEventListener(ev, e => {
+      e.preventDefault();
+      zone.classList.toggle('over', ev === 'dragover');
+      if (ev === 'drop') shotHandle(e.dataTransfer.files[0]);
+    }));
+  }
+  // paste anywhere while the create form is open attaches the clipboard image
+  document.addEventListener('paste', e => {
+    if ($('createPanel').hidden || !e.clipboardData) return;
+    for (const item of e.clipboardData.items)
+      if (item.type.startsWith('image/')) { shotHandle(item.getAsFile()); return; }
+  });
+
+  // Two versions of one screenshot, on purpose. The full-size original backs
+  // the local preview thumbnail; the board wants something small, because
+  // api/trade-image.js keeps it in Redis and serves it to every viewer. PNG
+  // throughout: a tooltip is pixel text, and JPEG smears exactly the digits
+  // that matter. Nothing is re-encoded when the original is already small enough.
+  const BOARD_MAX_PX = 720;      // a tooltip crop is comfortably under this
+  const BOARD_MAX_B64 = 380_000; // under the endpoint's 400k ceiling
+  async function forBoard(dataUrl) {
+    const b64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
+    const img = await new Promise((ok, bad) => {
+      const i = new Image();
+      i.onload = () => ok(i);
+      i.onerror = () => bad(new Error('could not decode that image'));
+      i.src = dataUrl;
+    });
+    if (b64.length <= BOARD_MAX_B64 && Math.max(img.width, img.height) <= BOARD_MAX_PX)
+      return dataUrl;
+    let scale = Math.min(1, BOARD_MAX_PX / Math.max(img.width, img.height));
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * scale));
+      c.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = false;   // keep the pixel font crisp
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      const out = c.toDataURL('image/png');
+      if (out.length - out.indexOf(',') - 1 <= BOARD_MAX_B64) return out;
+      scale *= 0.75;                       // still too heavy: go smaller
+    }
+    throw new Error('that image will not compress small enough - crop to the tooltip');
+  }
+
+  async function shotHandle(blob) {
+    const res = $('ocrRes');
+    if (!res || !blob || !String(blob.type || '').startsWith('image/')) return;
+    if (blob.size > SHOT_CAP) {
+      shotPending = null;
+      res.hidden = false;
+      res.textContent = 'That image is over 3 MB. Crop it to the tooltip and try again.';
+      return;
+    }
+    try {
+      const dataUrl = await new Promise((ok, bad) => {
+        const r = new FileReader();
+        r.onload = () => ok(r.result);
+        r.onerror = () => bad(new Error('could not read that file'));
+        r.readAsDataURL(blob);
+      });
+      shotPending = {
+        size: blob.size,
+        dataUrl,                               // full size, for the local preview
+        boardUrl: await forBoard(dataUrl),      // downscaled, for the listing
+      };
+    } catch (err) {
+      shotPending = null;
+      res.hidden = false;
+      res.textContent = 'Could not read that image: ' + err.message;
+      return;
+    }
+    renderShot();
+  }
+
+  function renderShot() {
+    const res = $('ocrRes');
+    if (!res) return;
+    if (!shotPending) { res.hidden = true; res.innerHTML = ''; return; }
+    res.hidden = false;
+    res.innerHTML = `<div class="shot-row">
+      <img class="shot-thumb" src="${esc(shotPending.dataUrl)}" alt="The screenshot you attached">
+      <div>Screenshot attached</div>
+      <div class="shot-acts">
+        <button class="btn" type="button" id="shotDrop">Remove</button>
+      </div>
+    </div>`;
+    $('shotDrop').addEventListener('click', () => {
+      shotPending = null;
+      const f = $('ocrFile');
+      if (f) f.value = '';
+      renderShot();
+    });
+  }
+
+  async function createListing() {
+    if (!session) { openAuth('login'); return; }
+    const server = $('cServer').value;
+    if (!server) { showToast('Pick a server first'); return; }
+    const haveId = picked.have[0] && picked.have[0].itemId;
+    // A screenshot is a valid offer on its own, so the only bad case is neither.
+    if (!haveId && !shotPending) {
+      showToast('Pick the item you have, or attach a screenshot of it.', 4000);
+      return;
+    }
+    const wantIds = picked.want.map(p => p.itemId);
+    try {
+      // the described copy travels WITH the listing since 2026-08-08 (Danny:
+      // the board is useless without visible rolls); scan bookkeeping stays home
+      const copyOut = (haveCopy.rarity || haveCopy.rolls.length || haveCopy.hasFx)
+        ? { rarity: haveCopy.rarity || undefined,
+            rolls: haveCopy.rolls.slice(), hasFx: haveCopy.hasFx || undefined }
+        : undefined;
+      const r = await post(API, {
+        action: 'create', token: session.token, server,
+        shot: !!shotPending,
+        have: picked.have,
+        want: { items: picked.want, text: $('cWantText').value },
+        note: $('cNote').value,
+        copy: copyOut,
+      });
+      // The image goes up straight after, keyed on the listing that now exists.
+      // A failure here must not undo a posted listing, so it reports and leaves
+      // the card to show its own missing-image state.
+      if (shotPending) {
+        try {
+          // post() already throws on a non-ok body, so this only needs the catch
+          await post('/api/trade-image', {
+            token: session.token, id: r.listing.id, data: shotPending.boardUrl,
+          });
+        } catch (err) {
+          showToast('Listing posted, but the screenshot did not upload: ' + err.message, 5000);
+        }
+      }
+      LISTINGS.unshift(r.listing);
+      rememberWants(wantIds);
+      // The listing itself carries the copy now; the local store is only a
+      // fallback for posting against an older server that drops the field.
+      if (!r.listing.copy && (haveCopy.rarity || haveCopy.rolls.length || haveCopy.hasFx)) {
+        saveCopy(r.listing.id, {
+          itemId: haveId, rarity: haveCopy.rarity,
+          rolls: haveCopy.rolls.slice(), hasFx: haveCopy.hasFx,
+        });
+      }
+      // the attached screenshot has been uploaded to the board above (via
+      // api/trade-image.js); clear it so the next listing starts fresh
+      shotPending = null;
+      picked.have = []; picked.want = []; resetHaveCopy(null, null);
+      renderCreate(); fillServers();
+      showToast('Listing posted');
+      render();
+    } catch (err) { showToast(err.message, 4000); }
+  }
+
+  // ---------- listing actions ----------
+  document.addEventListener('click', async e => {
+    const arrow = e.target.closest('.wants-arrow');
+    if (arrow) {
+      const strip = arrow.closest('.tl-wants').querySelector('.wants-strip');
+      strip.scrollBy({ left: arrow.classList.contains('next') ? 208 : -208, behavior: 'smooth' });
+      return;
+    }
+    const b = e.target.closest('button[data-act]');
+    if (!b || b.disabled) return;
+    const { act, id } = b.dataset;
+    try {
+      // 'report' is dormant (button hidden by Danny 2026-08-07); the branch
+      // stays so restoring the button is a one-line change
+      if (act === 'report') {
+        await post('/api/trade-report', { action: 'report', id });
+        reported.add(id);
+        localStorage.setItem('sb_trade_reported', JSON.stringify([...reported]));
+        showToast('Reported - thank you');
+        render();
+        return;
+      }
+      if (!session) { openAuth('login'); return; }
+      const r = await post(API, { action: act, token: session.token, id });
+      if (act === 'bump') {
+        const i = LISTINGS.findIndex(l => l.id === id);
+        if (i >= 0) LISTINGS[i] = r.listing;
+        showToast('Bumped to the top');
+      } else {
+        LISTINGS = LISTINGS.filter(l => l.id !== id);
+        saveCopy(id, null);   // the listing is gone, so is the copy note
+        showToast(act === 'complete' ? 'Marked completed' : act === 'cancel' ? 'Cancelled' : 'Deleted');
+      }
+      render();
+    } catch (err) {
+      if (err.status === 401) {
+        session = null; localStorage.removeItem('sb_trade_session');
+        renderAuth(); openAuth('login');
+      }
+      showToast(err.message, 4000);
+    }
+  });
+
+  // ---------- transport ----------
+  async function post(url, body) {
+    let r, data;
+    try {
+      r = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      data = await r.json();
+    } catch (err) {
+      // mirrors index.html's submission fallback: the hosted copy has no
+      // backend yet, and locally serve.py must be running
+      throw Object.assign(new Error(
+        location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+          ? 'No reply - is the server running via serve.py?'
+          : 'The trade board runs locally for now - this hosted copy has no backend yet.'), { status: 0 });
+    }
+    if (!data.ok) throw Object.assign(new Error(data.error || 'request failed'), { status: r.status });
+    return data;
+  }
+
+  async function load() {
+    try {
+      const r = await fetch(API);
+      const data = await r.json();
+      if (!data.ok) throw new Error(data.error || 'load failed');
+      SERVERS = data.servers || [];
+      LISTINGS = data.listings || [];
+      $('offline').hidden = true;
+    } catch {
+      SERVERS = []; LISTINGS = [];
+      $('offline').hidden = false;
+      $('offline').textContent = location.hostname === 'localhost' || location.hostname === '127.0.0.1'
+        ? 'Could not reach the trade API - start it with python serve.py and reload.'
+        : 'The trade board is a local prototype for now - the hosted copy has no backend yet.';
+    }
+    fillServers();
+    renderAuth();
+    renderCreate();
+    fillServers(); // create form's select exists only after renderCreate
+    render();
+  }
+
+  // ---------- filters ----------
+  $('serverSel').addEventListener('change', () => {
+    localStorage.setItem('sb_trade_server', $('serverSel').value);
+    render();
+  });
+  let qt;
+  $('q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(render, 120); });
+  // radio semantics (Danny, 2026-08-07): one of have/want, or neither for all
+  function setFilters(h, w) {
+    fHave = h; fWant = w;
+    $('fHave').classList.toggle('active', fHave);
+    $('fHave').setAttribute('aria-pressed', fHave);
+    $('fWant').classList.toggle('active', fWant);
+    $('fWant').setAttribute('aria-pressed', fWant);
+    render();
+  }
+  $('fHave').addEventListener('click', () => setFilters(!fHave, false));
+  $('fWant').addEventListener('click', () => setFilters(false, !fWant));
+
+  load();
+})();
+</script>
+</body>
+</html>
